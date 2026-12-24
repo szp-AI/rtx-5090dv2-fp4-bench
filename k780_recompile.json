@@ -1,0 +1,6407 @@
+{
+  "metadata": {
+    "source": "fd42725368988a4674278f2d8bfb3ea4f3cb4eb3",
+    "target": "sm_120a",
+    "dialect": "C++20",
+    "nvrtc": "13.2",
+    "cuobjdump": "Build cuda_13.2.r13.2/compiler.37434383_0",
+    "launches": 0,
+    "measured_TH_s": null,
+    "measured_TOPS": null,
+    "placement_runs": 2,
+    "nvrtc_sha256": "d9adefe6df8a585ddbfabeab4a3a374d7601faf32d31316df933be71bcb14240",
+    "cuobjdump_sha256": "0c9ec320a015c60022d3994327acfd1832b4531280da8a2cecc3f6f7fbf26282"
+  },
+  "rows": [
+    {
+      "name": "upstream",
+      "depth": 4,
+      "index_mad": false,
+      "pl": 20,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "39b17cd9954899ff0af41338af7526db7a9d8eefe6a59ad742a73eca6d9c8eb2",
+      "ptx_sha256": "60d1009e7f25d8928d7e40c333b284dd3b2442a512ee2d5afc5469420dc76ec6",
+      "cubin_bytes": 49424,
+      "cubin_sha256": "c5ae9a0f586e801bec090b8fe7d74f65606917672ce869cb23b9a71561c4620d",
+      "registers": 255,
+      "spill_stores_B": 8,
+      "spill_loads_B": 8,
+      "loop_start": "0x3380",
+      "loop_end": "0x5370",
+      "slots": 512,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 1,
+        "STL": 0,
+        "LDC": 0,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          88,
+          269,
+          "PRMT",
+          "R225, R3, 0x4410, RZ"
+        ],
+        [
+          251,
+          170,
+          "PRMT",
+          "R71, R238, 0x4410, RZ"
+        ],
+        [
+          293,
+          238,
+          "PRMT",
+          "R2, R241, 0x4410, RZ"
+        ],
+        [
+          455,
+          280,
+          "PRMT",
+          "R225, R237, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "upstream",
+      "depth": 4,
+      "index_mad": false,
+      "pl": 20,
+      "sink": "write",
+      "ptxas": "-O2",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O2",
+        "-no-cache"
+      ],
+      "unit_sha256": "39b17cd9954899ff0af41338af7526db7a9d8eefe6a59ad742a73eca6d9c8eb2",
+      "ptx_sha256": "60d1009e7f25d8928d7e40c333b284dd3b2442a512ee2d5afc5469420dc76ec6",
+      "cubin_bytes": 61288,
+      "cubin_sha256": "f11ecac4af5e89c0033dadc79bcb1b3ae44436ea06151a4ad6722a820bcbd9e2",
+      "registers": 255,
+      "spill_stores_B": 280,
+      "spill_loads_B": 348,
+      "loop_start": "0x38e0",
+      "loop_end": "0x65e0",
+      "slots": 721,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 52,
+        "STL": 24,
+        "LDC": 1,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          269,
+          110,
+          "MOV",
+          "R164, R101"
+        ],
+        [
+          418,
+          45,
+          "STL",
+          "[R1+0x68], R28"
+        ],
+        [
+          462,
+          151,
+          "PRMT",
+          "R246, R3, 0x4410, RZ"
+        ],
+        [
+          661,
+          25,
+          "STL",
+          "[R1+0x60], R168"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "upstream",
+      "depth": 4,
+      "index_mad": false,
+      "pl": 20,
+      "sink": "write",
+      "ptxas": "-O3",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O3",
+        "-no-cache"
+      ],
+      "unit_sha256": "39b17cd9954899ff0af41338af7526db7a9d8eefe6a59ad742a73eca6d9c8eb2",
+      "ptx_sha256": "60d1009e7f25d8928d7e40c333b284dd3b2442a512ee2d5afc5469420dc76ec6",
+      "cubin_bytes": 61288,
+      "cubin_sha256": "8e96786f95c12afe84c7c681caa57957ed98297df359d81ba22b7b5890a88a72",
+      "registers": 255,
+      "spill_stores_B": 280,
+      "spill_loads_B": 348,
+      "loop_start": "0x38e0",
+      "loop_end": "0x65e0",
+      "slots": 721,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 52,
+        "STL": 24,
+        "LDC": 1,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          269,
+          110,
+          "MOV",
+          "R164, R101"
+        ],
+        [
+          418,
+          45,
+          "STL",
+          "[R1+0x68], R28"
+        ],
+        [
+          462,
+          151,
+          "PRMT",
+          "R246, R3, 0x4410, RZ"
+        ],
+        [
+          661,
+          25,
+          "STL",
+          "[R1+0x60], R168"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "upstream",
+      "depth": 4,
+      "index_mad": false,
+      "pl": 20,
+      "sink": "consume",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "83b4b755b8ed139b7b1d1ddf54fb2f5ccfb9e0b04756d557caf2e8273986fdf1",
+      "ptx_sha256": "f9f5e3a8cb9950b1758ff8e8ea8a67613d83058729a47447b058dd0013fcd05f",
+      "cubin_bytes": 48864,
+      "cubin_sha256": "9754741a1793271482df61951f7a5e54c659e2bec78ca131c985c6d7f3c0c5f3",
+      "registers": 255,
+      "spill_stores_B": 8,
+      "spill_loads_B": 8,
+      "loop_start": "0x3380",
+      "loop_end": "0x5370",
+      "slots": 512,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 1,
+        "STL": 0,
+        "LDC": 0,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          88,
+          269,
+          "PRMT",
+          "R225, R3, 0x4410, RZ"
+        ],
+        [
+          251,
+          170,
+          "PRMT",
+          "R71, R238, 0x4410, RZ"
+        ],
+        [
+          293,
+          238,
+          "PRMT",
+          "R2, R241, 0x4410, RZ"
+        ],
+        [
+          455,
+          280,
+          "PRMT",
+          "R225, R237, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "upstream",
+      "depth": 4,
+      "index_mad": false,
+      "pl": 20,
+      "sink": "consume",
+      "ptxas": "-O2",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O2",
+        "-no-cache"
+      ],
+      "unit_sha256": "83b4b755b8ed139b7b1d1ddf54fb2f5ccfb9e0b04756d557caf2e8273986fdf1",
+      "ptx_sha256": "f9f5e3a8cb9950b1758ff8e8ea8a67613d83058729a47447b058dd0013fcd05f",
+      "cubin_bytes": 59680,
+      "cubin_sha256": "a8c548a8cbcfdf729bd9fd4fe685c4caeab4252317b307200db0b782d4f715b5",
+      "registers": 255,
+      "spill_stores_B": 280,
+      "spill_loads_B": 348,
+      "loop_start": "0x38e0",
+      "loop_end": "0x65e0",
+      "slots": 721,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 52,
+        "STL": 24,
+        "LDC": 1,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          269,
+          110,
+          "MOV",
+          "R164, R101"
+        ],
+        [
+          418,
+          45,
+          "STL",
+          "[R1+0x68], R28"
+        ],
+        [
+          462,
+          151,
+          "PRMT",
+          "R246, R3, 0x4410, RZ"
+        ],
+        [
+          661,
+          25,
+          "STL",
+          "[R1+0x60], R168"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "upstream",
+      "depth": 4,
+      "index_mad": false,
+      "pl": 20,
+      "sink": "consume",
+      "ptxas": "-O3",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O3",
+        "-no-cache"
+      ],
+      "unit_sha256": "83b4b755b8ed139b7b1d1ddf54fb2f5ccfb9e0b04756d557caf2e8273986fdf1",
+      "ptx_sha256": "f9f5e3a8cb9950b1758ff8e8ea8a67613d83058729a47447b058dd0013fcd05f",
+      "cubin_bytes": 59680,
+      "cubin_sha256": "b0d9a8a204be8b81884fb16dc5a6b30245b1d72191689302e1f4e879daeac2ef",
+      "registers": 255,
+      "spill_stores_B": 280,
+      "spill_loads_B": 348,
+      "loop_start": "0x38e0",
+      "loop_end": "0x65e0",
+      "slots": 721,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 52,
+        "STL": 24,
+        "LDC": 1,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          269,
+          110,
+          "MOV",
+          "R164, R101"
+        ],
+        [
+          418,
+          45,
+          "STL",
+          "[R1+0x68], R28"
+        ],
+        [
+          462,
+          151,
+          "PRMT",
+          "R246, R3, 0x4410, RZ"
+        ],
+        [
+          661,
+          25,
+          "STL",
+          "[R1+0x60], R168"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "distance_only",
+      "depth": 3,
+      "index_mad": false,
+      "pl": 20,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "97e11edf0fda4e6f7365e02012198ecd9b36614c824f8823b431d18370265f24",
+      "ptx_sha256": "426b2bcd8cb59b0c8ee293d43aa4664413e8e51a4bf5d905f5b46b783dc58f0f",
+      "cubin_bytes": 47000,
+      "cubin_sha256": "2d0c2181d6558d83c08f260ae88e0e1da6d4caccaaa29c0ccc272306617955e6",
+      "registers": 255,
+      "spill_stores_B": 16,
+      "spill_loads_B": 8,
+      "loop_start": "0x31e0",
+      "loop_end": "0x4e80",
+      "slots": 459,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 1,
+        "STL": 1,
+        "LDC": 0,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          214,
+          34,
+          "PRMT",
+          "R230, R228, 0x4410, RZ"
+        ],
+        [
+          306,
+          32,
+          "PRMT",
+          "R226, R2, 0x4410, RZ"
+        ],
+        [
+          308,
+          44,
+          "PRMT",
+          "R228, R233, 0x4410, RZ"
+        ],
+        [
+          403,
+          87,
+          "PRMT",
+          "R233, R2, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "distance_only",
+      "depth": 3,
+      "index_mad": false,
+      "pl": 20,
+      "sink": "consume",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "07d2864bf4e466dc96b42fe3cb4900f5a03659fd35bece397f3e1613f81b1b5a",
+      "ptx_sha256": "929286466802cce5464d2fc6b43d48a8ace17f2d57446bea3d1737e283284ceb",
+      "cubin_bytes": 46440,
+      "cubin_sha256": "69ea5b083537a43c616532565ffb2a54f154c8241280b101e1b2b82586a45ba8",
+      "registers": 255,
+      "spill_stores_B": 16,
+      "spill_loads_B": 8,
+      "loop_start": "0x31e0",
+      "loop_end": "0x4e80",
+      "slots": 459,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 1,
+        "STL": 1,
+        "LDC": 0,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          214,
+          34,
+          "PRMT",
+          "R230, R228, 0x4410, RZ"
+        ],
+        [
+          306,
+          32,
+          "PRMT",
+          "R226, R2, 0x4410, RZ"
+        ],
+        [
+          308,
+          44,
+          "PRMT",
+          "R228, R233, 0x4410, RZ"
+        ],
+        [
+          403,
+          87,
+          "PRMT",
+          "R233, R2, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "index_only",
+      "depth": 4,
+      "index_mad": true,
+      "pl": 20,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "3fdd52d9b93ec7255d5940a1890b25b54c9ac727465a99c282df2ae739a71fc5",
+      "ptx_sha256": "ef5580bceacc9f19efcdba0926ca0980dbff67658404b8ee78fa93fe628dd822",
+      "cubin_bytes": 51872,
+      "cubin_sha256": "b312a10c3e4706054d881f7cd7a834ca1d6c76555c60bc176afdb53ab6b7ebee",
+      "registers": 251,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3550",
+      "loop_end": "0x5850",
+      "slots": 561,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          128,
+          273,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          335,
+          160,
+          "PRMT",
+          "R2, R237, 0x4410, RZ"
+        ],
+        [
+          485,
+          78,
+          "PRMT",
+          "R242, R235, 0x4410, RZ"
+        ],
+        [
+          508,
+          345,
+          "LEA",
+          "R235, R232, R243, RZ, 0x10"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "index_only",
+      "depth": 4,
+      "index_mad": true,
+      "pl": 20,
+      "sink": "consume",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "23050a7cd8c395650fa5385c261d7f470a9892b55dff8ccfedfab4432a46355b",
+      "ptx_sha256": "d520b4de8d93fadbc890e10b167e5b08e1f0f8b98890951853740c91ecc93298",
+      "cubin_bytes": 50280,
+      "cubin_sha256": "0774f0bf7c315804f80d1fc9decc517ef5a2c6023b645cce487fa230217b61f3",
+      "registers": 251,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3540",
+      "loop_end": "0x5840",
+      "slots": 561,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          128,
+          273,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          335,
+          160,
+          "PRMT",
+          "R2, R237, 0x4410, RZ"
+        ],
+        [
+          485,
+          78,
+          "PRMT",
+          "R242, R235, 0x4410, RZ"
+        ],
+        [
+          508,
+          345,
+          "LEA",
+          "R235, R232, R243, RZ, 0x10"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "both_original_slot",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 20,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "561088459ace2001d9fa5d3f97b627392d505886f862b9b6461bd92448d3c2ee",
+      "ptx_sha256": "051d6924ba39a01640c62ccb3aa24d2cc1a6ffaff3a2b65ed4b76723f7626315",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "cfc8d35573497c42fcc7296bd14a50460fc9c6aaeaca8a310cc6ebc134321f3b",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          420,
+          82,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "both_original_slot",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 20,
+      "sink": "consume",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "ed8db03bf31edc4af080a4895d22cfe959e872b103055e36f7873fca9441789a",
+      "ptx_sha256": "5d98e52e706c15b59c3097bef06d52e4fd991f8dc2f79baca803d4475969b5a2",
+      "cubin_bytes": 46448,
+      "cubin_sha256": "dddf3f09cae946d86f9c292d9442d5b9e2e060b14bdc623f462427e071f78d1f",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          420,
+          82,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "candidate",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 14,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "1168c6a6147edca8954e447e430438a0a704308358ac4e7844d72f04dd0fb2b2",
+      "ptx_sha256": "3763b06b28a1380b3a529049cfd0a9d3a814379849a8f923e034970419e52791",
+      "cubin_bytes": 48016,
+      "cubin_sha256": "c4599eb82ba244215cdb4050602b3b5abd73bc325637677c86c3a6f4bd59ea40",
+      "registers": 253,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fd0",
+      "slots": 476,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 2
+      },
+      "ldg_next_mention": [
+        [
+          68,
+          160,
+          "PRMT",
+          "R234, R233, 0x4410, RZ"
+        ],
+        [
+          227,
+          110,
+          "PRMT",
+          "R224, R229, 0x4410, RZ"
+        ],
+        [
+          283,
+          131,
+          "PRMT",
+          "R192, R3, 0x4410, RZ"
+        ],
+        [
+          334,
+          195,
+          "PRMT",
+          "R250, R234, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "candidate",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 14,
+      "sink": "write",
+      "ptxas": "-O2",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O2",
+        "-no-cache"
+      ],
+      "unit_sha256": "1168c6a6147edca8954e447e430438a0a704308358ac4e7844d72f04dd0fb2b2",
+      "ptx_sha256": "3763b06b28a1380b3a529049cfd0a9d3a814379849a8f923e034970419e52791",
+      "cubin_bytes": 55792,
+      "cubin_sha256": "8645aa7918e60b63476a65e0f840ed051a69162dde3726db87891a589bb63af7",
+      "registers": 255,
+      "spill_stores_B": 236,
+      "spill_loads_B": 304,
+      "loop_start": "0x3300",
+      "loop_end": "0x5b50",
+      "slots": 646,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 28,
+        "STL": 17,
+        "LDC": 0,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          11,
+          19,
+          "STL",
+          "[R1+0x40], R98"
+        ],
+        [
+          308,
+          164,
+          "PRMT",
+          "R28, R244, 0x4410, RZ"
+        ],
+        [
+          414,
+          158,
+          "PRMT",
+          "R245, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          416,
+          207,
+          "STL",
+          "[R1+0x48], R246"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "candidate",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 14,
+      "sink": "write",
+      "ptxas": "-O3",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O3",
+        "-no-cache"
+      ],
+      "unit_sha256": "1168c6a6147edca8954e447e430438a0a704308358ac4e7844d72f04dd0fb2b2",
+      "ptx_sha256": "3763b06b28a1380b3a529049cfd0a9d3a814379849a8f923e034970419e52791",
+      "cubin_bytes": 55792,
+      "cubin_sha256": "23fccbcfc1dff4ba3dfdf10e43b632a34f117fab3d9cf3e4f0721963162656f1",
+      "registers": 255,
+      "spill_stores_B": 236,
+      "spill_loads_B": 304,
+      "loop_start": "0x3300",
+      "loop_end": "0x5b50",
+      "slots": 646,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 28,
+        "STL": 17,
+        "LDC": 0,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          11,
+          19,
+          "STL",
+          "[R1+0x40], R98"
+        ],
+        [
+          308,
+          164,
+          "PRMT",
+          "R28, R244, 0x4410, RZ"
+        ],
+        [
+          414,
+          158,
+          "PRMT",
+          "R245, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          416,
+          207,
+          "STL",
+          "[R1+0x48], R246"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "candidate",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 14,
+      "sink": "consume",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "87aeff3d039248c02b4dad647f8a5a69c2f254ee64dd29605ddeb1f8f157c714",
+      "ptx_sha256": "508bb483f483beca8900554ef62e2c6fd82121945ffb83c8e428fc0357253cc9",
+      "cubin_bytes": 46432,
+      "cubin_sha256": "da8ede03fe1e70aefd7ba525932a9a6a72c372c28baa0aa0baa60bde541fa814",
+      "registers": 253,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fd0",
+      "slots": 476,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 2
+      },
+      "ldg_next_mention": [
+        [
+          68,
+          160,
+          "PRMT",
+          "R234, R233, 0x4410, RZ"
+        ],
+        [
+          227,
+          110,
+          "PRMT",
+          "R224, R229, 0x4410, RZ"
+        ],
+        [
+          283,
+          131,
+          "PRMT",
+          "R192, R3, 0x4410, RZ"
+        ],
+        [
+          334,
+          195,
+          "PRMT",
+          "R250, R234, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "candidate",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 14,
+      "sink": "consume",
+      "ptxas": "-O2",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O2",
+        "-no-cache"
+      ],
+      "unit_sha256": "87aeff3d039248c02b4dad647f8a5a69c2f254ee64dd29605ddeb1f8f157c714",
+      "ptx_sha256": "508bb483f483beca8900554ef62e2c6fd82121945ffb83c8e428fc0357253cc9",
+      "cubin_bytes": 55208,
+      "cubin_sha256": "7b127137b1e75d38223f6138f6e4e01de374256b8a1254f7f799befb05509618",
+      "registers": 255,
+      "spill_stores_B": 236,
+      "spill_loads_B": 304,
+      "loop_start": "0x3300",
+      "loop_end": "0x5b50",
+      "slots": 646,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 28,
+        "STL": 17,
+        "LDC": 0,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          11,
+          19,
+          "STL",
+          "[R1+0x40], R98"
+        ],
+        [
+          308,
+          164,
+          "PRMT",
+          "R28, R244, 0x4410, RZ"
+        ],
+        [
+          414,
+          158,
+          "PRMT",
+          "R245, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          416,
+          207,
+          "STL",
+          "[R1+0x48], R246"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "candidate",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 14,
+      "sink": "consume",
+      "ptxas": "-O3",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O3",
+        "-no-cache"
+      ],
+      "unit_sha256": "87aeff3d039248c02b4dad647f8a5a69c2f254ee64dd29605ddeb1f8f157c714",
+      "ptx_sha256": "508bb483f483beca8900554ef62e2c6fd82121945ffb83c8e428fc0357253cc9",
+      "cubin_bytes": 55208,
+      "cubin_sha256": "aef8a359d1470be1d93c9c9d675d2a642eef4ecf42c5d73ee92c8e244a5740a0",
+      "registers": 255,
+      "spill_stores_B": 236,
+      "spill_loads_B": 304,
+      "loop_start": "0x3300",
+      "loop_end": "0x5b50",
+      "slots": 646,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 28,
+        "STL": 17,
+        "LDC": 0,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          11,
+          19,
+          "STL",
+          "[R1+0x40], R98"
+        ],
+        [
+          308,
+          164,
+          "PRMT",
+          "R28, R244, 0x4410, RZ"
+        ],
+        [
+          414,
+          158,
+          "PRMT",
+          "R245, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          416,
+          207,
+          "STL",
+          "[R1+0x48], R246"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 0,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "5fdda5f6ea2fa24e71a3be834f7f455b8752691275eef0b70f6faa51ec717df0",
+      "ptx_sha256": "cb726e1c79ba1bd0bf8baf5b2ba10b6b3f76ab3b090107cc078240dbcb1d32a9",
+      "cubin_bytes": 49560,
+      "cubin_sha256": "808226032f1f60f567cddfedcfeb8515f3fd6d1389ae465834323f77a0cf99a1",
+      "registers": 253,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3300",
+      "loop_end": "0x5300",
+      "slots": 513,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          102,
+          114,
+          "LEA",
+          "R249, R2, R243, RZ, 0x10"
+        ],
+        [
+          280,
+          92,
+          "PRMT",
+          "R224, R229, 0x4410, RZ"
+        ],
+        [
+          365,
+          52,
+          "LEA",
+          "R246, R3, R246, RZ, 0x10"
+        ],
+        [
+          371,
+          147,
+          "PRMT",
+          "R245, R233, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 1,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "e205b62e5e047493f2c06eeda3e6ff76479d7af35ff6cb66d0c8092aadbb0eac",
+      "ptx_sha256": "dc7c0846db9226eb8644849176dc820c7a3be549d0555814690da7230ef881ee",
+      "cubin_bytes": 49560,
+      "cubin_sha256": "3d229afb96b697fb49d2e4f8c1b02cd3e0cc2d48aceca45e2f32a11864e25bf7",
+      "registers": 253,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3300",
+      "loop_end": "0x5300",
+      "slots": 513,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          102,
+          114,
+          "LEA",
+          "R249, R2, R243, RZ, 0x10"
+        ],
+        [
+          280,
+          92,
+          "PRMT",
+          "R224, R229, 0x4410, RZ"
+        ],
+        [
+          365,
+          52,
+          "LEA",
+          "R246, R3, R246, RZ, 0x10"
+        ],
+        [
+          371,
+          147,
+          "PRMT",
+          "R245, R233, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 2,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "5f833e98f06b587177d9473fd78573fc0e6660a3a7d429706fbd4d79be1feced",
+      "ptx_sha256": "8e961146bdd6d53da85ab59bbe162eb84fb3392f872e4a888b37a1eb07b27743",
+      "cubin_bytes": 49560,
+      "cubin_sha256": "2138066e113efb43c26ee45b4f242a4a73cdd771fca14ce49d8fa451dd62f60b",
+      "registers": 253,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3300",
+      "loop_end": "0x5300",
+      "slots": 513,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          102,
+          114,
+          "LEA",
+          "R249, R2, R243, RZ, 0x10"
+        ],
+        [
+          280,
+          92,
+          "PRMT",
+          "R224, R229, 0x4410, RZ"
+        ],
+        [
+          365,
+          52,
+          "LEA",
+          "R246, R3, R246, RZ, 0x10"
+        ],
+        [
+          371,
+          147,
+          "PRMT",
+          "R245, R233, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 3,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "7359b42ef8a379cc0d9083d83cd8f2d776f495e8d0cb90ba457619b1d6f62dce",
+      "ptx_sha256": "5b0c1930983cc04194b3b08dc1de90b9eec94be72c0efb91c03feab743bdbd6b",
+      "cubin_bytes": 48280,
+      "cubin_sha256": "93b257e6db73a92d18eb158f94446cfda24d12f5885ddedcbd66721dc023e0ba",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3230",
+      "loop_end": "0x5030",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 4,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "73566d338a891fd697f38d2570c56ab19db951381b431fcc080ffbf35520f65d",
+      "ptx_sha256": "2766c0c42cfce4d6be5c92209f44454a8e2a51520aa2cb6fa7db86c3c84f2f18",
+      "cubin_bytes": 48280,
+      "cubin_sha256": "f648fb14d442325f11e47e78204312f68e1763c8803c6c78a9e679bac2925ca2",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 5,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "bf08d16fe8d1bc2e903cd7ccacfd84e9dcff1f91059c684d062391b063b7e9fd",
+      "ptx_sha256": "be21bf81dea06adbb545c974da939c080b71ac39794dd1ba4bb1d4dec9cce0d1",
+      "cubin_bytes": 48280,
+      "cubin_sha256": "a6e677a9a4be90518365548dbf07c116b4a2c7481bf553b0c72d1ffa34df52fd",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 6,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "52f09e21a38de38a4949cd9220d90dc5b3f1268460bc951a7cf9cf623553daff",
+      "ptx_sha256": "ec9d3a218b356cef61981b95f57e40ded32ebe763568d107dfc50895b335adbf",
+      "cubin_bytes": 48280,
+      "cubin_sha256": "3b5b4869e519106625bbed5be53027daa0a5d716f33806ec335d008fdd508ca9",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 7,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "af1e14601d14f1a0745eafb7883a6917c276d9e104986eca6f5f57442f68d39e",
+      "ptx_sha256": "e41a6653077bf16c97da640eac4efb5d6ef6d821a91bc46643834d3220340640",
+      "cubin_bytes": 49432,
+      "cubin_sha256": "ba3986c180080e93f5350711ae43c6359faac0b7b4c866bd1468ec5db9ecc2a1",
+      "registers": 254,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x32d0",
+      "loop_end": "0x5240",
+      "slots": 504,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          107,
+          125,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          329,
+          40,
+          "PRMT",
+          "R221, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          439,
+          6,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          441,
+          70,
+          "PRMT",
+          "R250, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 8,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "c11e2359266134269cd9a72ea686ef4ac384d49455f31f418e1170a72f82379c",
+      "ptx_sha256": "23dd7fb2a6108cbedb20aaa92670079482c0d65a698812c23bc96d57a0e12e2f",
+      "cubin_bytes": 48280,
+      "cubin_sha256": "a9d53912b5dc02731007af2f2aad832129c5c292302f3132784d6f0c8356e65c",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 9,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "d8b2c4fe5d96cf705c4147ceea3c4a116dde1506d5a5f29fc0056b9423e7b27d",
+      "ptx_sha256": "ba0f8032b4dbfc6a59ce6009ab9420b7311aa02a21767585f04930fc6550623a",
+      "cubin_bytes": 48280,
+      "cubin_sha256": "f19c6aafc20fd44fdb6f6cdac7677a44ffb2d299b5a5a64482650b32e6d5ac4b",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 10,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "663602d3c3b09429e0e74f3e1d156cea5aea000d2b785739305567677f6dd198",
+      "ptx_sha256": "bd567fa7e31cb97835b97c0b19d231815cb0f9da37b3e45d87a0835549a1226e",
+      "cubin_bytes": 48280,
+      "cubin_sha256": "05c1c98f490ae174176edfaf085e91d974ca4d3083720d7ca9f4fd8940aa3bcc",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 11,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "df068dadc9dc344991950cf4092e55b731da2e5cf14f70b950401e9baa62c3d7",
+      "ptx_sha256": "384b09ea35ef675e76bd1c959ede04fb8bb81401539f786075d830ad81c3b772",
+      "cubin_bytes": 48280,
+      "cubin_sha256": "154a0bbf06c292d8a3c0f77e44ed2c680dfd8d8c3c572ffc0cb3a342f9adea5e",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 12,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "2a0182af08a1ec75e21e1a9d9202da3356a166b5879f0f86e7ba8e096e245b8f",
+      "ptx_sha256": "5b4438f81c71b1222287c106254b62416fb3b0f9f9c3bc4ac4d480b5ea5598fc",
+      "cubin_bytes": 49560,
+      "cubin_sha256": "56e2b73efa39c7e70ee3ca7845de7a9485034a0c62b7bb94834876a7119239ec",
+      "registers": 253,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3300",
+      "loop_end": "0x5300",
+      "slots": 513,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          102,
+          114,
+          "LEA",
+          "R249, R2, R243, RZ, 0x10"
+        ],
+        [
+          280,
+          92,
+          "PRMT",
+          "R224, R229, 0x4410, RZ"
+        ],
+        [
+          365,
+          52,
+          "LEA",
+          "R246, R3, R246, RZ, 0x10"
+        ],
+        [
+          371,
+          147,
+          "PRMT",
+          "R245, R233, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 13,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "4e9df610033e1d43b936e6a214ae1e3db3557f93d078c22b3fa88ed16a35ea3a",
+      "ptx_sha256": "8e40fc7242060adba1dc2b266dc919fa26d39c346f3fc108c6b1e83d2fca76f0",
+      "cubin_bytes": 50704,
+      "cubin_sha256": "0f8318b4af203dbe08ee6421c35a985338f24981d3e446f093f55b7fe60df3ba",
+      "registers": 250,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3390",
+      "loop_end": "0x54a0",
+      "slots": 530,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          107,
+          151,
+          "PRMT",
+          "R226, R230, 0x4410, RZ"
+        ],
+        [
+          246,
+          133,
+          "PRMT",
+          "R192, R229, 0x4410, RZ"
+        ],
+        [
+          345,
+          95,
+          "PRMT",
+          "R192, R3, 0x4410, RZ"
+        ],
+        [
+          438,
+          101,
+          "PRMT",
+          "R244, R233, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 14,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "1168c6a6147edca8954e447e430438a0a704308358ac4e7844d72f04dd0fb2b2",
+      "ptx_sha256": "3763b06b28a1380b3a529049cfd0a9d3a814379849a8f923e034970419e52791",
+      "cubin_bytes": 48016,
+      "cubin_sha256": "c4599eb82ba244215cdb4050602b3b5abd73bc325637677c86c3a6f4bd59ea40",
+      "registers": 253,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fd0",
+      "slots": 476,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 2
+      },
+      "ldg_next_mention": [
+        [
+          68,
+          160,
+          "PRMT",
+          "R234, R233, 0x4410, RZ"
+        ],
+        [
+          227,
+          110,
+          "PRMT",
+          "R224, R229, 0x4410, RZ"
+        ],
+        [
+          283,
+          131,
+          "PRMT",
+          "R192, R3, 0x4410, RZ"
+        ],
+        [
+          334,
+          195,
+          "PRMT",
+          "R250, R234, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 15,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "5b026a2a0f30aad814a232297ccc573b49676fcf457f0abbf6a5dd846710cd7c",
+      "ptx_sha256": "433443144fa6da853976cf673ccf0c61cbc342c8d8ecf1491a9a62deae6547b4",
+      "cubin_bytes": 48016,
+      "cubin_sha256": "5c3d186a452891102702d6d07aec2e42a3328ac8ef6dcb514065932aadbe1633",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fd0",
+      "slots": 476,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 2
+      },
+      "ldg_next_mention": [
+        [
+          85,
+          95,
+          "PRMT",
+          "R230, R229.reuse, 0x4410, RZ"
+        ],
+        [
+          234,
+          88,
+          "PRMT",
+          "R228, R225, 0x4410, RZ"
+        ],
+        [
+          246,
+          163,
+          "PRMT",
+          "R100, R3, 0x4410, RZ"
+        ],
+        [
+          423,
+          77,
+          "PRMT",
+          "R230, R236, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 16,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "31916e6e5b79c67e50f095203ae9e7591127be920421b1b53ba85675fe45e159",
+      "ptx_sha256": "b62cc29c0c26c6fec0efa9652333b21751c3e9252485c960b55ae6b322931e99",
+      "cubin_bytes": 48016,
+      "cubin_sha256": "eb177e5bb4b1c6badff7c9875667a3d90e8e4d6bbc413eedd81a1ad15ab93b66",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fd0",
+      "slots": 476,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 2
+      },
+      "ldg_next_mention": [
+        [
+          85,
+          95,
+          "PRMT",
+          "R230, R229.reuse, 0x4410, RZ"
+        ],
+        [
+          234,
+          88,
+          "PRMT",
+          "R228, R225, 0x4410, RZ"
+        ],
+        [
+          246,
+          163,
+          "PRMT",
+          "R100, R3, 0x4410, RZ"
+        ],
+        [
+          425,
+          75,
+          "PRMT",
+          "R230, R236, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 17,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "10d493e09398534eefc4d280c97e28ba2d6ceed17a94e0989f92bf4fd2b67ff0",
+      "ptx_sha256": "19e06782afff4410241e7c2292a54c7c1f619ec051d503f54fb234c8560b7fc8",
+      "cubin_bytes": 48016,
+      "cubin_sha256": "259597ebfa70cea8be8846142a708fbaa7c01f15e75017996797688f795a719c",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fd0",
+      "slots": 476,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 2
+      },
+      "ldg_next_mention": [
+        [
+          85,
+          95,
+          "PRMT",
+          "R230, R229.reuse, 0x4410, RZ"
+        ],
+        [
+          234,
+          88,
+          "PRMT",
+          "R228, R225, 0x4410, RZ"
+        ],
+        [
+          246,
+          163,
+          "PRMT",
+          "R100, R3, 0x4410, RZ"
+        ],
+        [
+          425,
+          75,
+          "PRMT",
+          "R230, R236, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 18,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "5d50b50f9ae2113bf7451819e045838d2a448b11d9abf5046144b0499f96f63c",
+      "ptx_sha256": "9e0c891c2869278e75895fbe9c2cf266319a50899b0ef6e482a5e916c9c21777",
+      "cubin_bytes": 48016,
+      "cubin_sha256": "99977a15374b225bd78a5ed334daa3544c4719eaa131ad590fbb5de9413fc14d",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fd0",
+      "slots": 476,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 2
+      },
+      "ldg_next_mention": [
+        [
+          85,
+          95,
+          "PRMT",
+          "R230, R229.reuse, 0x4410, RZ"
+        ],
+        [
+          234,
+          88,
+          "PRMT",
+          "R228, R225, 0x4410, RZ"
+        ],
+        [
+          246,
+          163,
+          "PRMT",
+          "R100, R3, 0x4410, RZ"
+        ],
+        [
+          425,
+          75,
+          "PRMT",
+          "R230, R236, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 19,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "5cc4a635775840f22ef1313622a93f3104a070313f79bd5164c91d8e8e905c57",
+      "ptx_sha256": "68e9267b73053c3c90bfeeef1d9ec386abc329da56c7d0edda1396db60e5daa0",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "38b94eee24b645867eb7375cfe8254ee2bd9e4d323a1f1b6496b0eb6468a8860",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          420,
+          82,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 20,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "561088459ace2001d9fa5d3f97b627392d505886f862b9b6461bd92448d3c2ee",
+      "ptx_sha256": "051d6924ba39a01640c62ccb3aa24d2cc1a6ffaff3a2b65ed4b76723f7626315",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "cfc8d35573497c42fcc7296bd14a50460fc9c6aaeaca8a310cc6ebc134321f3b",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          420,
+          82,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 21,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "9af7356b6a31fd8210cbe8baf05b0b2c72ec0cf89a6386818fabdb9f846e9c47",
+      "ptx_sha256": "6e773e092a4e42df02e7417c459bf8026637d87b026e4662efa45a9eea846872",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "1bab2a7c748a4a7d6eef2c43b2fa55be375521690dc556640e30c907f5930f9e",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          421,
+          81,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 22,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "f69423992327a9c6e402f76c59092eb0ce72383f81f35ea47220f2ff1a599ec4",
+      "ptx_sha256": "6392edbe3c178f6a549cb9817f79001de3a44e543d3d8fa1adb255bccbe66c89",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "0fb3758a48cdb2319e14414f1964d68ef63eafbc71235af4d374d9a5ce6e7f13",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          422,
+          80,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 23,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "a6938ad5e9fabaff8a0d31fac30a905a59666e5b458cce75371a2150b1d4b9b9",
+      "ptx_sha256": "09c44a3091e7e799d4ad1bad738e7e9c0b1d46c452690f0c95a0043398e1deaf",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "6f41bbfd005eaeb428a3c27d725ef66978edc872a6d7fc8e82f38b73723faba6",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          423,
+          79,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 24,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "59d7cadb289366c29ab26cb2c779e4bea6c2cc22ee8f8ab830eab20db00c243b",
+      "ptx_sha256": "8e41d2a1cdc1953f51774c01e7e30955352562cb75ac7059490a5cdf2b35a8fd",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "834a4fb1c2655de181cf290cb402a14ea2a2caa9e4f1ed2dda00e2f4b68b7c3f",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fb0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          424,
+          78,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 25,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "137d00c5c1eb2e3f7a77fc7b148cffa0a370f7cf37ee83d47e051473a1ba593c",
+      "ptx_sha256": "7834e569d74f87be1a612063d5f9b2a8c726ca8119eff5c3e8c2ffb11f9858c5",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "74edb877e5b14674305c106eddd66dbaaf761b13f1aec534acbd22d256255e6f",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fb0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          429,
+          73,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 26,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "b0c8c8e168f3bde87ee69596c465d19f6cc877054d517691493604c64c30924d",
+      "ptx_sha256": "ec23ba36b15ea75abdffc3994effc264bf0f747a5ba2a506dcaab32581f13695",
+      "cubin_bytes": 48032,
+      "cubin_sha256": "3fc79777b08a38e34a7b5889a64e849e7d4107b0374c753075a1bce4f5ecaec2",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4f80",
+      "slots": 472,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          116,
+          103,
+          "PRMT",
+          "R14, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          35,
+          "PRMT",
+          "R226, R224, 0x4410, RZ"
+        ],
+        [
+          381,
+          25,
+          "PRMT",
+          "R224, R3, 0x4410, RZ"
+        ],
+        [
+          423,
+          72,
+          "PRMT",
+          "R228, R233, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 27,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "621cb3f2f30ee81bde4835367dad53243ed9f0f8f73941871e7924ef97a71699",
+      "ptx_sha256": "30f912bf61d7b480c80d1de5cbdd74ff2d9b9e70f97ea19de7471a1dab413634",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "25b320d3662dfebc31dc53ab3092d31eba3cd7a82c08c3d45f002c1fc7b15f3f",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fb0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          431,
+          71,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 28,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "217dd30be32be2c54c8b066970519b4e51b2865ac177138f34a668b797dec06d",
+      "ptx_sha256": "119c4ceb720a714e179e08b8e41977ac83f7684b5a7ab5c3a9c88ba35bb8af10",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "247f550a3846e32686030e9322089fe798ac4eb89fadf559fc22ab3a5ff4e05b",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fb0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          431,
+          71,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 29,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "41abba7e1077d2fadc2bdf3f6f932214f972d747c6e28edbb2785f59470412af",
+      "ptx_sha256": "9cbc48faa4ab64b1aceca43d38a875ea9dfbde141c82350ba0bca7fb4f0f1dd6",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "57e280bd8c49379bfb085eb7fd15145098cbcb530c494d4498ed01bf7f23f69f",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fb0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          431,
+          71,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 30,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "8f0d5cd316c4e4904d9da6b9a824e0e0d763846227d6ead65aff0eb3d9b80cb8",
+      "ptx_sha256": "e81bea8fb260bbd7cc326c6c24253383f609c64071bb30533e0b37e18bfe07cd",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "c2445106577403fdf8017d3747145454e229566a9a09c1c2c0dc6f9f61352c57",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          433,
+          69,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 31,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "e5560b3b8395993bf9d40899c90c41336f5f2eb0b375b9a6f6c6f3084d8ccd0f",
+      "ptx_sha256": "683fad2101ebb3dc5c57005def49b7d8ca245888a46f1c77326e30de1bb081d9",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "bd87ff6d53407fe9fe7ffac619e452abee9e4161a09db78351c8cd8a5a7d4225",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fb0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R230, R2, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R192, R2, 0x4410, RZ"
+        ],
+        [
+          433,
+          64,
+          "PRMT",
+          "R43, R232, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 32,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "151fbb30b08dfd99b14b91ecb8716437ae4669f3069888efaea56c030a8c4e43",
+      "ptx_sha256": "b4c7fbfdea56a12e5e5a5bbe6f9c71a47f5152950ffab6c7cd1bb38566045f2d",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "0fb61820470fb242d16e3266c28834c6132aae74fe453b9ecc48af07c1470722",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4f90",
+      "slots": 473,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          155,
+          67,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          444,
+          57,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 33,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "0f1d13080428b404eb9a85e9b74d5252a6fa9c1d1d98a9a14019499ff097b368",
+      "ptx_sha256": "6c877559c268cdec665657efc77ee9658de0eb18d4de72a27682b63c47a3d1e5",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "f0f4f2514a326c585f0787cf78e1b66e936a8d1710cfe3b83ecd2e7b32c16e5c",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4f90",
+      "slots": 473,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          155,
+          67,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          444,
+          57,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 34,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 1,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "7c26e33d613af68e6c0cf8ebbd8fe07e212f19da7b0b962b66e9966c3b5981e5",
+      "ptx_sha256": "a86205e06b91014801cf831232db6c470846d7c45585a6ed00d22838a9aeae39",
+      "cubin_bytes": 48032,
+      "cubin_sha256": "9171306575948e5a3200a6c9b4ac762fc62f65101fecdb44b90d3bbde8d1f330",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4f80",
+      "slots": 472,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 0
+      },
+      "ldg_next_mention": [
+        [
+          155,
+          67,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          437,
+          63,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 0,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "5fdda5f6ea2fa24e71a3be834f7f455b8752691275eef0b70f6faa51ec717df0",
+      "ptx_sha256": "4d1ee82e51b82224bcf779f6226a46f2df63bbb60cf8f281f69c467a20433c73",
+      "cubin_bytes": 48280,
+      "cubin_sha256": "0d7342aa892a16a448ecbd716910a2f29336b4b356e93dd462363f8e8335d2a3",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3230",
+      "loop_end": "0x5030",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 1,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "e205b62e5e047493f2c06eeda3e6ff76479d7af35ff6cb66d0c8092aadbb0eac",
+      "ptx_sha256": "f62f49782db14eaf49740ba050b1ae3c46031e4b338ac19af898efdc0083c42e",
+      "cubin_bytes": 48280,
+      "cubin_sha256": "f4456f3f0f2ed555a3c6e48e3099ede3cfa38ee3c7e4a3b0bd1895ba7a5d9ac6",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3230",
+      "loop_end": "0x5030",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 2,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "5f833e98f06b587177d9473fd78573fc0e6660a3a7d429706fbd4d79be1feced",
+      "ptx_sha256": "3272ca2d698a7004049c5842aed4ce27128fac6b67de0352fed7c7734d44d08a",
+      "cubin_bytes": 48280,
+      "cubin_sha256": "cf1ea1ce5c63a1c02d43e5bd1d55bf9d0f859a38ec223d084eadbbbad73e5a1b",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3230",
+      "loop_end": "0x5030",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 3,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "7359b42ef8a379cc0d9083d83cd8f2d776f495e8d0cb90ba457619b1d6f62dce",
+      "ptx_sha256": "5b0c1930983cc04194b3b08dc1de90b9eec94be72c0efb91c03feab743bdbd6b",
+      "cubin_bytes": 48280,
+      "cubin_sha256": "93b257e6db73a92d18eb158f94446cfda24d12f5885ddedcbd66721dc023e0ba",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3230",
+      "loop_end": "0x5030",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 4,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "73566d338a891fd697f38d2570c56ab19db951381b431fcc080ffbf35520f65d",
+      "ptx_sha256": "2766c0c42cfce4d6be5c92209f44454a8e2a51520aa2cb6fa7db86c3c84f2f18",
+      "cubin_bytes": 48280,
+      "cubin_sha256": "f648fb14d442325f11e47e78204312f68e1763c8803c6c78a9e679bac2925ca2",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 5,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "bf08d16fe8d1bc2e903cd7ccacfd84e9dcff1f91059c684d062391b063b7e9fd",
+      "ptx_sha256": "be21bf81dea06adbb545c974da939c080b71ac39794dd1ba4bb1d4dec9cce0d1",
+      "cubin_bytes": 48280,
+      "cubin_sha256": "a6e677a9a4be90518365548dbf07c116b4a2c7481bf553b0c72d1ffa34df52fd",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 6,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "52f09e21a38de38a4949cd9220d90dc5b3f1268460bc951a7cf9cf623553daff",
+      "ptx_sha256": "87c47a689d5d0b2fd92f9e1fa9f80f0b8b662ec204f2d54572efcb30328c487e",
+      "cubin_bytes": 49432,
+      "cubin_sha256": "a46181d5a923b2f0ce2c984ef16460c4c10955407b05715dea7be786b1c92711",
+      "registers": 254,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x32d0",
+      "loop_end": "0x5240",
+      "slots": 504,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          107,
+          125,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          329,
+          40,
+          "PRMT",
+          "R221, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          439,
+          6,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          441,
+          70,
+          "PRMT",
+          "R250, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 7,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "af1e14601d14f1a0745eafb7883a6917c276d9e104986eca6f5f57442f68d39e",
+      "ptx_sha256": "1f5ba94561afd7c785c56711d97ae7a5e1cedf2c470a31644643c06bf9b50560",
+      "cubin_bytes": 48280,
+      "cubin_sha256": "9caaf8d998071ee5fd1bfbb8169f923894554029d817d42934d021dd404e08d5",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 8,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "c11e2359266134269cd9a72ea686ef4ac384d49455f31f418e1170a72f82379c",
+      "ptx_sha256": "23dd7fb2a6108cbedb20aaa92670079482c0d65a698812c23bc96d57a0e12e2f",
+      "cubin_bytes": 48280,
+      "cubin_sha256": "a9d53912b5dc02731007af2f2aad832129c5c292302f3132784d6f0c8356e65c",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 9,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "d8b2c4fe5d96cf705c4147ceea3c4a116dde1506d5a5f29fc0056b9423e7b27d",
+      "ptx_sha256": "ba0f8032b4dbfc6a59ce6009ab9420b7311aa02a21767585f04930fc6550623a",
+      "cubin_bytes": 48280,
+      "cubin_sha256": "f19c6aafc20fd44fdb6f6cdac7677a44ffb2d299b5a5a64482650b32e6d5ac4b",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 10,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "663602d3c3b09429e0e74f3e1d156cea5aea000d2b785739305567677f6dd198",
+      "ptx_sha256": "bd567fa7e31cb97835b97c0b19d231815cb0f9da37b3e45d87a0835549a1226e",
+      "cubin_bytes": 48280,
+      "cubin_sha256": "05c1c98f490ae174176edfaf085e91d974ca4d3083720d7ca9f4fd8940aa3bcc",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 11,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "df068dadc9dc344991950cf4092e55b731da2e5cf14f70b950401e9baa62c3d7",
+      "ptx_sha256": "384b09ea35ef675e76bd1c959ede04fb8bb81401539f786075d830ad81c3b772",
+      "cubin_bytes": 48280,
+      "cubin_sha256": "154a0bbf06c292d8a3c0f77e44ed2c680dfd8d8c3c572ffc0cb3a342f9adea5e",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 12,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "2a0182af08a1ec75e21e1a9d9202da3356a166b5879f0f86e7ba8e096e245b8f",
+      "ptx_sha256": "5b4438f81c71b1222287c106254b62416fb3b0f9f9c3bc4ac4d480b5ea5598fc",
+      "cubin_bytes": 49560,
+      "cubin_sha256": "56e2b73efa39c7e70ee3ca7845de7a9485034a0c62b7bb94834876a7119239ec",
+      "registers": 253,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3300",
+      "loop_end": "0x5300",
+      "slots": 513,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          102,
+          114,
+          "LEA",
+          "R249, R2, R243, RZ, 0x10"
+        ],
+        [
+          280,
+          92,
+          "PRMT",
+          "R224, R229, 0x4410, RZ"
+        ],
+        [
+          365,
+          52,
+          "LEA",
+          "R246, R3, R246, RZ, 0x10"
+        ],
+        [
+          371,
+          147,
+          "PRMT",
+          "R245, R233, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 13,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "4e9df610033e1d43b936e6a214ae1e3db3557f93d078c22b3fa88ed16a35ea3a",
+      "ptx_sha256": "09efe91911c8d4c3b8ebbb72a1aba19119f3fae1a76d8ece8b9a8bed7aa11d03",
+      "cubin_bytes": 49560,
+      "cubin_sha256": "02641563f5b433366f3abaf8895104cfc4589743fabe351799889f441356bcf7",
+      "registers": 253,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3300",
+      "loop_end": "0x5300",
+      "slots": 513,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          102,
+          114,
+          "LEA",
+          "R249, R2, R243, RZ, 0x10"
+        ],
+        [
+          280,
+          92,
+          "PRMT",
+          "R224, R229, 0x4410, RZ"
+        ],
+        [
+          365,
+          52,
+          "LEA",
+          "R246, R3, R246, RZ, 0x10"
+        ],
+        [
+          371,
+          147,
+          "PRMT",
+          "R245, R233, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 14,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "1168c6a6147edca8954e447e430438a0a704308358ac4e7844d72f04dd0fb2b2",
+      "ptx_sha256": "3763b06b28a1380b3a529049cfd0a9d3a814379849a8f923e034970419e52791",
+      "cubin_bytes": 48016,
+      "cubin_sha256": "c4599eb82ba244215cdb4050602b3b5abd73bc325637677c86c3a6f4bd59ea40",
+      "registers": 253,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fd0",
+      "slots": 476,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 2
+      },
+      "ldg_next_mention": [
+        [
+          68,
+          160,
+          "PRMT",
+          "R234, R233, 0x4410, RZ"
+        ],
+        [
+          227,
+          110,
+          "PRMT",
+          "R224, R229, 0x4410, RZ"
+        ],
+        [
+          283,
+          131,
+          "PRMT",
+          "R192, R3, 0x4410, RZ"
+        ],
+        [
+          334,
+          195,
+          "PRMT",
+          "R250, R234, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 15,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "5b026a2a0f30aad814a232297ccc573b49676fcf457f0abbf6a5dd846710cd7c",
+      "ptx_sha256": "433443144fa6da853976cf673ccf0c61cbc342c8d8ecf1491a9a62deae6547b4",
+      "cubin_bytes": 48016,
+      "cubin_sha256": "5c3d186a452891102702d6d07aec2e42a3328ac8ef6dcb514065932aadbe1633",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fd0",
+      "slots": 476,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 2
+      },
+      "ldg_next_mention": [
+        [
+          85,
+          95,
+          "PRMT",
+          "R230, R229.reuse, 0x4410, RZ"
+        ],
+        [
+          234,
+          88,
+          "PRMT",
+          "R228, R225, 0x4410, RZ"
+        ],
+        [
+          246,
+          163,
+          "PRMT",
+          "R100, R3, 0x4410, RZ"
+        ],
+        [
+          423,
+          77,
+          "PRMT",
+          "R230, R236, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 16,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "31916e6e5b79c67e50f095203ae9e7591127be920421b1b53ba85675fe45e159",
+      "ptx_sha256": "b62cc29c0c26c6fec0efa9652333b21751c3e9252485c960b55ae6b322931e99",
+      "cubin_bytes": 48016,
+      "cubin_sha256": "eb177e5bb4b1c6badff7c9875667a3d90e8e4d6bbc413eedd81a1ad15ab93b66",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fd0",
+      "slots": 476,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 2
+      },
+      "ldg_next_mention": [
+        [
+          85,
+          95,
+          "PRMT",
+          "R230, R229.reuse, 0x4410, RZ"
+        ],
+        [
+          234,
+          88,
+          "PRMT",
+          "R228, R225, 0x4410, RZ"
+        ],
+        [
+          246,
+          163,
+          "PRMT",
+          "R100, R3, 0x4410, RZ"
+        ],
+        [
+          425,
+          75,
+          "PRMT",
+          "R230, R236, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 17,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "10d493e09398534eefc4d280c97e28ba2d6ceed17a94e0989f92bf4fd2b67ff0",
+      "ptx_sha256": "19e06782afff4410241e7c2292a54c7c1f619ec051d503f54fb234c8560b7fc8",
+      "cubin_bytes": 48016,
+      "cubin_sha256": "259597ebfa70cea8be8846142a708fbaa7c01f15e75017996797688f795a719c",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fd0",
+      "slots": 476,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 2
+      },
+      "ldg_next_mention": [
+        [
+          85,
+          95,
+          "PRMT",
+          "R230, R229.reuse, 0x4410, RZ"
+        ],
+        [
+          234,
+          88,
+          "PRMT",
+          "R228, R225, 0x4410, RZ"
+        ],
+        [
+          246,
+          163,
+          "PRMT",
+          "R100, R3, 0x4410, RZ"
+        ],
+        [
+          425,
+          75,
+          "PRMT",
+          "R230, R236, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 18,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "5d50b50f9ae2113bf7451819e045838d2a448b11d9abf5046144b0499f96f63c",
+      "ptx_sha256": "9e0c891c2869278e75895fbe9c2cf266319a50899b0ef6e482a5e916c9c21777",
+      "cubin_bytes": 48016,
+      "cubin_sha256": "99977a15374b225bd78a5ed334daa3544c4719eaa131ad590fbb5de9413fc14d",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fd0",
+      "slots": 476,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 2
+      },
+      "ldg_next_mention": [
+        [
+          85,
+          95,
+          "PRMT",
+          "R230, R229.reuse, 0x4410, RZ"
+        ],
+        [
+          234,
+          88,
+          "PRMT",
+          "R228, R225, 0x4410, RZ"
+        ],
+        [
+          246,
+          163,
+          "PRMT",
+          "R100, R3, 0x4410, RZ"
+        ],
+        [
+          425,
+          75,
+          "PRMT",
+          "R230, R236, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 19,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "5cc4a635775840f22ef1313622a93f3104a070313f79bd5164c91d8e8e905c57",
+      "ptx_sha256": "68e9267b73053c3c90bfeeef1d9ec386abc329da56c7d0edda1396db60e5daa0",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "38b94eee24b645867eb7375cfe8254ee2bd9e4d323a1f1b6496b0eb6468a8860",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          420,
+          82,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 20,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "561088459ace2001d9fa5d3f97b627392d505886f862b9b6461bd92448d3c2ee",
+      "ptx_sha256": "051d6924ba39a01640c62ccb3aa24d2cc1a6ffaff3a2b65ed4b76723f7626315",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "cfc8d35573497c42fcc7296bd14a50460fc9c6aaeaca8a310cc6ebc134321f3b",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          420,
+          82,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 21,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "9af7356b6a31fd8210cbe8baf05b0b2c72ec0cf89a6386818fabdb9f846e9c47",
+      "ptx_sha256": "6e773e092a4e42df02e7417c459bf8026637d87b026e4662efa45a9eea846872",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "1bab2a7c748a4a7d6eef2c43b2fa55be375521690dc556640e30c907f5930f9e",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          421,
+          81,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 22,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "f69423992327a9c6e402f76c59092eb0ce72383f81f35ea47220f2ff1a599ec4",
+      "ptx_sha256": "6392edbe3c178f6a549cb9817f79001de3a44e543d3d8fa1adb255bccbe66c89",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "0fb3758a48cdb2319e14414f1964d68ef63eafbc71235af4d374d9a5ce6e7f13",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          422,
+          80,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 23,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "a6938ad5e9fabaff8a0d31fac30a905a59666e5b458cce75371a2150b1d4b9b9",
+      "ptx_sha256": "09c44a3091e7e799d4ad1bad738e7e9c0b1d46c452690f0c95a0043398e1deaf",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "6f41bbfd005eaeb428a3c27d725ef66978edc872a6d7fc8e82f38b73723faba6",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          423,
+          79,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 24,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "59d7cadb289366c29ab26cb2c779e4bea6c2cc22ee8f8ab830eab20db00c243b",
+      "ptx_sha256": "8e41d2a1cdc1953f51774c01e7e30955352562cb75ac7059490a5cdf2b35a8fd",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "834a4fb1c2655de181cf290cb402a14ea2a2caa9e4f1ed2dda00e2f4b68b7c3f",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fb0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          424,
+          78,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 25,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "137d00c5c1eb2e3f7a77fc7b148cffa0a370f7cf37ee83d47e051473a1ba593c",
+      "ptx_sha256": "7834e569d74f87be1a612063d5f9b2a8c726ca8119eff5c3e8c2ffb11f9858c5",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "74edb877e5b14674305c106eddd66dbaaf761b13f1aec534acbd22d256255e6f",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fb0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          429,
+          73,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 26,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "b0c8c8e168f3bde87ee69596c465d19f6cc877054d517691493604c64c30924d",
+      "ptx_sha256": "ec23ba36b15ea75abdffc3994effc264bf0f747a5ba2a506dcaab32581f13695",
+      "cubin_bytes": 48032,
+      "cubin_sha256": "3fc79777b08a38e34a7b5889a64e849e7d4107b0374c753075a1bce4f5ecaec2",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4f80",
+      "slots": 472,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          116,
+          103,
+          "PRMT",
+          "R14, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          35,
+          "PRMT",
+          "R226, R224, 0x4410, RZ"
+        ],
+        [
+          381,
+          25,
+          "PRMT",
+          "R224, R3, 0x4410, RZ"
+        ],
+        [
+          423,
+          72,
+          "PRMT",
+          "R228, R233, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 27,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "621cb3f2f30ee81bde4835367dad53243ed9f0f8f73941871e7924ef97a71699",
+      "ptx_sha256": "30f912bf61d7b480c80d1de5cbdd74ff2d9b9e70f97ea19de7471a1dab413634",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "25b320d3662dfebc31dc53ab3092d31eba3cd7a82c08c3d45f002c1fc7b15f3f",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fb0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          431,
+          71,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 28,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "217dd30be32be2c54c8b066970519b4e51b2865ac177138f34a668b797dec06d",
+      "ptx_sha256": "119c4ceb720a714e179e08b8e41977ac83f7684b5a7ab5c3a9c88ba35bb8af10",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "247f550a3846e32686030e9322089fe798ac4eb89fadf559fc22ab3a5ff4e05b",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fb0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          431,
+          71,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 29,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "41abba7e1077d2fadc2bdf3f6f932214f972d747c6e28edbb2785f59470412af",
+      "ptx_sha256": "9cbc48faa4ab64b1aceca43d38a875ea9dfbde141c82350ba0bca7fb4f0f1dd6",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "57e280bd8c49379bfb085eb7fd15145098cbcb530c494d4498ed01bf7f23f69f",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fb0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          431,
+          71,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 30,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "8f0d5cd316c4e4904d9da6b9a824e0e0d763846227d6ead65aff0eb3d9b80cb8",
+      "ptx_sha256": "e81bea8fb260bbd7cc326c6c24253383f609c64071bb30533e0b37e18bfe07cd",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "c2445106577403fdf8017d3747145454e229566a9a09c1c2c0dc6f9f61352c57",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          433,
+          69,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 31,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "e5560b3b8395993bf9d40899c90c41336f5f2eb0b375b9a6f6c6f3084d8ccd0f",
+      "ptx_sha256": "683fad2101ebb3dc5c57005def49b7d8ca245888a46f1c77326e30de1bb081d9",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "bd87ff6d53407fe9fe7ffac619e452abee9e4161a09db78351c8cd8a5a7d4225",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fb0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R230, R2, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R192, R2, 0x4410, RZ"
+        ],
+        [
+          433,
+          64,
+          "PRMT",
+          "R43, R232, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 32,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "151fbb30b08dfd99b14b91ecb8716437ae4669f3069888efaea56c030a8c4e43",
+      "ptx_sha256": "b4c7fbfdea56a12e5e5a5bbe6f9c71a47f5152950ffab6c7cd1bb38566045f2d",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "0fb61820470fb242d16e3266c28834c6132aae74fe453b9ecc48af07c1470722",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4f90",
+      "slots": 473,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          155,
+          67,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          444,
+          57,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 33,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "0f1d13080428b404eb9a85e9b74d5252a6fa9c1d1d98a9a14019499ff097b368",
+      "ptx_sha256": "6c877559c268cdec665657efc77ee9658de0eb18d4de72a27682b63c47a3d1e5",
+      "cubin_bytes": 48040,
+      "cubin_sha256": "f0f4f2514a326c585f0787cf78e1b66e936a8d1710cfe3b83ecd2e7b32c16e5c",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4f90",
+      "slots": 473,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          155,
+          67,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          444,
+          57,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 34,
+      "sink": "write",
+      "ptxas": "-O1",
+      "scan": 2,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O1",
+        "-no-cache"
+      ],
+      "unit_sha256": "7c26e33d613af68e6c0cf8ebbd8fe07e212f19da7b0b962b66e9966c3b5981e5",
+      "ptx_sha256": "a86205e06b91014801cf831232db6c470846d7c45585a6ed00d22838a9aeae39",
+      "cubin_bytes": 48032,
+      "cubin_sha256": "9171306575948e5a3200a6c9b4ac762fc62f65101fecdb44b90d3bbde8d1f330",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4f80",
+      "slots": 472,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 0
+      },
+      "ldg_next_mention": [
+        [
+          155,
+          67,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          437,
+          63,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    }
+  ],
+  "placement_unique_counts": {
+    "0": {
+      "ptx_sha256": 2,
+      "cubin_sha256": 2
+    },
+    "1": {
+      "ptx_sha256": 2,
+      "cubin_sha256": 2
+    },
+    "2": {
+      "ptx_sha256": 2,
+      "cubin_sha256": 2
+    },
+    "3": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "4": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "5": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "6": {
+      "ptx_sha256": 2,
+      "cubin_sha256": 2
+    },
+    "7": {
+      "ptx_sha256": 2,
+      "cubin_sha256": 2
+    },
+    "8": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "9": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "10": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "11": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "12": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "13": {
+      "ptx_sha256": 2,
+      "cubin_sha256": 2
+    },
+    "14": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "15": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "16": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "17": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "18": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "19": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "20": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "21": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "22": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "23": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "24": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "25": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "26": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "27": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "28": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "29": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "30": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "31": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "32": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "33": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    },
+    "34": {
+      "ptx_sha256": 1,
+      "cubin_sha256": 1
+    }
+  }
+}

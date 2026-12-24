@@ -1,5 +1,7 @@
 # Pearl K780 主循环的 INT8 调度与寄存器压力
 
+**后续实卡结果已发布。** [71 个配置、五组复测和持续计时](K780-DEVICE.md)未发现 PL 14 的稳定性能优势。继续以上游 -O1 为基线。下文保留首轮静态分析，新增编译可重复性检查。
+
 **这次消除了隔离编译中可见的一处寄存器溢出。** 在固定的 SM 12.0a 编译配置下，候选方案让每个线程少分配 2 个寄存器，稳态循环少了 36 个静态指令槽，同时新增 4 条常量内存读指令。没有运行 CUDA 内核，没有测到 TH/s 增益，也没有证据表明 D v2 已解除硬件限制。
 
 [候选补丁](k780_pipeline.patch) · [离线编译及指令统计](k780_pipeline.py) · [CPU 回归测试](k780_pipeline_check.py) · [53 组编译结果](k780_sass.json) · [历史频率分组](k780_historical_clocks.csv) · [上一轮列重排](PRL-INT8.md)
@@ -46,7 +48,7 @@ NVIDIA NVRTC 与 cuobjdump 13.2.51，C++20，sm_120a，ptxas -O1。上游常用�
 
 两组主要对照均含 160 条 IMMA、32 条 LDSM、25 条 LDS、17 条 STS 和 4 条 BAR。候选静态指令槽少 7.03%，包含分支路径和恒假谓词填充。动态执行次数、时钟周期和矿速均未测量。局部内存读取可能命中缓存，新增的常量内存读取也有成本。
 
-### 为什么选 14
+### PL 14 的选择依据与实测修正
 
 对合并方案扫描了 PL=0 到 34。用全局配对读取到目标寄存器下一次出现在循环指令中的最短静态间隔，粗略衡量可以留给加载的空间。这个指标不追踪实际依赖、缓存、分支或发射时序。每组结果保留了操作码与操作数，便于核对。原版最短间隔 170，候选 110。PL 26 和 34 虽然只有 472 个指令槽，最短间隔分别只有 25 和 37。PL 14 在这次 35 个合并方案中取得最大的最短间隔，仍小于原版，可能使访存延迟更难隐藏。
 
@@ -68,7 +70,20 @@ python -B k780_pipeline.py PATH_TO_SOURCE/kernels/kernel780.cu compile-audit --n
 python -B k780_pipeline_check.py compile-audit/k780_sass.json
 ```
 
-前两行不依赖 CUDA。第三行使用本机可信的 [NVRTC](https://docs.nvidia.com/cuda/nvrtc/index.html) 和 cuobjdump，不使用 CUDA 驱动接口或启动内核，临时对象在反汇编后清理。JSON 中 53 行包括 35 个预取位置和 18 个参数、输出方式及优化级别的对照。部分行使用相同配置，不能视为 53 次独立性能测量。
+前两行不依赖 CUDA。第三行使用本机可信的 NVRTC 和 cuobjdump，脚本不启动内核。旧版未关闭 [NVRTC 驱动缓存](https://docs.nvidia.com/cuda/archive/13.2.1/nvrtc/index.html#caching)，默认编译路径可能加载 CUDA 驱动并调用 cuInit。修订后的静态扫描显式传入 -no-cache。原有 53 行 JSON 保留为历史数据，其中有 35 个预取位置和 18 项对照，同配置的行不算独立性能测量。
+
+### 编译可重复性复核
+
+在第三行命令后加 `--placement-runs 2` 并使用全新目录，生成 18 + 2 × 35 = 88 条记录。修订版同时保存编译输入、PTX、CUBIN、工具摘要和参数。PTX 摘要去除结尾的一个 NUL。额外的虚拟目标检查只生成 PTX，逐次确认 CUBIN 长度为零。
+
+```text
+python -B k780_ptx.py PATH_TO_SOURCE/kernels/kernel780.cu PATH_TO_NVRTC_LIBRARY fresh-ptx.json --rounds 24
+python -B k780_pipeline_check.py k780_recompile.json
+```
+
+- [两轮完整扫描](k780_recompile.json)中，PL 0、1、2、6、7、13 在相同输入摘要下分别生成两种 PTX 和两种 CUBIN。PL 1 从 513 槽、253 寄存器变为 481 槽、255 寄存器。PL 13 从 530 槽、250 寄存器变为 513 槽、253 寄存器。单看寄存器数会漏掉额外指令。
+- [仅生成 PTX 的 216 次记录](k780_ptx.json)由[复现脚本](k780_ptx.py)在 compute_120a 虚拟架构下产生。PL 0、1、10、12、13 在各自的 24 次里出现两种 PTX。PL 3、14、30、33 本批各只有一种。另行核对的独立样本中 PL 3 在 80 次里有 66 和 14 次两种结果。未观察到变化不能证明它将始终不变。
+- 独立样本中的 PL 1 和 3 差异涉及共享内存基址和片段边界判断，PL 13 还涉及线程索引的重复计算。零 CUBIN 条件下的差异说明变化在获得 PTX 时已经出现。无法据此指定编译器的具体内部过程或断言每个 CUBIN 差异都带来性能变化。历史实测缺少逐项二进制摘要，重新编译不能补回该证据。
 
 在原文件副本上运行 git apply --check 和 git apply，输出与脚本直接生成的源码一致。使用 LF 换行的候选 SHA-256 为 `06488402ab0ecbf3473476aab20331cbb71d0ce10bef73a7bf7aad4f078fcbb8`。
 

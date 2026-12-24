@@ -93,12 +93,24 @@ def matrix(rng,k,order):
     return len(test)
 
 def validate(rows):
-    require(len(rows)==53,'incomplete sweep')
     all_pl=[r for r in rows if r['name']=='placement']
-    require(sorted(r['pl'] for r in all_pl)==list(range(35)),'missing PL')
-    require(len(all_pl)==35,'PL sweep count')
+    scans=sorted(set(r.get('scan',1) for r in all_pl))
+    require(scans and scans==list(range(1,len(scans)+1)),'non-contiguous scans')
+    require(len(rows)==18+35*len(scans),'incomplete sweep')
+    for s in scans:
+        require(sorted(r['pl'] for r in all_pl if r.get('scan',1)==s)==list(range(35)),'missing PL')
     picked=[x for x in rows if x['name']=='candidate' and x['sink']=='write' and x['ptxas']=='-O1'][0]
-    require(picked['pl']==14 and {**all_pl[14], 'name':'candidate'}==picked,'candidate does not match sweep')
+    require(picked['pl']==14,'unexpected candidate')
+    if 'scan' in picked:
+        for r in rows:
+            require('-no-cache' in r['options'] and r['cubin_bytes']>0,'compile record')
+            for k in ['unit_sha256','ptx_sha256','cubin_sha256']:
+                require(len(r[k])==64 and len(bytes.fromhex(r[k]))==32,'missing digest')
+        for pl in range(35):
+            require(len({r['unit_sha256'] for r in all_pl if r['pl']==pl})==1,'source drift')
+        require(all(r['unit_sha256']==picked['unit_sha256'] for r in all_pl if r['pl']==14),'PL14 input drift')
+    else:
+        require({**all_pl[14], 'name':'candidate'}==picked,'historical candidate mismatch')
     pairs=set()
     for r in rows:
         c=r['counts']

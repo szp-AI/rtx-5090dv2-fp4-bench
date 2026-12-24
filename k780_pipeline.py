@@ -1,4 +1,5 @@
-"""Compile-only SM120a matrix-loop experiment. No GPU driver, launches or miner.
+"""Compile-only SM120a matrix-loop experiment. No kernel launches or miner.
+The CLI disables the NVRTC cache. Default caching can initialize the CUDA driver.
 The generated candidate source is separate from temporary diagnostic objects.
 The transform expects pristine upstream source, never a running miner directory.
 """
@@ -96,7 +97,12 @@ def isolate(src,sink):
 }
 """
 
-def compile_only(lib, source, opt="-O1"):
+def compile_only(lib, source, opt="-O1", *, record=None, ptx_only=False):
+    """Return the original (binary, log) pair. Audited calls disable the cache.
+    Uninstrumented calls keep the initial device experiment's compiler options.
+    """
+    if ptx_only and record is None:
+        raise ValueError("PTX-only mode requires a metadata dictionary")
     ptr, sz, string = C.c_void_p, C.c_size_t, C.c_char_p
     def call(name, sig, *args):
         fn = getattr(lib, 'nvrtc' + name)
@@ -109,7 +115,10 @@ def compile_only(lib, source, opt="-O1"):
     check(call('CreateProgram', [C.POINTER(ptr),string,string,C.c_int,ptr,ptr],
                C.byref(prog), source.encode(), b'isolated.cu', 0, None, None))
     try:
-        opts = (string*4)(b'--gpu-architecture=sm_120a', b'--std=c++20', b'--ptxas-options=-v',('--ptxas-options='+opt).encode())
+        target='compute_120a' if ptx_only else 'sm_120a'
+        flags=['--gpu-architecture='+target,'--std=c++20','--ptxas-options=-v','--ptxas-options='+opt]
+        if record is not None: flags.append('-no-cache')
+        opts=(string*len(flags))(*(x.encode() for x in flags))
         rc = call('CompileProgram', [ptr,C.c_int,C.POINTER(string)], prog, len(opts), opts)
         def get(label):
             n = sz()
@@ -119,7 +128,20 @@ def compile_only(lib, source, opt="-O1"):
             return buf.raw
         log = (get('ProgramLog').rstrip(b'\0').decode(errors='replace'))
         if rc: raise RuntimeError(log)
-        return get('CUBIN'),log
+        if ptx_only:
+            n=sz()
+            check(call('GetCUBINSize',[ptr,C.POINTER(sz)],prog,C.byref(n)))
+            if n.value: raise RuntimeError('Unexpected binary with virtual target')
+            cub=b''
+        else:
+            cub=get('CUBIN')
+        if record is not None:
+            ptx=get('PTX').removesuffix(b'\0')
+            if not ptx: raise ValueError('Missing PTX')
+            record.update(options=flags,unit_sha256=hashlib.sha256(source.encode()).hexdigest(),
+                          ptx_sha256=hashlib.sha256(ptx).hexdigest(),cubin_bytes=len(cub),
+                          cubin_sha256=hashlib.sha256(cub).hexdigest() if cub else None)
+        return cub,log
     finally:
         check(call('DestroyProgram', [C.POINTER(ptr)], C.byref(prog)))
 
@@ -159,7 +181,8 @@ def spans(blk):
 
 
 def measure(lib, inspector, src, sink, opt):
-    cub,log=compile_only(lib,isolate(src,sink),opt)
+    audit={}
+    cub,log=compile_only(lib,isolate(src,sink),opt,record=audit)
     with tempfile.TemporaryDirectory() as tmp:
         f=Path(tmp)/'compile_only.cubin'
         f.write_bytes(cub)
@@ -172,7 +195,7 @@ def measure(lib, inspector, src, sink, opt):
     # Static cyclic slot distance to first later occurrence of a loaded register.
     # Report the consuming opcode to make destination-only matches auditable.
     use=spans(blk)
-    return dict(registers=val('registers'), spill_stores_B=val('bytes spill stores'),
+    return dict(**audit,registers=val('registers'), spill_stores_B=val('bytes spill stores'),
                 spill_loads_B=val('bytes spill loads'), loop_start=hex(lo), loop_end=hex(pc),
                 slots=len(blk), counts={k:c[k] for k in ('IMMA','LDG','LDSM','LDS','STS','BAR',
                 'LDL','STL','LDC','BRA','WARPSYNC','NOP','OFF')},
@@ -195,7 +218,10 @@ def main():
     a.add_argument('out',type=Path,help='A fresh output directory')
     a.add_argument('--nvrtc',type=Path,help='Local, trusted NVRTC library')
     a.add_argument('--cuobjdump',type=Path,help='Local, trusted cuobjdump')
+    a.add_argument('--placement-runs',type=int,default=1,help='Repeat the entire 35-position scan')
     args=a.parse_args()
+    if args.placement_runs<1 or (args.placement_runs>1 and not args.nvrtc):
+        a.error('Use a positive run count and supply both tools to repeat the scan')
     if bool(args.nvrtc)!=bool(args.cuobjdump):
         a.error('Provide both compiler paths or neither')
     src=args.upstream.read_bytes().replace(b'\r\n',b'\n')
@@ -226,13 +252,24 @@ def main():
               'nvrtc':f'{major.value}.{minor.value}',
               'cuobjdump':subprocess.check_output([str(inspector),'--version'],text=True).strip().splitlines()[-1],
               'launches':0,'measured_TH_s':None,'measured_TOPS':None}
+    metadata.update(placement_runs=args.placement_runs,
+                    nvrtc_sha256=hashlib.sha256(dll.read_bytes()).hexdigest(),
+                    cuobjdump_sha256=hashlib.sha256(inspector.read_bytes()).hexdigest())
     results=[]
-    for name,depth,remat,pl,sink,opt in plan():
+    for run in range(1,args.placement_runs+1):
+      for name,depth,remat,pl,sink,opt in plan():
+        if run>1 and name!='placement':continue
         stats=measure(lib,inspector,transform(src,depth,remat,pl),sink,opt)
         results.append(dict(name=name,depth=depth or 4,index_mad=remat,pl=pl,sink=sink,
-                            ptxas=opt,**stats))
+                            ptxas=opt,scan=run,**stats))
         print(name,pl,sink,opt,stats['slots'],stats['spill_stores_B'],stats['spill_loads_B'],flush=True)
-    payload=dict(metadata=metadata,rows=results)
+    unique={}
+    for pl in range(35):
+        subset=[r for r in results if r['name']=='placement' and r['pl']==pl]
+        if len(subset)!=args.placement_runs or len({r['unit_sha256'] for r in subset})!=1:
+            raise RuntimeError('Incomplete scan or mismatched compiler input')
+        unique[pl]={field:len({r[field] for r in subset}) for field in ['ptx_sha256','cubin_sha256']}
+    payload=dict(metadata=metadata,rows=results,placement_unique_counts=unique)
     (args.out/'k780_sass.json').write_bytes((json.dumps(payload,indent=2)+'\n').encode())
     if os.name=='nt':
         handle.close()
