@@ -1,5 +1,7 @@
 # RTX 5090 D v2 的 FP4 短时吞吐测试
 
+[K780 主循环调度与寄存器压力](K780-PIPELINE.md) · [候选补丁](k780_pipeline.patch) · [编译对照数据](k780_sass.json)　覆盖 35 个预取位置。仅做离线检查，尚无 GPU 实测增益。
+
 [Pearl INT8 离线内核实验](PRL-INT8.md) · [可复核数据](k780_offline.json)　已完成 CPU 校验与 SM 12.0 离线编译。候选内核尚未上卡，实际矿速增益未知。
 
 **Preliminary benchmark • no firmware or driver changes • no sustained unlock demonstrated**
