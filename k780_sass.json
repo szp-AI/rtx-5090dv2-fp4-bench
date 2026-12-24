@@ -1,0 +1,3141 @@
+{
+  "metadata": {
+    "source": "fd42725368988a4674278f2d8bfb3ea4f3cb4eb3",
+    "target": "sm_120a",
+    "dialect": "C++20",
+    "nvrtc": "13.2",
+    "cuobjdump": "Build cuda_13.2.r13.2/compiler.37434383_0",
+    "launches": 0,
+    "measured_TH_s": null,
+    "measured_TOPS": null
+  },
+  "rows": [
+    {
+      "name": "upstream",
+      "depth": 4,
+      "index_mad": false,
+      "pl": 20,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 8,
+      "spill_loads_B": 8,
+      "loop_start": "0x3380",
+      "loop_end": "0x5370",
+      "slots": 512,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 1,
+        "STL": 0,
+        "LDC": 0,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          88,
+          269,
+          "PRMT",
+          "R225, R3, 0x4410, RZ"
+        ],
+        [
+          251,
+          170,
+          "PRMT",
+          "R71, R238, 0x4410, RZ"
+        ],
+        [
+          293,
+          238,
+          "PRMT",
+          "R2, R241, 0x4410, RZ"
+        ],
+        [
+          455,
+          280,
+          "PRMT",
+          "R225, R237, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "upstream",
+      "depth": 4,
+      "index_mad": false,
+      "pl": 20,
+      "sink": "write",
+      "ptxas": "-O2",
+      "registers": 255,
+      "spill_stores_B": 280,
+      "spill_loads_B": 348,
+      "loop_start": "0x38e0",
+      "loop_end": "0x65e0",
+      "slots": 721,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 52,
+        "STL": 24,
+        "LDC": 1,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          269,
+          110,
+          "MOV",
+          "R164, R101"
+        ],
+        [
+          418,
+          45,
+          "STL",
+          "[R1+0x68], R28"
+        ],
+        [
+          462,
+          151,
+          "PRMT",
+          "R246, R3, 0x4410, RZ"
+        ],
+        [
+          661,
+          25,
+          "STL",
+          "[R1+0x60], R168"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "upstream",
+      "depth": 4,
+      "index_mad": false,
+      "pl": 20,
+      "sink": "write",
+      "ptxas": "-O3",
+      "registers": 255,
+      "spill_stores_B": 280,
+      "spill_loads_B": 348,
+      "loop_start": "0x38e0",
+      "loop_end": "0x65e0",
+      "slots": 721,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 52,
+        "STL": 24,
+        "LDC": 1,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          269,
+          110,
+          "MOV",
+          "R164, R101"
+        ],
+        [
+          418,
+          45,
+          "STL",
+          "[R1+0x68], R28"
+        ],
+        [
+          462,
+          151,
+          "PRMT",
+          "R246, R3, 0x4410, RZ"
+        ],
+        [
+          661,
+          25,
+          "STL",
+          "[R1+0x60], R168"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "upstream",
+      "depth": 4,
+      "index_mad": false,
+      "pl": 20,
+      "sink": "consume",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 8,
+      "spill_loads_B": 8,
+      "loop_start": "0x3380",
+      "loop_end": "0x5370",
+      "slots": 512,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 1,
+        "STL": 0,
+        "LDC": 0,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          88,
+          269,
+          "PRMT",
+          "R225, R3, 0x4410, RZ"
+        ],
+        [
+          251,
+          170,
+          "PRMT",
+          "R71, R238, 0x4410, RZ"
+        ],
+        [
+          293,
+          238,
+          "PRMT",
+          "R2, R241, 0x4410, RZ"
+        ],
+        [
+          455,
+          280,
+          "PRMT",
+          "R225, R237, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "upstream",
+      "depth": 4,
+      "index_mad": false,
+      "pl": 20,
+      "sink": "consume",
+      "ptxas": "-O2",
+      "registers": 255,
+      "spill_stores_B": 280,
+      "spill_loads_B": 348,
+      "loop_start": "0x38e0",
+      "loop_end": "0x65e0",
+      "slots": 721,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 52,
+        "STL": 24,
+        "LDC": 1,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          269,
+          110,
+          "MOV",
+          "R164, R101"
+        ],
+        [
+          418,
+          45,
+          "STL",
+          "[R1+0x68], R28"
+        ],
+        [
+          462,
+          151,
+          "PRMT",
+          "R246, R3, 0x4410, RZ"
+        ],
+        [
+          661,
+          25,
+          "STL",
+          "[R1+0x60], R168"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "upstream",
+      "depth": 4,
+      "index_mad": false,
+      "pl": 20,
+      "sink": "consume",
+      "ptxas": "-O3",
+      "registers": 255,
+      "spill_stores_B": 280,
+      "spill_loads_B": 348,
+      "loop_start": "0x38e0",
+      "loop_end": "0x65e0",
+      "slots": 721,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 52,
+        "STL": 24,
+        "LDC": 1,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          269,
+          110,
+          "MOV",
+          "R164, R101"
+        ],
+        [
+          418,
+          45,
+          "STL",
+          "[R1+0x68], R28"
+        ],
+        [
+          462,
+          151,
+          "PRMT",
+          "R246, R3, 0x4410, RZ"
+        ],
+        [
+          661,
+          25,
+          "STL",
+          "[R1+0x60], R168"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "distance_only",
+      "depth": 3,
+      "index_mad": false,
+      "pl": 20,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 16,
+      "spill_loads_B": 8,
+      "loop_start": "0x31e0",
+      "loop_end": "0x4e80",
+      "slots": 459,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 1,
+        "STL": 1,
+        "LDC": 0,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          214,
+          34,
+          "PRMT",
+          "R230, R228, 0x4410, RZ"
+        ],
+        [
+          306,
+          32,
+          "PRMT",
+          "R226, R2, 0x4410, RZ"
+        ],
+        [
+          308,
+          44,
+          "PRMT",
+          "R228, R233, 0x4410, RZ"
+        ],
+        [
+          403,
+          87,
+          "PRMT",
+          "R233, R2, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "distance_only",
+      "depth": 3,
+      "index_mad": false,
+      "pl": 20,
+      "sink": "consume",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 16,
+      "spill_loads_B": 8,
+      "loop_start": "0x31e0",
+      "loop_end": "0x4e80",
+      "slots": 459,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 1,
+        "STL": 1,
+        "LDC": 0,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          214,
+          34,
+          "PRMT",
+          "R230, R228, 0x4410, RZ"
+        ],
+        [
+          306,
+          32,
+          "PRMT",
+          "R226, R2, 0x4410, RZ"
+        ],
+        [
+          308,
+          44,
+          "PRMT",
+          "R228, R233, 0x4410, RZ"
+        ],
+        [
+          403,
+          87,
+          "PRMT",
+          "R233, R2, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "index_only",
+      "depth": 4,
+      "index_mad": true,
+      "pl": 20,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 251,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3550",
+      "loop_end": "0x5850",
+      "slots": 561,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          128,
+          273,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          335,
+          160,
+          "PRMT",
+          "R2, R237, 0x4410, RZ"
+        ],
+        [
+          485,
+          78,
+          "PRMT",
+          "R242, R235, 0x4410, RZ"
+        ],
+        [
+          508,
+          345,
+          "LEA",
+          "R235, R232, R243, RZ, 0x10"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "index_only",
+      "depth": 4,
+      "index_mad": true,
+      "pl": 20,
+      "sink": "consume",
+      "ptxas": "-O1",
+      "registers": 251,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3540",
+      "loop_end": "0x5840",
+      "slots": 561,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          128,
+          273,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          335,
+          160,
+          "PRMT",
+          "R2, R237, 0x4410, RZ"
+        ],
+        [
+          485,
+          78,
+          "PRMT",
+          "R242, R235, 0x4410, RZ"
+        ],
+        [
+          508,
+          345,
+          "LEA",
+          "R235, R232, R243, RZ, 0x10"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "both_original_slot",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 20,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          420,
+          82,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "both_original_slot",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 20,
+      "sink": "consume",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          420,
+          82,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "candidate",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 14,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 253,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fd0",
+      "slots": 476,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 2
+      },
+      "ldg_next_mention": [
+        [
+          68,
+          160,
+          "PRMT",
+          "R234, R233, 0x4410, RZ"
+        ],
+        [
+          227,
+          110,
+          "PRMT",
+          "R224, R229, 0x4410, RZ"
+        ],
+        [
+          283,
+          131,
+          "PRMT",
+          "R192, R3, 0x4410, RZ"
+        ],
+        [
+          334,
+          195,
+          "PRMT",
+          "R250, R234, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "candidate",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 14,
+      "sink": "write",
+      "ptxas": "-O2",
+      "registers": 255,
+      "spill_stores_B": 236,
+      "spill_loads_B": 304,
+      "loop_start": "0x3300",
+      "loop_end": "0x5b50",
+      "slots": 646,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 28,
+        "STL": 17,
+        "LDC": 0,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          11,
+          19,
+          "STL",
+          "[R1+0x40], R98"
+        ],
+        [
+          308,
+          164,
+          "PRMT",
+          "R28, R244, 0x4410, RZ"
+        ],
+        [
+          414,
+          158,
+          "PRMT",
+          "R245, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          416,
+          207,
+          "STL",
+          "[R1+0x48], R246"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "candidate",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 14,
+      "sink": "write",
+      "ptxas": "-O3",
+      "registers": 255,
+      "spill_stores_B": 236,
+      "spill_loads_B": 304,
+      "loop_start": "0x3300",
+      "loop_end": "0x5b50",
+      "slots": 646,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 28,
+        "STL": 17,
+        "LDC": 0,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          11,
+          19,
+          "STL",
+          "[R1+0x40], R98"
+        ],
+        [
+          308,
+          164,
+          "PRMT",
+          "R28, R244, 0x4410, RZ"
+        ],
+        [
+          414,
+          158,
+          "PRMT",
+          "R245, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          416,
+          207,
+          "STL",
+          "[R1+0x48], R246"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "candidate",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 14,
+      "sink": "consume",
+      "ptxas": "-O1",
+      "registers": 253,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fd0",
+      "slots": 476,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 2
+      },
+      "ldg_next_mention": [
+        [
+          68,
+          160,
+          "PRMT",
+          "R234, R233, 0x4410, RZ"
+        ],
+        [
+          227,
+          110,
+          "PRMT",
+          "R224, R229, 0x4410, RZ"
+        ],
+        [
+          283,
+          131,
+          "PRMT",
+          "R192, R3, 0x4410, RZ"
+        ],
+        [
+          334,
+          195,
+          "PRMT",
+          "R250, R234, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "candidate",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 14,
+      "sink": "consume",
+      "ptxas": "-O2",
+      "registers": 255,
+      "spill_stores_B": 236,
+      "spill_loads_B": 304,
+      "loop_start": "0x3300",
+      "loop_end": "0x5b50",
+      "slots": 646,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 28,
+        "STL": 17,
+        "LDC": 0,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          11,
+          19,
+          "STL",
+          "[R1+0x40], R98"
+        ],
+        [
+          308,
+          164,
+          "PRMT",
+          "R28, R244, 0x4410, RZ"
+        ],
+        [
+          414,
+          158,
+          "PRMT",
+          "R245, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          416,
+          207,
+          "STL",
+          "[R1+0x48], R246"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "candidate",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 14,
+      "sink": "consume",
+      "ptxas": "-O3",
+      "registers": 255,
+      "spill_stores_B": 236,
+      "spill_loads_B": 304,
+      "loop_start": "0x3300",
+      "loop_end": "0x5b50",
+      "slots": 646,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 28,
+        "STL": 17,
+        "LDC": 0,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          11,
+          19,
+          "STL",
+          "[R1+0x40], R98"
+        ],
+        [
+          308,
+          164,
+          "PRMT",
+          "R28, R244, 0x4410, RZ"
+        ],
+        [
+          414,
+          158,
+          "PRMT",
+          "R245, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          416,
+          207,
+          "STL",
+          "[R1+0x48], R246"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 0,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3230",
+      "loop_end": "0x5030",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 1,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 253,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3300",
+      "loop_end": "0x5300",
+      "slots": 513,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          102,
+          114,
+          "LEA",
+          "R249, R2, R243, RZ, 0x10"
+        ],
+        [
+          280,
+          92,
+          "PRMT",
+          "R224, R229, 0x4410, RZ"
+        ],
+        [
+          365,
+          52,
+          "LEA",
+          "R246, R3, R246, RZ, 0x10"
+        ],
+        [
+          371,
+          147,
+          "PRMT",
+          "R245, R233, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 2,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3230",
+      "loop_end": "0x5030",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 3,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3230",
+      "loop_end": "0x5030",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 4,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 5,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 6,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 7,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 8,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 9,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 10,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 11,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3240",
+      "loop_end": "0x5040",
+      "slots": 481,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          104,
+          101,
+          "PRMT",
+          "R226, R228, 0x4410, RZ"
+        ],
+        [
+          307,
+          40,
+          "PRMT",
+          "R227, R3.reuse, 0x4410, RZ"
+        ],
+        [
+          403,
+          19,
+          "PRMT",
+          "R227, R233, 0x4410, RZ"
+        ],
+        [
+          411,
+          126,
+          "PRMT",
+          "R171, R3, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 12,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 253,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3300",
+      "loop_end": "0x5300",
+      "slots": 513,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          102,
+          114,
+          "LEA",
+          "R249, R2, R243, RZ, 0x10"
+        ],
+        [
+          280,
+          92,
+          "PRMT",
+          "R224, R229, 0x4410, RZ"
+        ],
+        [
+          365,
+          52,
+          "LEA",
+          "R246, R3, R246, RZ, 0x10"
+        ],
+        [
+          371,
+          147,
+          "PRMT",
+          "R245, R233, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 13,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 253,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3300",
+      "loop_end": "0x5300",
+      "slots": 513,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 2,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 4
+      },
+      "ldg_next_mention": [
+        [
+          102,
+          114,
+          "LEA",
+          "R249, R2, R243, RZ, 0x10"
+        ],
+        [
+          280,
+          92,
+          "PRMT",
+          "R224, R229, 0x4410, RZ"
+        ],
+        [
+          365,
+          52,
+          "LEA",
+          "R246, R3, R246, RZ, 0x10"
+        ],
+        [
+          371,
+          147,
+          "PRMT",
+          "R245, R233, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 14,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 253,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fd0",
+      "slots": 476,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 2
+      },
+      "ldg_next_mention": [
+        [
+          68,
+          160,
+          "PRMT",
+          "R234, R233, 0x4410, RZ"
+        ],
+        [
+          227,
+          110,
+          "PRMT",
+          "R224, R229, 0x4410, RZ"
+        ],
+        [
+          283,
+          131,
+          "PRMT",
+          "R192, R3, 0x4410, RZ"
+        ],
+        [
+          334,
+          195,
+          "PRMT",
+          "R250, R234, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 15,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fd0",
+      "slots": 476,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 2
+      },
+      "ldg_next_mention": [
+        [
+          85,
+          95,
+          "PRMT",
+          "R230, R229.reuse, 0x4410, RZ"
+        ],
+        [
+          234,
+          88,
+          "PRMT",
+          "R228, R225, 0x4410, RZ"
+        ],
+        [
+          246,
+          163,
+          "PRMT",
+          "R100, R3, 0x4410, RZ"
+        ],
+        [
+          423,
+          77,
+          "PRMT",
+          "R230, R236, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 16,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fd0",
+      "slots": 476,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 2
+      },
+      "ldg_next_mention": [
+        [
+          85,
+          95,
+          "PRMT",
+          "R230, R229.reuse, 0x4410, RZ"
+        ],
+        [
+          234,
+          88,
+          "PRMT",
+          "R228, R225, 0x4410, RZ"
+        ],
+        [
+          246,
+          163,
+          "PRMT",
+          "R100, R3, 0x4410, RZ"
+        ],
+        [
+          425,
+          75,
+          "PRMT",
+          "R230, R236, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 17,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fd0",
+      "slots": 476,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 2
+      },
+      "ldg_next_mention": [
+        [
+          85,
+          95,
+          "PRMT",
+          "R230, R229.reuse, 0x4410, RZ"
+        ],
+        [
+          234,
+          88,
+          "PRMT",
+          "R228, R225, 0x4410, RZ"
+        ],
+        [
+          246,
+          163,
+          "PRMT",
+          "R100, R3, 0x4410, RZ"
+        ],
+        [
+          425,
+          75,
+          "PRMT",
+          "R230, R236, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 18,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fd0",
+      "slots": 476,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 2
+      },
+      "ldg_next_mention": [
+        [
+          85,
+          95,
+          "PRMT",
+          "R230, R229.reuse, 0x4410, RZ"
+        ],
+        [
+          234,
+          88,
+          "PRMT",
+          "R228, R225, 0x4410, RZ"
+        ],
+        [
+          246,
+          163,
+          "PRMT",
+          "R100, R3, 0x4410, RZ"
+        ],
+        [
+          425,
+          75,
+          "PRMT",
+          "R230, R236, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 19,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          420,
+          82,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 20,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          420,
+          82,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 21,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          421,
+          81,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 22,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          422,
+          80,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 23,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          423,
+          79,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 24,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fb0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          424,
+          78,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 25,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fb0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          429,
+          73,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 26,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4f80",
+      "slots": 472,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 3
+      },
+      "ldg_next_mention": [
+        [
+          116,
+          103,
+          "PRMT",
+          "R14, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          35,
+          "PRMT",
+          "R226, R224, 0x4410, RZ"
+        ],
+        [
+          381,
+          25,
+          "PRMT",
+          "R224, R3, 0x4410, RZ"
+        ],
+        [
+          423,
+          72,
+          "PRMT",
+          "R228, R233, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 27,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fb0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          431,
+          71,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 28,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fb0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          431,
+          71,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 29,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fb0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          431,
+          71,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 30,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4fa0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          433,
+          69,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 31,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3220",
+      "loop_end": "0x4fb0",
+      "slots": 474,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          114,
+          108,
+          "PRMT",
+          "R230, R2, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R192, R2, 0x4410, RZ"
+        ],
+        [
+          433,
+          64,
+          "PRMT",
+          "R43, R232, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 32,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4f90",
+      "slots": 473,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          155,
+          67,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          444,
+          57,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 33,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4f90",
+      "slots": 473,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 1
+      },
+      "ldg_next_mention": [
+        [
+          155,
+          67,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          444,
+          57,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    },
+    {
+      "name": "placement",
+      "depth": 3,
+      "index_mad": true,
+      "pl": 34,
+      "sink": "write",
+      "ptxas": "-O1",
+      "registers": 255,
+      "spill_stores_B": 0,
+      "spill_loads_B": 0,
+      "loop_start": "0x3210",
+      "loop_end": "0x4f80",
+      "slots": 472,
+      "counts": {
+        "IMMA": 160,
+        "LDG": 4,
+        "LDSM": 32,
+        "LDS": 25,
+        "STS": 17,
+        "BAR": 4,
+        "LDL": 0,
+        "STL": 0,
+        "LDC": 4,
+        "BRA": 1,
+        "WARPSYNC": 12,
+        "NOP": 0,
+        "OFF": 0
+      },
+      "ldg_next_mention": [
+        [
+          155,
+          67,
+          "PRMT",
+          "R6, R3, 0x4410, RZ"
+        ],
+        [
+          297,
+          37,
+          "LEA",
+          "R3, R228, R249, RZ, 0x10"
+        ],
+        [
+          347,
+          61,
+          "PRMT",
+          "R228, R3, 0x4410, RZ"
+        ],
+        [
+          437,
+          63,
+          "PRMT",
+          "R40, R233.reuse, 0x4410, RZ"
+        ]
+      ],
+      "warnings": [
+        "177",
+        "549"
+      ]
+    }
+  ]
+}

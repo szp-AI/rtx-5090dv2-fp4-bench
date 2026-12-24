@@ -1,0 +1,84 @@
+# Portions adapted from pushsoftnow/blackwell_pearl_miner, kernels/kernel780.cu
+# ISC License
+# 
+# Copyright (c) 2026 blackwell_pearl_miner contributors
+# 
+# Permission to use, copy, modify, and/or distribute this software for any
+# purpose with or without fee is hereby granted, provided that the above
+# copyright notice and this permission notice appear in all copies.
+# 
+# THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+# WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+# MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+# ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+# WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+# ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+# OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+--- a/kernels/kernel780.cu
++++ b/kernels/kernel780.cu
+@@ -41,7 +41,7 @@
+ #define K780_P7 31
+ #endif
+ #ifndef K780_PL
+-#define K780_PL 20
++#define K780_PL 14
+ #endif
+ #ifndef K780_MID
+ #define K780_MID 1
+@@ -150,7 +150,9 @@
+   }
+   // Pairs of K step idx for this lane.
+   auto ldp = [&](int idx) -> Pair {
+-    return ldpair(pbase + idx * 32 + lane);
++    unsigned ix;
++    asm volatile("mad.lo.u32 %0, %1, 32, %2;" : "=r"(ix) : "r"(idx), "r"(lane));
++    return ldpair(pbase + ix);
+   };
+   unsigned aoff[MI], boff[NJ / 2];
+ #define RB(q) ((q) == 2 ? rbase[1] + 2048u : rbase[q])
+@@ -224,7 +226,7 @@
+     Pair prC = __ldg(pbase + 32 + lane);
+     ldsm2(prC, 0, 0);
+     ldsm2(prC, 1, 1);
+-    Pair prN = __ldg(pbase + 64 + lane), prNN = __ldg(pbase + ((S > 3 ? 96 : 0) + lane)), prL = prNN;
++    Pair prN = __ldg(pbase + 64 + lane), prL = prN;
+     asm volatile("bar.sync 0;" ::: "memory");
+ #pragma unroll
+     for (int k = 0; k < MI; ++k) LDS4(stg0 + aoff[k], af[0][k][0], af[0][k][1], af[0][k][2], af[0][k][3]);
+@@ -233,7 +235,7 @@
+     LDS4(stg0 + BO(NJ / 2 - 1), bf[NJ - 2][0], bf[NJ - 2][1], b7[0][0], b7[0][1]);
+     uint32_t hacc = 0;
+     // FOLD: last step of a 4-step group; FZ: streamed fold of the previous group.
+-    auto step = [&]<int PAR, int FOLD = 2, int FZ = 0>(const int s, const unsigned nxt, const bool doStore, const bool doIssue, const bool doLoad, const bool corr) {
++    auto step = [&]<int PAR, bool FETCH, int FOLD = 2, int FZ = 0>(const int s, const unsigned nxt, const bool doStore, const bool doIssue, const bool doLoad, const bool corr) {
+       constexpr int Q = PAR, O = PAR ^ 1;
+ #pragma unroll
+       for (int pp = 0; pp < (NJ - 1) * MI; ++pp) {
+@@ -248,15 +250,14 @@
+           if (pp == P4) { sts2(nxt, 2, 0, s + 1, corr); bf[2][0] = ov[0]; bf[2][1] = ov[2]; bf[3][0] = ov[1]; bf[3][1] = ov[3]; }
+           if (pp == P5) { sts2(nxt, 3, 1, s + 1, corr); af[O][MI - 1][0] = ov[0]; af[O][MI - 1][1] = ov[1]; af[O][MI - 1][2] = ov[2]; af[O][MI - 1][3] = ov[3]; }
+         }
+-        if (pp == PL) prL = ldp((s + 4) & (S - 1));
++        if constexpr (FETCH) { if (pp == PL) prL = ldp(s + 3); }
+         if (doIssue) {
+           if (pp == P6) ldsm2(prN, 0, 0);
+           if (pp == P7) ldsm2(prN, 1, 1);
+         }
+       }
+       prC = prN;
+-      prN = prNN;
+-      prNN = prL;
++      prN = prL;
+       asm volatile("bar.sync 0;" ::: "memory");
+       // Deferred column 7 with the current A set; loads of the next stage.
+ #pragma unroll
+@@ -308,7 +309,7 @@
+     // Four steps per loop iteration. mode 0: first group, 1: steady state, 2: last group.
+     // MID: steady-state group; its last step is never the last step of the tile, so it carries no final-fold code.
+     auto grp = [&]<bool FIRST, bool MID, int... k>(std::integer_sequence<int, k...>, const int s0, const int mode) {
+-      (step.template operator()<(k & 1), ((k & 3) == 3 && !(MID && MIDX)) ? 1 : 0, ((k & 3) == 0 && !(FIRST && k == 0)) ? 1 : 0>(
++      (step.template operator()<(k & 1), (FIRST || MID || k == 0), ((k & 3) == 3 && !(MID && MIDX)) ? 1 : 0, ((k & 3) == 0 && !(FIRST && k == 0)) ? 1 : 0>(
+            s0 + k, (k & 1) ? b0 : b1, mode != 2 || s0 + k < S - 1, mode != 2 || s0 + k < S - 2, mode != 2 || s0 + k < S - 1, mode == 0 && k == 0),
+        ...);
+     };
