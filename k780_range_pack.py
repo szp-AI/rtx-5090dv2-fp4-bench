@@ -3,13 +3,14 @@ import argparse,ctypes as C,gzip,hashlib,json,os
 from pathlib import Path
 import k780_bridge as br
 
-def payload(src,dll):
+def payload(src,dll,with_marker=False):
     d=br.d
     ref=json.load(gzip.open(Path(__file__).with_name('k780_bridgeA.json.gz')))
     obj,expected=br.prepare(src,dll)
     if expected!=ref['trace']:raise ValueError('unexpected reference')
     files={}
-    for key in ('upstream','int8','fp4','h16','h32','scalar'):
+    keys=('upstream','int8','fp4','h16','h32','scalar')
+    for key in keys + (('watch16',) if with_marker else ()):
         b=obj[key][0]
         if hashlib.sha256(b).hexdigest()!=ref['profiles'][key]['module_input_sha256']:
             raise ValueError('new binary '+key)
@@ -34,8 +35,9 @@ if __name__=='__main__':
     p.add_argument('source',type=Path)
     p.add_argument('nvrtc',type=Path)
     p.add_argument('directory',type=Path)
+    p.add_argument('--with-marker',action='store_true',help='include watch16 for PM sampling')
     a=p.parse_args()
-    files=payload(a.source,a.nvrtc.resolve(strict=True))
+    files=payload(a.source,a.nvrtc.resolve(strict=True),a.with_marker)
     a.directory.mkdir(exist_ok=False)
     for name,b in files.items():
         (a.directory/name).write_bytes(b)
