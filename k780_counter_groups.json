@@ -1,0 +1,185 @@
+{
+  "chip": "GB202",
+  "filtered": false,
+  "dll_sha256": "b9801f0da0c72d794c73468cfa7faa567b1c3ff6d64359b050d0bea3d45cad46",
+  "schedules": {
+    "range": {
+      "tensor": {
+        "metrics": [
+          "sm__cycles_elapsed.sum",
+          "sm__cycles_active.sum",
+          "sm__pipe_tensor_cycles_active.sum",
+          "sm__inst_executed_pipe_tensor.sum"
+        ],
+        "passes": 1,
+        "config_bytes": 1664
+      },
+      "issue": {
+        "metrics": [
+          "sm__cycles_elapsed.sum",
+          "sm__cycles_active.sum",
+          "sm__issue_active.sum",
+          "smsp__warps_eligible.sum",
+          "smsp__warps_active.sum"
+        ],
+        "passes": 1,
+        "config_bytes": 1704
+      },
+      "shared": {
+        "metrics": [
+          "sm__cycles_elapsed.sum",
+          "sm__cycles_active.sum",
+          "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum"
+        ],
+        "passes": 1,
+        "config_bytes": 1128
+      },
+      "all": {
+        "metrics": [
+          "sm__cycles_active.sum",
+          "sm__cycles_elapsed.sum",
+          "sm__inst_executed_pipe_tensor.sum",
+          "sm__pipe_tensor_cycles_active.sum",
+          "sm__pipe_tensor_subpipe_imma_cycles_active.sum",
+          "sm__pipe_tensor_subpipe_imma_cycles_active_realtime.sum",
+          "sm__ops_path_tensor_src_int8.sum",
+          "sm__ops_path_tensor_src_fp4_dst_fp32_sparsity_on.sum",
+          "sm__issue_active.sum",
+          "smsp__warps_eligible.sum",
+          "smsp__warps_active.sum",
+          "sm__inst_issued.sum",
+          "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum"
+        ],
+        "passes": 4,
+        "config_bytes": 3840
+      },
+      "precision": {
+        "metrics": [
+          "sm__cycles_elapsed.sum",
+          "sm__cycles_active.sum",
+          "sm__ops_path_tensor_src_int8.sum",
+          "sm__ops_path_tensor_src_fp4_dst_fp32_sparsity_on.sum"
+        ],
+        "passes": 2,
+        "config_bytes": 2264
+      },
+      "joint": {
+        "metrics": [
+          "sm__cycles_elapsed.sum",
+          "sm__cycles_active.sum",
+          "sm__issue_active.sum",
+          "smsp__warps_eligible.sum",
+          "smsp__warps_active.sum",
+          "sm__pipe_tensor_cycles_active.sum",
+          "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum"
+        ],
+        "passes": 1,
+        "config_bytes": 1848
+      }
+    },
+    "pm_sampling": {
+      "tensor": {
+        "metrics": [
+          "sm__cycles_elapsed.sum",
+          "sm__cycles_active.sum",
+          "sm__pipe_tensor_cycles_active.sum",
+          "sm__inst_executed_pipe_tensor.sum"
+        ],
+        "passes": 2,
+        "config_bytes": 3792
+      },
+      "issue": {
+        "metrics": [
+          "sm__cycles_elapsed.sum",
+          "sm__cycles_active.sum",
+          "sm__issue_active.sum",
+          "smsp__warps_eligible.sum",
+          "smsp__warps_active.sum"
+        ],
+        "passes": 3,
+        "config_bytes": 5216
+      },
+      "shared": {
+        "metrics": [
+          "sm__cycles_elapsed.sum",
+          "sm__cycles_active.sum",
+          "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum"
+        ],
+        "passes": 1,
+        "config_bytes": 824
+      },
+      "all": {
+        "metrics": [
+          "sm__cycles_active.sum",
+          "sm__cycles_elapsed.sum",
+          "sm__inst_executed_pipe_tensor.sum",
+          "sm__pipe_tensor_cycles_active.sum",
+          "sm__pipe_tensor_subpipe_imma_cycles_active_realtime.sum",
+          "sm__issue_active.sum",
+          "smsp__warps_eligible.sum",
+          "smsp__warps_active.sum",
+          "sm__inst_issued.sum",
+          "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum"
+        ],
+        "passes": 4,
+        "config_bytes": 7384
+      },
+      "pm_tensor": {
+        "metrics": [
+          "sm__cycles_elapsed.sum",
+          "sm__cycles_active.sum",
+          "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum",
+          "sm__pipe_tensor_subpipe_imma_cycles_active_realtime.sum",
+          "sm__pipe_tensor_cycles_active.sum"
+        ],
+        "passes": 1,
+        "config_bytes": 2360
+      },
+      "pm_total": {
+        "metrics": [
+          "sm__cycles_elapsed.sum",
+          "sm__cycles_active.sum",
+          "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum",
+          "sm__pipe_tensor_subpipe_imma_cycles_active_realtime.sum",
+          "sm__inst_executed_pipe_tensor.sum"
+        ],
+        "passes": 1,
+        "config_bytes": 2280
+      },
+      "pm_eligible": {
+        "metrics": [
+          "sm__cycles_elapsed.sum",
+          "sm__cycles_active.sum",
+          "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum",
+          "sm__pipe_tensor_subpipe_imma_cycles_active_realtime.sum",
+          "smsp__warps_eligible.sum"
+        ],
+        "passes": 1,
+        "config_bytes": 2328
+      },
+      "pm_issue": {
+        "metrics": [
+          "sm__cycles_elapsed.sum",
+          "sm__cycles_active.sum",
+          "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum",
+          "sm__pipe_tensor_subpipe_imma_cycles_active_realtime.sum",
+          "sm__issue_active.sum",
+          "sm__inst_issued.sum"
+        ],
+        "passes": 1,
+        "config_bytes": 2360
+      },
+      "pm_resident": {
+        "metrics": [
+          "sm__cycles_elapsed.sum",
+          "sm__cycles_active.sum",
+          "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum",
+          "sm__pipe_tensor_subpipe_imma_cycles_active_realtime.sum",
+          "smsp__warps_active.sum"
+        ],
+        "passes": 1,
+        "config_bytes": 2328
+      }
+    }
+  }
+}

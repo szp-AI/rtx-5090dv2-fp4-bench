@@ -1,0 +1,84 @@
+{
+  "target": "NVIDIA GeForce RTX 5090 D v2, 0x2B8C10DE, 595.79, WDDM, 400.00",
+  "dll": "cupti64_2026.2.0.dll",
+  "dll_sha256": "b9801f0da0c72d794c73468cfa7faa567b1c3ff6d64359b050d0bea3d45cad46",
+  "api_version": 130300,
+  "init": {
+    "code": 0,
+    "detail": "CUPTI_SUCCESS"
+  },
+  "support": {
+    "range": {
+      "code": 0,
+      "detail": "CUPTI_SUCCESS",
+      "isSupported": "supported",
+      "architecture": "supported",
+      "sli": "supported",
+      "vGpu": "supported",
+      "confidentialCompute": "supported",
+      "cmp": "supported",
+      "wsl": "supported",
+      "sku": "limited_support"
+    },
+    "pc_sampling": {
+      "code": 0,
+      "detail": "CUPTI_SUCCESS",
+      "isSupported": "supported",
+      "architecture": "supported",
+      "sli": "supported",
+      "vGpu": "supported",
+      "confidentialCompute": "supported",
+      "cmp": "supported",
+      "wsl": "supported",
+      "sku": "limited_support"
+    },
+    "sass_metrics": {
+      "code": 0,
+      "detail": "CUPTI_SUCCESS",
+      "isSupported": "supported",
+      "architecture": "supported",
+      "sli": "supported",
+      "vGpu": "supported",
+      "confidentialCompute": "supported",
+      "cmp": "supported",
+      "wsl": "supported",
+      "sku": "limited_support"
+    },
+    "pm_sampling": {
+      "code": 0,
+      "detail": "CUPTI_SUCCESS",
+      "isSupported": "supported",
+      "architecture": "supported",
+      "sli": "supported",
+      "vGpu": "supported",
+      "confidentialCompute": "supported",
+      "cmp": "supported",
+      "wsl": "supported",
+      "sku": "limited_support"
+    }
+  },
+  "availability": {
+    "range": {
+      "code": 0,
+      "detail": "CUPTI_SUCCESS",
+      "size": 9232,
+      "read": {
+        "code": 35,
+        "detail": "CUPTI_ERROR_INSUFFICIENT_PRIVILEGES"
+      }
+    },
+    "pm_sampling": {
+      "code": 0,
+      "detail": "CUPTI_SUCCESS",
+      "size": 9232,
+      "read": {
+        "code": 35,
+        "detail": "CUPTI_ERROR_INSUFFICIENT_PRIVILEGES"
+      }
+    }
+  },
+  "deinit": {
+    "code": 0,
+    "detail": "CUPTI_SUCCESS"
+  }
+}

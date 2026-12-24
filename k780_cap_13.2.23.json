@@ -1,0 +1,65 @@
+{
+  "target": "NVIDIA GeForce RTX 5090 D v2, 0x2B8C10DE, 595.79, WDDM, 400.00",
+  "dll": "cupti64_2026.1.0.dll",
+  "dll_sha256": "aeb6d49275a63a12112c9fb0bf79e66e28ad6003f28b54bc1125e5a40426de4f",
+  "api_version": 130200,
+  "init": {
+    "code": 0,
+    "detail": "CUPTI_SUCCESS"
+  },
+  "support": {
+    "range": {
+      "code": 0,
+      "detail": "CUPTI_SUCCESS",
+      "isSupported": "unsupported",
+      "architecture": "supported",
+      "sli": "supported",
+      "vGpu": "supported",
+      "confidentialCompute": "supported",
+      "cmp": "supported",
+      "wsl": "supported",
+      "sku": "unsupported"
+    },
+    "pc_sampling": {
+      "code": 0,
+      "detail": "CUPTI_SUCCESS",
+      "isSupported": "unsupported",
+      "architecture": "supported",
+      "sli": "supported",
+      "vGpu": "supported",
+      "confidentialCompute": "supported",
+      "cmp": "supported",
+      "wsl": "supported",
+      "sku": "unsupported"
+    },
+    "sass_metrics": {
+      "code": 0,
+      "detail": "CUPTI_SUCCESS",
+      "isSupported": "unsupported",
+      "architecture": "supported",
+      "sli": "supported",
+      "vGpu": "supported",
+      "confidentialCompute": "supported",
+      "cmp": "supported",
+      "wsl": "supported",
+      "sku": "unsupported"
+    },
+    "pm_sampling": {
+      "code": 0,
+      "detail": "CUPTI_SUCCESS",
+      "isSupported": "unsupported",
+      "architecture": "supported",
+      "sli": "supported",
+      "vGpu": "supported",
+      "confidentialCompute": "supported",
+      "cmp": "supported",
+      "wsl": "supported",
+      "sku": "unsupported"
+    }
+  },
+  "availability": {},
+  "deinit": {
+    "code": 0,
+    "detail": "CUPTI_SUCCESS"
+  }
+}
