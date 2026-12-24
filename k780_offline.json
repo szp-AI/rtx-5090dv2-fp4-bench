@@ -1,0 +1,128 @@
+{
+  "scope": "CPU memory-layout model and offline SM120 compilation only",
+  "upstream": "https://github.com/pushsoftnow/blackwell_pearl_miner",
+  "commit": "fd42725368988a4674278f2d8bfb3ea4f3cb4eb3",
+  "source_sha256_lf": "2cc564315d2387ea75825a3e897749e2b4224b909edc4869f00c6bdf064ab86b",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "nvrtc": "13.2.51",
+    "cuobjdump": "13.2.51",
+    "target": "sm_120",
+    "launched": false
+  },
+  "cpu": {
+    "seed": 5090,
+    "blocks": 512,
+    "edges": 6,
+    "synthetic": {
+      "0": {
+        "weighted_excess": 370022,
+        "improved_blocks": 0
+      },
+      "4": {
+        "weighted_excess": 349976,
+        "improved_blocks": 498
+      },
+      "8": {
+        "weighted_excess": 340014,
+        "improved_blocks": 511
+      },
+      "15": {
+        "weighted_excess": 329572,
+        "improved_blocks": 511
+      }
+    },
+    "edge_cases": {
+      "0": {
+        "weighted_excess": 18608,
+        "improved_blocks": 0
+      },
+      "4": {
+        "weighted_excess": 18608,
+        "improved_blocks": 0
+      },
+      "8": {
+        "weighted_excess": 18608,
+        "improved_blocks": 0
+      },
+      "15": {
+        "weighted_excess": 18608,
+        "improved_blocks": 0
+      }
+    }
+  },
+  "isolated_compiler": {
+    "0": [
+      36,
+      6656,
+      7680,
+      240,
+      10,
+      0,
+      0
+    ],
+    "4": [
+      39,
+      6656,
+      7680,
+      760,
+      18,
+      0,
+      0
+    ],
+    "8": [
+      39,
+      6656,
+      7680,
+      760,
+      18,
+      0,
+      0
+    ],
+    "15": [
+      39,
+      6656,
+      7680,
+      760,
+      18,
+      0,
+      0
+    ],
+    "fields": [
+      "registers_per_thread",
+      "ptxas_smem_bytes_per_block",
+      "cuobjdump_shared_bytes",
+      "sass_slots_including_nop",
+      "nop",
+      "spill_load_bytes",
+      "spill_store_bytes"
+    ],
+    "upstream": [
+      35,
+      7936,
+      8960,
+      416,
+      17,
+      0,
+      0
+    ]
+  },
+  "historical_baseline_only": {
+    "hardware": "GeForce RTX 5090 D v2",
+    "software": "PeakMiner 2.22.7",
+    "changed_kernel": false,
+    "seconds": 143689,
+    "samples": 2396,
+    "mean_device_th_s": 284.801,
+    "mean_board_w": 399.5,
+    "accepted": 4344,
+    "stale": 8,
+    "invalid": 0,
+    "difficulty": 2097152,
+    "accepted_estimate_th_s": 272.305
+  },
+  "measured_candidate_th_s": null,
+  "measured_dv2_int8_tops": null,
+  "measured_sustained_fp4_tops": null
+}
