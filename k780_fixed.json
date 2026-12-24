@@ -1,0 +1,2355 @@
+{
+ "upstream": "fd42725368988a4674278f2d8bfb3ea4f3cb4eb3",
+ "nvrtc": "d9adefe6df8a585ddbfabeab4a3a374d7601faf32d31316df933be71bcb14240",
+ "builds": [
+  [
+   "upstream",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "11359bf6c90d792531170f26962e6bbfe01fcb66a0f7a29fc017a72ada6cb340",
+    "ptx_sha256": "99b59b3f675ef387419e6ea5cc70bf84d8dc17428cb9a784820df35607dbe243",
+    "cubin_bytes": 49424,
+    "cubin_sha256": "c8b39af0e3feb0ffaa009b62f6218f660de8267e3cbbb4a6d2acfd7ba5727ec5"
+   }
+  ],
+  [
+   "PL30",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "4caeb91db9346c0f4e53332cee2c9af462cd5f227deafe0b6063b4fa92dd4ec9",
+    "ptx_sha256": "dde40cea250ff9dd49df49cab01446f745e0ae7e311074e0bd22d51036136a53",
+    "cubin_bytes": 47016,
+    "cubin_sha256": "e85a0960536213ca7f7188e2c84ed50e4652dc194fdf3b117bed52a864b1fdf8"
+   }
+  ],
+  [
+   "PL33",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "033b8636cce74f8222d3d9aa52fdbd8ce6f6f8277ae2c45692620bcc3b9d12cd",
+    "ptx_sha256": "de14f948de056dba7db1643f546d7b43ea3b2ce0c2f19cdf2ccbcf4f82beb9b5",
+    "cubin_bytes": 47016,
+    "cubin_sha256": "86b67d08801c202653cfffbd7ee229a5ddea72f7c06c7f115c7c8c72b937223e"
+   }
+  ],
+  [
+   "PL14",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "03eed54a203f16766cb7d91cf67df779b70d610b8dbc5ed7b846a9445a6eba5f",
+    "ptx_sha256": "3775f158bda1e7b88328e900e9937d12486b0c585efb052b796f8021f51154be",
+    "cubin_bytes": 46992,
+    "cubin_sha256": "af497e1126cf01420022201395dc6469239791984422e91c64285c75a05cd404"
+   }
+  ],
+  [
+   "M160N128_p2s2r1i2",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "633fd9abb1d03bf2630d899e398b6e494e8cf2afda8dcf8685471f3bca672aa6",
+    "ptx_sha256": "e01f61750d02f840939ea2fce1bb083bc646cf27df5ab29ce4196215b710c583",
+    "cubin_bytes": 31416,
+    "cubin_sha256": "9d5ced39c5d059f1d816124c6937804b3fc0c4d33f5eeb2a6fdd62051f3dd009"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "461bd0f4e77be56a0d953673aee549a79555f0fb35907cc8ed33d03e59294dbc",
+    "ptx_sha256": "857b3598e39f97eb7b27e011a7c7ce0e005db1390e51754589144bcb6006c5e6",
+    "cubin_bytes": 29904,
+    "cubin_sha256": "1aea15da2842154e7c14f7533129d13484399067375a2e44f12baeb4035334bf"
+   }
+  ],
+  [
+   "M160N256_p1s1r0i0",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "de371be01397d1a1212192dbbf5bb1a157ee92a7a92ae47034b702143b659970",
+    "ptx_sha256": "440fe9b891b5cffa4b50887f887f8b6d1ef7c877c5843ee62140f74815af7cfb",
+    "cubin_bytes": 34000,
+    "cubin_sha256": "0deebafdcf2da05fde141772075fca46d7652c05e5279c12c63c276a4563efe1"
+   }
+  ],
+  [
+   "M160N256_p1s1r0i4",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "18a445ab697268dc85471fb1d2df1c71b1d51daa59442f7d41612bfb2c74b164",
+    "ptx_sha256": "f7d6cdc566b042aa9fd07e956456835407bb950f1230b077c843843edeb61c8e",
+    "cubin_bytes": 34000,
+    "cubin_sha256": "be7813495ebcbe9e730a534177a0328dd3579d77c94cfebc89dc10148b768178"
+   }
+  ],
+  [
+   "M160N256_p1s2r0i0",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "1d880fc3feb75543d723797751fe684db16538a3aad631a6a68186950a12993e",
+    "ptx_sha256": "c4cab4fa08eee0775c12c7d4e8da9a384ef485971c58269cff7a793ee830af8b",
+    "cubin_bytes": 33912,
+    "cubin_sha256": "77fbe64ec53a24fcd3b5978d43d795819eb12d8d1a68718c0faafc431d06d3a3"
+   }
+  ],
+  [
+   "direct0",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "32efeddbaa8260c1d9f1f87d9b12023962f0d5b6458d3290614b57822df76b34",
+    "ptx_sha256": "613155128dcdb18dee7bccc82e701a8ba1bb8282fea75832385e1545934f0756",
+    "cubin_bytes": 32856,
+    "cubin_sha256": "f5c97542375422473f3688b75b80daeacb59c1915c1ae6ddb822c9b703c42b99"
+   }
+  ],
+  [
+   "M160N256_p1s2r0i1",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "0e71f3a44d6b55ae3cea92c15fb479f4ac272927396fd2adf73bbcbdab41faae",
+    "ptx_sha256": "fd8d3f21695d9e6b8fd6b82a2b31d898c52e57be9731eb5b61e19570e3e1c15c",
+    "cubin_bytes": 33920,
+    "cubin_sha256": "cb4c5dc0e37f86543c5c3a5d1dd1f02efde6074152a73581d8cc735da9a485a3"
+   }
+  ],
+  [
+   "direct1",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "45a80b3cf7e31e4bab4f1a15508c832f5084da3c6e9bb9d4316851b34a829eb0",
+    "ptx_sha256": "5cfc9d653f2d80ab77ca163cc1fee9e5c2e77e4aaed9fdf0ee50aad400c7789e",
+    "cubin_bytes": 32864,
+    "cubin_sha256": "e53eb309b910ae23c7702b7baab2db2574e920c4215daddba303e8a257268ed3"
+   }
+  ],
+  [
+   "M160N256_p1s2r0i2",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "ccbe626a2d57b236216316a634aaf007641404648b9a49de960e32482903821d",
+    "ptx_sha256": "89cef214db58ba84154b165cdd0e5aa6e8305eb479bb60041ddf16230244179f",
+    "cubin_bytes": 33920,
+    "cubin_sha256": "d64436c491b113bf6416a72001b15a69c55575efa57b2e71094d8a734e30fcca"
+   }
+  ],
+  [
+   "direct2",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "21888023d16578be7bff1293c786dc6e0df7bca89373704c8e3d1c18513be7fa",
+    "ptx_sha256": "61dd38186ffb42ddaf9171095a2a47b2987a7dd4a1e5807977eae5afae46fbe4",
+    "cubin_bytes": 32864,
+    "cubin_sha256": "9ce646b7e0082e5bc302ed0378d00af08da6334ea6f1d9837e44b40add1d0585"
+   }
+  ],
+  [
+   "M160N256_p1s2r0i3",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "83f7f5cb1e60945fa2d66fb31345694c30e922c560c868a6ce23c21678bccb4e",
+    "ptx_sha256": "be0adaca96430f409670647955e66456f862c8cc60672cadfa3b5be4719303ab",
+    "cubin_bytes": 33920,
+    "cubin_sha256": "1a3f2b569dd9346e506a5e5c30af16a786fe0504cff2286f0ff933bcc7fc4dc8"
+   }
+  ],
+  [
+   "direct3",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "4a893b91961dae10cae94001c8598314b114c98755e6191391451afc8505dab3",
+    "ptx_sha256": "1ebefa4717bd3f38f16d7b2eadc06dd1f0c063f69b9bc43782d30de4c7549b77",
+    "cubin_bytes": 32856,
+    "cubin_sha256": "64a061a999dc76b6b1975438047de168500d8bb4e78886b7a908dbe12116f2d0"
+   }
+  ],
+  [
+   "M160N256_p1s2r0i4",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "f6e392bd61d030f111703bac01cd242d5f5d8aa441d1ea27cf3a0971ea025d42",
+    "ptx_sha256": "d959ccd66badd1344548215d7cc1d91799d776d9334b5921efa0f06250aa0649",
+    "cubin_bytes": 33944,
+    "cubin_sha256": "42c141c30d82bd2798f2108f1454370e13c980a77eb9a8cd47ace47f64c79cee"
+   }
+  ],
+  [
+   "direct4",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "863969a9511c595bf4464274bdd3ef414709e58c0bbfeeec03a1523f6a601b07",
+    "ptx_sha256": "a19453670969eb91a98c8fbd4e321226fc5e0615f76c131e4d7d4076c896a721",
+    "cubin_bytes": 32880,
+    "cubin_sha256": "b5cd0d107f029982f375147694015740c621997139552a70fd7bef971cdbe946"
+   }
+  ],
+  [
+   "M160N256_p1s2r0i5",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "1269f54d3534b2aa7df35628d1d6d1691b15e349a6b08f71f49f000355bee081",
+    "ptx_sha256": "e6a7bc269ebf81e6f4e88edca71ee2db10a5bd20888da15becc23e3ae70356be",
+    "cubin_bytes": 33944,
+    "cubin_sha256": "c934a0cc37268d9bf63a58e009ddc517d70e85d14101f446d5ec7565b9fb77e3"
+   }
+  ],
+  [
+   "direct5",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "3fbe47343f0af1910d0c3e6c39f7c6759f13ad92d321617b62846d1af2508ebe",
+    "ptx_sha256": "77acae2151b0e404780117182c6156f77fea25676be3e326b9e78c06d4ac6770",
+    "cubin_bytes": 32888,
+    "cubin_sha256": "76e0e596f16fa62510fbc47c3a5c0675d49be91cfcc716acdd4ed3fffcd4719f"
+   }
+  ],
+  [
+   "M160N256_p1s2r0i6",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "84ff281e820c9c4417add351d63687689a0d1360855e9d4af7dcbcc5b2e72e10",
+    "ptx_sha256": "bd1c389b13acd71b6bb161df08103195251c2ec443edfe2573722603bdd34500",
+    "cubin_bytes": 32856,
+    "cubin_sha256": "c3e3450d8e35e70d83ed0bc29706b30381576b3560081fad52ce9112ebe0600d"
+   }
+  ],
+  [
+   "direct6",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "46da0f08a75fd43354bd39542623e36c95d28277e20e21c22d48b658e2beca7f",
+    "ptx_sha256": "bf3ca9d351b160abb76bb3c373df6c1f729240fba1a786365f42d1893e811867",
+    "cubin_bytes": 32816,
+    "cubin_sha256": "1a1ee9e7e3da2b4b8941d3e86dedbd090a9c44a030bcd72be415e25dc139dc0c"
+   }
+  ],
+  [
+   "M160N256_p1s2r0i7",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "6745598a2c5c3b3095cada0507c122eb9480cfd6ad26fe31e2244ce261374134",
+    "ptx_sha256": "d935cd12ca704330e8ea0457dfa96c038b57800f5452e3ac10e5c4cf911af4b0",
+    "cubin_bytes": 32856,
+    "cubin_sha256": "809d6d92124d575e38494a7e3869dda87ff71ebc574c0a8c7af5006b93f4bc28"
+   }
+  ],
+  [
+   "direct7",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "2befec3f6f8aec61f1d3f4bf30531381bc7ba8e923414174f31ef883a63b45ab",
+    "ptx_sha256": "04c8c9a1c23c2c481bb9469ed0f8d738afd619f3160c40412100a55d85e047ee",
+    "cubin_bytes": 32816,
+    "cubin_sha256": "86f05a12fcf2ab77e3d2abe192d0665c54da04bc3baa8014b50d4e6584e5c428"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_2305fc9af4c5",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "95c00285700406bd6da4810083996cdb260b22b00aea509aa43e677f04e497c9",
+    "cubin_bytes": 32768,
+    "cubin_sha256": "b8029540c25901c1b322082495cb2a566aa278c211e0136d1d1567261509643e"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_d6ba58efe953",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "6109c2e2e1454c7668f5ca02cbb41230881c2eaf1ae5ac8f8dd7e8e0ebd322b7",
+    "cubin_bytes": 32680,
+    "cubin_sha256": "a2596c8386c530ce9f62ee28469b0d7090a3a6ae00710307553a287577d355b1"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_d6ba58efe953",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "6109c2e2e1454c7668f5ca02cbb41230881c2eaf1ae5ac8f8dd7e8e0ebd322b7",
+    "cubin_bytes": 32680,
+    "cubin_sha256": "a2596c8386c530ce9f62ee28469b0d7090a3a6ae00710307553a287577d355b1"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_798c015b4174",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "79030926a1ccd04d57216566bea9f12605dd32be0649276039f345da34cb6cd2",
+    "cubin_bytes": 32424,
+    "cubin_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_798c015b4174",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "79030926a1ccd04d57216566bea9f12605dd32be0649276039f345da34cb6cd2",
+    "cubin_bytes": 32424,
+    "cubin_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_8426cdff84c0",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "90f288067dced93c242909151a01068f3a29c1a20bf3d5f600f30a3b355ebbef",
+    "cubin_bytes": 33824,
+    "cubin_sha256": "70bbdaa05669074ec76d23c046bc2d63173e5b0f5af38e8b75bd1453c6d1886d"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_d6ba58efe953",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "6109c2e2e1454c7668f5ca02cbb41230881c2eaf1ae5ac8f8dd7e8e0ebd322b7",
+    "cubin_bytes": 32680,
+    "cubin_sha256": "a2596c8386c530ce9f62ee28469b0d7090a3a6ae00710307553a287577d355b1"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_798c015b4174",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "79030926a1ccd04d57216566bea9f12605dd32be0649276039f345da34cb6cd2",
+    "cubin_bytes": 32424,
+    "cubin_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_2305fc9af4c5",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "95c00285700406bd6da4810083996cdb260b22b00aea509aa43e677f04e497c9",
+    "cubin_bytes": 32768,
+    "cubin_sha256": "b8029540c25901c1b322082495cb2a566aa278c211e0136d1d1567261509643e"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_798c015b4174",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "79030926a1ccd04d57216566bea9f12605dd32be0649276039f345da34cb6cd2",
+    "cubin_bytes": 32424,
+    "cubin_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_798c015b4174",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "79030926a1ccd04d57216566bea9f12605dd32be0649276039f345da34cb6cd2",
+    "cubin_bytes": 32424,
+    "cubin_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_8426cdff84c0",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "90f288067dced93c242909151a01068f3a29c1a20bf3d5f600f30a3b355ebbef",
+    "cubin_bytes": 33824,
+    "cubin_sha256": "70bbdaa05669074ec76d23c046bc2d63173e5b0f5af38e8b75bd1453c6d1886d"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_798c015b4174",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "79030926a1ccd04d57216566bea9f12605dd32be0649276039f345da34cb6cd2",
+    "cubin_bytes": 32424,
+    "cubin_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_798c015b4174",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "79030926a1ccd04d57216566bea9f12605dd32be0649276039f345da34cb6cd2",
+    "cubin_bytes": 32424,
+    "cubin_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_798c015b4174",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "79030926a1ccd04d57216566bea9f12605dd32be0649276039f345da34cb6cd2",
+    "cubin_bytes": 32424,
+    "cubin_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_d6ba58efe953",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "6109c2e2e1454c7668f5ca02cbb41230881c2eaf1ae5ac8f8dd7e8e0ebd322b7",
+    "cubin_bytes": 32680,
+    "cubin_sha256": "a2596c8386c530ce9f62ee28469b0d7090a3a6ae00710307553a287577d355b1"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_798c015b4174",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "79030926a1ccd04d57216566bea9f12605dd32be0649276039f345da34cb6cd2",
+    "cubin_bytes": 32424,
+    "cubin_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_798c015b4174",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "79030926a1ccd04d57216566bea9f12605dd32be0649276039f345da34cb6cd2",
+    "cubin_bytes": 32424,
+    "cubin_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_798c015b4174",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "79030926a1ccd04d57216566bea9f12605dd32be0649276039f345da34cb6cd2",
+    "cubin_bytes": 32424,
+    "cubin_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_d6ba58efe953",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "6109c2e2e1454c7668f5ca02cbb41230881c2eaf1ae5ac8f8dd7e8e0ebd322b7",
+    "cubin_bytes": 32680,
+    "cubin_sha256": "a2596c8386c530ce9f62ee28469b0d7090a3a6ae00710307553a287577d355b1"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_2305fc9af4c5",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "95c00285700406bd6da4810083996cdb260b22b00aea509aa43e677f04e497c9",
+    "cubin_bytes": 32768,
+    "cubin_sha256": "b8029540c25901c1b322082495cb2a566aa278c211e0136d1d1567261509643e"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_d6ba58efe953",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "6109c2e2e1454c7668f5ca02cbb41230881c2eaf1ae5ac8f8dd7e8e0ebd322b7",
+    "cubin_bytes": 32680,
+    "cubin_sha256": "a2596c8386c530ce9f62ee28469b0d7090a3a6ae00710307553a287577d355b1"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_8426cdff84c0",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "90f288067dced93c242909151a01068f3a29c1a20bf3d5f600f30a3b355ebbef",
+    "cubin_bytes": 33824,
+    "cubin_sha256": "70bbdaa05669074ec76d23c046bc2d63173e5b0f5af38e8b75bd1453c6d1886d"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_798c015b4174",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "79030926a1ccd04d57216566bea9f12605dd32be0649276039f345da34cb6cd2",
+    "cubin_bytes": 32424,
+    "cubin_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_2305fc9af4c5",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "95c00285700406bd6da4810083996cdb260b22b00aea509aa43e677f04e497c9",
+    "cubin_bytes": 32768,
+    "cubin_sha256": "b8029540c25901c1b322082495cb2a566aa278c211e0136d1d1567261509643e"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_798c015b4174",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "79030926a1ccd04d57216566bea9f12605dd32be0649276039f345da34cb6cd2",
+    "cubin_bytes": 32424,
+    "cubin_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_798c015b4174",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "79030926a1ccd04d57216566bea9f12605dd32be0649276039f345da34cb6cd2",
+    "cubin_bytes": 32424,
+    "cubin_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_4dbf176952e3",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "8d7bc350682f52721ace90d0e2e04fd4838a3723082fb2a0e2b4b1c4874fa433",
+    "cubin_bytes": 31312,
+    "cubin_sha256": "b946d21c914e1eec54e32663318a8ee4dbd2d512bc6d7b1d4c86cc7edd553ef1"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_4dbf176952e3",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "8d7bc350682f52721ace90d0e2e04fd4838a3723082fb2a0e2b4b1c4874fa433",
+    "cubin_bytes": 31312,
+    "cubin_sha256": "b946d21c914e1eec54e32663318a8ee4dbd2d512bc6d7b1d4c86cc7edd553ef1"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_798c015b4174",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "79030926a1ccd04d57216566bea9f12605dd32be0649276039f345da34cb6cd2",
+    "cubin_bytes": 32424,
+    "cubin_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_d6ba58efe953",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "6109c2e2e1454c7668f5ca02cbb41230881c2eaf1ae5ac8f8dd7e8e0ebd322b7",
+    "cubin_bytes": 32680,
+    "cubin_sha256": "a2596c8386c530ce9f62ee28469b0d7090a3a6ae00710307553a287577d355b1"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_798c015b4174",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "79030926a1ccd04d57216566bea9f12605dd32be0649276039f345da34cb6cd2",
+    "cubin_bytes": 32424,
+    "cubin_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_4dbf176952e3",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "8d7bc350682f52721ace90d0e2e04fd4838a3723082fb2a0e2b4b1c4874fa433",
+    "cubin_bytes": 31312,
+    "cubin_sha256": "b946d21c914e1eec54e32663318a8ee4dbd2d512bc6d7b1d4c86cc7edd553ef1"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_8426cdff84c0",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "90f288067dced93c242909151a01068f3a29c1a20bf3d5f600f30a3b355ebbef",
+    "cubin_bytes": 33824,
+    "cubin_sha256": "70bbdaa05669074ec76d23c046bc2d63173e5b0f5af38e8b75bd1453c6d1886d"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_798c015b4174",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "79030926a1ccd04d57216566bea9f12605dd32be0649276039f345da34cb6cd2",
+    "cubin_bytes": 32424,
+    "cubin_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_d6ba58efe953",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "6109c2e2e1454c7668f5ca02cbb41230881c2eaf1ae5ac8f8dd7e8e0ebd322b7",
+    "cubin_bytes": 32680,
+    "cubin_sha256": "a2596c8386c530ce9f62ee28469b0d7090a3a6ae00710307553a287577d355b1"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_798c015b4174",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "79030926a1ccd04d57216566bea9f12605dd32be0649276039f345da34cb6cd2",
+    "cubin_bytes": 32424,
+    "cubin_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_d6ba58efe953",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "6109c2e2e1454c7668f5ca02cbb41230881c2eaf1ae5ac8f8dd7e8e0ebd322b7",
+    "cubin_bytes": 32680,
+    "cubin_sha256": "a2596c8386c530ce9f62ee28469b0d7090a3a6ae00710307553a287577d355b1"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_8426cdff84c0",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "90f288067dced93c242909151a01068f3a29c1a20bf3d5f600f30a3b355ebbef",
+    "cubin_bytes": 33824,
+    "cubin_sha256": "70bbdaa05669074ec76d23c046bc2d63173e5b0f5af38e8b75bd1453c6d1886d"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_8426cdff84c0",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "90f288067dced93c242909151a01068f3a29c1a20bf3d5f600f30a3b355ebbef",
+    "cubin_bytes": 33824,
+    "cubin_sha256": "70bbdaa05669074ec76d23c046bc2d63173e5b0f5af38e8b75bd1453c6d1886d"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_8426cdff84c0",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "90f288067dced93c242909151a01068f3a29c1a20bf3d5f600f30a3b355ebbef",
+    "cubin_bytes": 33824,
+    "cubin_sha256": "70bbdaa05669074ec76d23c046bc2d63173e5b0f5af38e8b75bd1453c6d1886d"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_466287d29998",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   }
+  ],
+  [
+   "M80N128_p4s2r1i0_two_2305fc9af4c5",
+   {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "95c00285700406bd6da4810083996cdb260b22b00aea509aa43e677f04e497c9",
+    "cubin_bytes": 32768,
+    "cubin_sha256": "b8029540c25901c1b322082495cb2a566aa278c211e0136d1d1567261509643e"
+   }
+  ]
+ ],
+ "profiles": {
+  "upstream": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "11359bf6c90d792531170f26962e6bbfe01fcb66a0f7a29fc017a72ada6cb340",
+    "ptx_sha256": "99b59b3f675ef387419e6ea5cc70bf84d8dc17428cb9a784820df35607dbe243",
+    "cubin_bytes": 49424,
+    "cubin_sha256": "c8b39af0e3feb0ffaa009b62f6218f660de8267e3cbbb4a6d2acfd7ba5727ec5"
+   },
+   "nt": 256,
+   "smem": 96272,
+   "regs": 255,
+   "stores": 8,
+   "loads": 8,
+   "opt": "-O1",
+   "code_sha256": "11359bf6c90d792531170f26962e6bbfe01fcb66a0f7a29fc017a72ada6cb340",
+   "warnings": [
+    "177",
+    "549"
+   ],
+   "text_sha256": "664b6f6a4f56c1279d4f54947d76c65a2a34a2fd31cadc5aa4d77d26d88f8a94",
+   "text_bytes": 31232,
+   "profile": "upstream",
+   "module_input_sha256": "c8b39af0e3feb0ffaa009b62f6218f660de8267e3cbbb4a6d2acfd7ba5727ec5",
+   "active": 1,
+   "warps": 8
+  },
+  "PL30": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "4caeb91db9346c0f4e53332cee2c9af462cd5f227deafe0b6063b4fa92dd4ec9",
+    "ptx_sha256": "dde40cea250ff9dd49df49cab01446f745e0ae7e311074e0bd22d51036136a53",
+    "cubin_bytes": 47016,
+    "cubin_sha256": "e85a0960536213ca7f7188e2c84ed50e4652dc194fdf3b117bed52a864b1fdf8"
+   },
+   "nt": 256,
+   "smem": 96272,
+   "regs": 255,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "4caeb91db9346c0f4e53332cee2c9af462cd5f227deafe0b6063b4fa92dd4ec9",
+   "warnings": [
+    "177",
+    "549"
+   ],
+   "text_sha256": "c86a71d0273578973e88c833dbe87141f83b62f845c0b7156a11c163c78bc2f0",
+   "text_bytes": 29568,
+   "profile": "PL30",
+   "module_input_sha256": "e85a0960536213ca7f7188e2c84ed50e4652dc194fdf3b117bed52a864b1fdf8",
+   "active": 1,
+   "warps": 8
+  },
+  "PL33": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "033b8636cce74f8222d3d9aa52fdbd8ce6f6f8277ae2c45692620bcc3b9d12cd",
+    "ptx_sha256": "de14f948de056dba7db1643f546d7b43ea3b2ce0c2f19cdf2ccbcf4f82beb9b5",
+    "cubin_bytes": 47016,
+    "cubin_sha256": "86b67d08801c202653cfffbd7ee229a5ddea72f7c06c7f115c7c8c72b937223e"
+   },
+   "nt": 256,
+   "smem": 96272,
+   "regs": 255,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "033b8636cce74f8222d3d9aa52fdbd8ce6f6f8277ae2c45692620bcc3b9d12cd",
+   "warnings": [
+    "177",
+    "549"
+   ],
+   "text_sha256": "cf1b7a900ef351c90574846345eb3cdda1c5b4112cfd3f08fa88c985b6e31830",
+   "text_bytes": 29568,
+   "profile": "PL33",
+   "module_input_sha256": "86b67d08801c202653cfffbd7ee229a5ddea72f7c06c7f115c7c8c72b937223e",
+   "active": 1,
+   "warps": 8
+  },
+  "PL14": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "03eed54a203f16766cb7d91cf67df779b70d610b8dbc5ed7b846a9445a6eba5f",
+    "ptx_sha256": "3775f158bda1e7b88328e900e9937d12486b0c585efb052b796f8021f51154be",
+    "cubin_bytes": 46992,
+    "cubin_sha256": "af497e1126cf01420022201395dc6469239791984422e91c64285c75a05cd404"
+   },
+   "nt": 256,
+   "smem": 96272,
+   "regs": 253,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "03eed54a203f16766cb7d91cf67df779b70d610b8dbc5ed7b846a9445a6eba5f",
+   "warnings": [
+    "177",
+    "549"
+   ],
+   "text_sha256": "f8f0e396ed5eb98469b93af6c48d9874f09d24379576cf7159a0c19143caf309",
+   "text_bytes": 29696,
+   "profile": "PL14",
+   "module_input_sha256": "af497e1126cf01420022201395dc6469239791984422e91c64285c75a05cd404",
+   "active": 1,
+   "warps": 8
+  },
+  "M160N128_p2s2r1i2": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "633fd9abb1d03bf2630d899e398b6e494e8cf2afda8dcf8685471f3bca672aa6",
+    "ptx_sha256": "e01f61750d02f840939ea2fce1bb083bc646cf27df5ab29ce4196215b710c583",
+    "cubin_bytes": 31416,
+    "cubin_sha256": "9d5ced39c5d059f1d816124c6937804b3fc0c4d33f5eeb2a6fdd62051f3dd009"
+   },
+   "nt": 256,
+   "smem": 55296,
+   "regs": 216,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "633fd9abb1d03bf2630d899e398b6e494e8cf2afda8dcf8685471f3bca672aa6",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "939992dfc6a112408f00dd8f3aa10abd80bc9c3b2458cdf181048707ef3aeff7",
+   "text_bytes": 12800,
+   "profile": "M160N128_p2s2r1i2",
+   "module_input_sha256": "9d5ced39c5d059f1d816124c6937804b3fc0c4d33f5eeb2a6fdd62051f3dd009",
+   "active": 1,
+   "warps": 8
+  },
+  "M80N128_p4s2r1i0": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "461bd0f4e77be56a0d953673aee549a79555f0fb35907cc8ed33d03e59294dbc",
+    "ptx_sha256": "857b3598e39f97eb7b27e011a7c7ce0e005db1390e51754589144bcb6006c5e6",
+    "cubin_bytes": 29904,
+    "cubin_sha256": "1aea15da2842154e7c14f7533129d13484399067375a2e44f12baeb4035334bf"
+   },
+   "nt": 256,
+   "smem": 39936,
+   "regs": 151,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "461bd0f4e77be56a0d953673aee549a79555f0fb35907cc8ed33d03e59294dbc",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "c19ba9a9311e7e61124231b962bd548d09142ce56cd3725b3fa0aa7ee0b0c1d6",
+   "text_bytes": 11392,
+   "profile": "M80N128_p4s2r1i0",
+   "module_input_sha256": "1aea15da2842154e7c14f7533129d13484399067375a2e44f12baeb4035334bf",
+   "active": 1,
+   "warps": 8
+  },
+  "M160N256_p1s1r0i0": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "de371be01397d1a1212192dbbf5bb1a157ee92a7a92ae47034b702143b659970",
+    "ptx_sha256": "440fe9b891b5cffa4b50887f887f8b6d1ef7c877c5843ee62140f74815af7cfb",
+    "cubin_bytes": 34000,
+    "cubin_sha256": "0deebafdcf2da05fde141772075fca46d7652c05e5279c12c63c276a4563efe1"
+   },
+   "nt": 256,
+   "smem": 82944,
+   "regs": 254,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "de371be01397d1a1212192dbbf5bb1a157ee92a7a92ae47034b702143b659970",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "e0daface0353ca18203d384ad750ec08e174ea10521786789d0dde06ee4e922e",
+   "text_bytes": 14464,
+   "profile": "M160N256_p1s1r0i0",
+   "module_input_sha256": "0deebafdcf2da05fde141772075fca46d7652c05e5279c12c63c276a4563efe1",
+   "active": 1,
+   "warps": 8
+  },
+  "M160N256_p1s1r0i4": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "18a445ab697268dc85471fb1d2df1c71b1d51daa59442f7d41612bfb2c74b164",
+    "ptx_sha256": "f7d6cdc566b042aa9fd07e956456835407bb950f1230b077c843843edeb61c8e",
+    "cubin_bytes": 34000,
+    "cubin_sha256": "be7813495ebcbe9e730a534177a0328dd3579d77c94cfebc89dc10148b768178"
+   },
+   "nt": 256,
+   "smem": 82944,
+   "regs": 251,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "18a445ab697268dc85471fb1d2df1c71b1d51daa59442f7d41612bfb2c74b164",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "a094b137c4c7533406e77b81381cc56aa88b242a4ca2998eafadfa613d0a3453",
+   "text_bytes": 14464,
+   "profile": "M160N256_p1s1r0i4",
+   "module_input_sha256": "be7813495ebcbe9e730a534177a0328dd3579d77c94cfebc89dc10148b768178",
+   "active": 1,
+   "warps": 8
+  },
+  "M160N256_p1s2r0i0": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "1d880fc3feb75543d723797751fe684db16538a3aad631a6a68186950a12993e",
+    "ptx_sha256": "c4cab4fa08eee0775c12c7d4e8da9a384ef485971c58269cff7a793ee830af8b",
+    "cubin_bytes": 33912,
+    "cubin_sha256": "77fbe64ec53a24fcd3b5978d43d795819eb12d8d1a68718c0faafc431d06d3a3"
+   },
+   "nt": 256,
+   "smem": 96256,
+   "regs": 252,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "1d880fc3feb75543d723797751fe684db16538a3aad631a6a68186950a12993e",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "45dc1b1af548a4f233f3f9acfd31330df92f22707408afb2b429afca0eb2c617",
+   "text_bytes": 14336,
+   "profile": "M160N256_p1s2r0i0",
+   "module_input_sha256": "77fbe64ec53a24fcd3b5978d43d795819eb12d8d1a68718c0faafc431d06d3a3",
+   "active": 1,
+   "warps": 8
+  },
+  "direct0": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "32efeddbaa8260c1d9f1f87d9b12023962f0d5b6458d3290614b57822df76b34",
+    "ptx_sha256": "613155128dcdb18dee7bccc82e701a8ba1bb8282fea75832385e1545934f0756",
+    "cubin_bytes": 32856,
+    "cubin_sha256": "f5c97542375422473f3688b75b80daeacb59c1915c1ae6ddb822c9b703c42b99"
+   },
+   "nt": 256,
+   "smem": 96256,
+   "regs": 252,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "32efeddbaa8260c1d9f1f87d9b12023962f0d5b6458d3290614b57822df76b34",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "7c67a058d54d0dde40515cf95ff4c98636270b58337eeccfb2dafd572505656a",
+   "text_bytes": 13824,
+   "profile": "direct0",
+   "module_input_sha256": "f5c97542375422473f3688b75b80daeacb59c1915c1ae6ddb822c9b703c42b99",
+   "active": 1,
+   "warps": 8
+  },
+  "M160N256_p1s2r0i1": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "0e71f3a44d6b55ae3cea92c15fb479f4ac272927396fd2adf73bbcbdab41faae",
+    "ptx_sha256": "fd8d3f21695d9e6b8fd6b82a2b31d898c52e57be9731eb5b61e19570e3e1c15c",
+    "cubin_bytes": 33920,
+    "cubin_sha256": "cb4c5dc0e37f86543c5c3a5d1dd1f02efde6074152a73581d8cc735da9a485a3"
+   },
+   "nt": 256,
+   "smem": 96256,
+   "regs": 254,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "0e71f3a44d6b55ae3cea92c15fb479f4ac272927396fd2adf73bbcbdab41faae",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "59f6908ad2aefdd74f100c560548b5a13e82074b2b38a7b792a9b573ed1ee432",
+   "text_bytes": 14464,
+   "profile": "M160N256_p1s2r0i1",
+   "module_input_sha256": "cb4c5dc0e37f86543c5c3a5d1dd1f02efde6074152a73581d8cc735da9a485a3",
+   "active": 1,
+   "warps": 8
+  },
+  "direct1": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "45a80b3cf7e31e4bab4f1a15508c832f5084da3c6e9bb9d4316851b34a829eb0",
+    "ptx_sha256": "5cfc9d653f2d80ab77ca163cc1fee9e5c2e77e4aaed9fdf0ee50aad400c7789e",
+    "cubin_bytes": 32864,
+    "cubin_sha256": "e53eb309b910ae23c7702b7baab2db2574e920c4215daddba303e8a257268ed3"
+   },
+   "nt": 256,
+   "smem": 96256,
+   "regs": 254,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "45a80b3cf7e31e4bab4f1a15508c832f5084da3c6e9bb9d4316851b34a829eb0",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "c54dae26ee662474bbaef2f99b1e903ec8c724cc8210cf7f10f6eb2160f1f488",
+   "text_bytes": 13824,
+   "profile": "direct1",
+   "module_input_sha256": "e53eb309b910ae23c7702b7baab2db2574e920c4215daddba303e8a257268ed3",
+   "active": 1,
+   "warps": 8
+  },
+  "M160N256_p1s2r0i2": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "ccbe626a2d57b236216316a634aaf007641404648b9a49de960e32482903821d",
+    "ptx_sha256": "89cef214db58ba84154b165cdd0e5aa6e8305eb479bb60041ddf16230244179f",
+    "cubin_bytes": 33920,
+    "cubin_sha256": "d64436c491b113bf6416a72001b15a69c55575efa57b2e71094d8a734e30fcca"
+   },
+   "nt": 256,
+   "smem": 96256,
+   "regs": 248,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "ccbe626a2d57b236216316a634aaf007641404648b9a49de960e32482903821d",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "38fa821dbc135d97abb0d1ec33abed0fdd7649a9ecb208a3e66a5c7595257f00",
+   "text_bytes": 14336,
+   "profile": "M160N256_p1s2r0i2",
+   "module_input_sha256": "d64436c491b113bf6416a72001b15a69c55575efa57b2e71094d8a734e30fcca",
+   "active": 1,
+   "warps": 8
+  },
+  "direct2": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "21888023d16578be7bff1293c786dc6e0df7bca89373704c8e3d1c18513be7fa",
+    "ptx_sha256": "61dd38186ffb42ddaf9171095a2a47b2987a7dd4a1e5807977eae5afae46fbe4",
+    "cubin_bytes": 32864,
+    "cubin_sha256": "9ce646b7e0082e5bc302ed0378d00af08da6334ea6f1d9837e44b40add1d0585"
+   },
+   "nt": 256,
+   "smem": 96256,
+   "regs": 248,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "21888023d16578be7bff1293c786dc6e0df7bca89373704c8e3d1c18513be7fa",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "e4c21d5679d6422a7def0b7f98210baaf56eee0ca4e21ca8c2e0db7b18068620",
+   "text_bytes": 13824,
+   "profile": "direct2",
+   "module_input_sha256": "9ce646b7e0082e5bc302ed0378d00af08da6334ea6f1d9837e44b40add1d0585",
+   "active": 1,
+   "warps": 8
+  },
+  "M160N256_p1s2r0i3": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "83f7f5cb1e60945fa2d66fb31345694c30e922c560c868a6ce23c21678bccb4e",
+    "ptx_sha256": "be0adaca96430f409670647955e66456f862c8cc60672cadfa3b5be4719303ab",
+    "cubin_bytes": 33920,
+    "cubin_sha256": "1a3f2b569dd9346e506a5e5c30af16a786fe0504cff2286f0ff933bcc7fc4dc8"
+   },
+   "nt": 256,
+   "smem": 96256,
+   "regs": 253,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "83f7f5cb1e60945fa2d66fb31345694c30e922c560c868a6ce23c21678bccb4e",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "ebf6b8f4545a3e0a015448e78477e4be11b2626aec93f689aa7bf44c6a4ddbb4",
+   "text_bytes": 14464,
+   "profile": "M160N256_p1s2r0i3",
+   "module_input_sha256": "1a3f2b569dd9346e506a5e5c30af16a786fe0504cff2286f0ff933bcc7fc4dc8",
+   "active": 1,
+   "warps": 8
+  },
+  "direct3": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "4a893b91961dae10cae94001c8598314b114c98755e6191391451afc8505dab3",
+    "ptx_sha256": "1ebefa4717bd3f38f16d7b2eadc06dd1f0c063f69b9bc43782d30de4c7549b77",
+    "cubin_bytes": 32856,
+    "cubin_sha256": "64a061a999dc76b6b1975438047de168500d8bb4e78886b7a908dbe12116f2d0"
+   },
+   "nt": 256,
+   "smem": 96256,
+   "regs": 253,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "4a893b91961dae10cae94001c8598314b114c98755e6191391451afc8505dab3",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "229096ec47bf767f8421996a75d091f381590af3be609ebdfff5eebd6b2f761a",
+   "text_bytes": 13952,
+   "profile": "direct3",
+   "module_input_sha256": "64a061a999dc76b6b1975438047de168500d8bb4e78886b7a908dbe12116f2d0",
+   "active": 1,
+   "warps": 8
+  },
+  "M160N256_p1s2r0i4": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "f6e392bd61d030f111703bac01cd242d5f5d8aa441d1ea27cf3a0971ea025d42",
+    "ptx_sha256": "d959ccd66badd1344548215d7cc1d91799d776d9334b5921efa0f06250aa0649",
+    "cubin_bytes": 33944,
+    "cubin_sha256": "42c141c30d82bd2798f2108f1454370e13c980a77eb9a8cd47ace47f64c79cee"
+   },
+   "nt": 256,
+   "smem": 96256,
+   "regs": 250,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "f6e392bd61d030f111703bac01cd242d5f5d8aa441d1ea27cf3a0971ea025d42",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "09415395e20c76f1c99db92d74adfde957f324813b9f21a090c6dc10d4e81b4a",
+   "text_bytes": 14336,
+   "profile": "M160N256_p1s2r0i4",
+   "module_input_sha256": "42c141c30d82bd2798f2108f1454370e13c980a77eb9a8cd47ace47f64c79cee",
+   "active": 1,
+   "warps": 8
+  },
+  "direct4": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "863969a9511c595bf4464274bdd3ef414709e58c0bbfeeec03a1523f6a601b07",
+    "ptx_sha256": "a19453670969eb91a98c8fbd4e321226fc5e0615f76c131e4d7d4076c896a721",
+    "cubin_bytes": 32880,
+    "cubin_sha256": "b5cd0d107f029982f375147694015740c621997139552a70fd7bef971cdbe946"
+   },
+   "nt": 256,
+   "smem": 96256,
+   "regs": 250,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "863969a9511c595bf4464274bdd3ef414709e58c0bbfeeec03a1523f6a601b07",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "3cf63821d12a45015be5e4702edd6afd32fe053aa929e9859171ea18895d94df",
+   "text_bytes": 13824,
+   "profile": "direct4",
+   "module_input_sha256": "b5cd0d107f029982f375147694015740c621997139552a70fd7bef971cdbe946",
+   "active": 1,
+   "warps": 8
+  },
+  "M160N256_p1s2r0i5": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "1269f54d3534b2aa7df35628d1d6d1691b15e349a6b08f71f49f000355bee081",
+    "ptx_sha256": "e6a7bc269ebf81e6f4e88edca71ee2db10a5bd20888da15becc23e3ae70356be",
+    "cubin_bytes": 33944,
+    "cubin_sha256": "c934a0cc37268d9bf63a58e009ddc517d70e85d14101f446d5ec7565b9fb77e3"
+   },
+   "nt": 256,
+   "smem": 96256,
+   "regs": 248,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "1269f54d3534b2aa7df35628d1d6d1691b15e349a6b08f71f49f000355bee081",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "75b41a0e9d69663e120167f9ecf561704a4aa82a0f9f5d466e9a602c876f8829",
+   "text_bytes": 14464,
+   "profile": "M160N256_p1s2r0i5",
+   "module_input_sha256": "c934a0cc37268d9bf63a58e009ddc517d70e85d14101f446d5ec7565b9fb77e3",
+   "active": 1,
+   "warps": 8
+  },
+  "direct5": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "3fbe47343f0af1910d0c3e6c39f7c6759f13ad92d321617b62846d1af2508ebe",
+    "ptx_sha256": "77acae2151b0e404780117182c6156f77fea25676be3e326b9e78c06d4ac6770",
+    "cubin_bytes": 32888,
+    "cubin_sha256": "76e0e596f16fa62510fbc47c3a5c0675d49be91cfcc716acdd4ed3fffcd4719f"
+   },
+   "nt": 256,
+   "smem": 96256,
+   "regs": 248,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "3fbe47343f0af1910d0c3e6c39f7c6759f13ad92d321617b62846d1af2508ebe",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "3b243f9cd6c0ded8eb2e3b19d771cd854582412bfc2a65fc14e08665436af3d0",
+   "text_bytes": 13824,
+   "profile": "direct5",
+   "module_input_sha256": "76e0e596f16fa62510fbc47c3a5c0675d49be91cfcc716acdd4ed3fffcd4719f",
+   "active": 1,
+   "warps": 8
+  },
+  "M160N256_p1s2r0i6": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "84ff281e820c9c4417add351d63687689a0d1360855e9d4af7dcbcc5b2e72e10",
+    "ptx_sha256": "bd1c389b13acd71b6bb161df08103195251c2ec443edfe2573722603bdd34500",
+    "cubin_bytes": 32856,
+    "cubin_sha256": "c3e3450d8e35e70d83ed0bc29706b30381576b3560081fad52ce9112ebe0600d"
+   },
+   "nt": 256,
+   "smem": 96256,
+   "regs": 250,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "84ff281e820c9c4417add351d63687689a0d1360855e9d4af7dcbcc5b2e72e10",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "87ce183efaed24e7e2f5955b8f73c5f3f68b2386828c964a68c0573e6f513b49",
+   "text_bytes": 14208,
+   "profile": "M160N256_p1s2r0i6",
+   "module_input_sha256": "c3e3450d8e35e70d83ed0bc29706b30381576b3560081fad52ce9112ebe0600d",
+   "active": 1,
+   "warps": 8
+  },
+  "direct6": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "46da0f08a75fd43354bd39542623e36c95d28277e20e21c22d48b658e2beca7f",
+    "ptx_sha256": "bf3ca9d351b160abb76bb3c373df6c1f729240fba1a786365f42d1893e811867",
+    "cubin_bytes": 32816,
+    "cubin_sha256": "1a1ee9e7e3da2b4b8941d3e86dedbd090a9c44a030bcd72be415e25dc139dc0c"
+   },
+   "nt": 256,
+   "smem": 96256,
+   "regs": 250,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "46da0f08a75fd43354bd39542623e36c95d28277e20e21c22d48b658e2beca7f",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "9bf0a21752249f000a21860106826bb50e2c1481e95dcfe80119e1fb3d494871",
+   "text_bytes": 13696,
+   "profile": "direct6",
+   "module_input_sha256": "1a1ee9e7e3da2b4b8941d3e86dedbd090a9c44a030bcd72be415e25dc139dc0c",
+   "active": 1,
+   "warps": 8
+  },
+  "M160N256_p1s2r0i7": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "6745598a2c5c3b3095cada0507c122eb9480cfd6ad26fe31e2244ce261374134",
+    "ptx_sha256": "d935cd12ca704330e8ea0457dfa96c038b57800f5452e3ac10e5c4cf911af4b0",
+    "cubin_bytes": 32856,
+    "cubin_sha256": "809d6d92124d575e38494a7e3869dda87ff71ebc574c0a8c7af5006b93f4bc28"
+   },
+   "nt": 256,
+   "smem": 96256,
+   "regs": 250,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "6745598a2c5c3b3095cada0507c122eb9480cfd6ad26fe31e2244ce261374134",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "fc2070f3857c9fb9b1238c2e0fa75b4a786a258caceec8822a9c92f5897fc4d9",
+   "text_bytes": 14208,
+   "profile": "M160N256_p1s2r0i7",
+   "module_input_sha256": "809d6d92124d575e38494a7e3869dda87ff71ebc574c0a8c7af5006b93f4bc28",
+   "active": 1,
+   "warps": 8
+  },
+  "direct7": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1"
+    ],
+    "unit_sha256": "2befec3f6f8aec61f1d3f4bf30531381bc7ba8e923414174f31ef883a63b45ab",
+    "ptx_sha256": "04c8c9a1c23c2c481bb9469ed0f8d738afd619f3160c40412100a55d85e047ee",
+    "cubin_bytes": 32816,
+    "cubin_sha256": "86f05a12fcf2ab77e3d2abe192d0665c54da04bc3baa8014b50d4e6584e5c428"
+   },
+   "nt": 256,
+   "smem": 96256,
+   "regs": 250,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "2befec3f6f8aec61f1d3f4bf30531381bc7ba8e923414174f31ef883a63b45ab",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "95ea08989a7dcee25395eab13fb14b8c9380560a39d908058a8b695ed746cb63",
+   "text_bytes": 13696,
+   "profile": "direct7",
+   "module_input_sha256": "86f05a12fcf2ab77e3d2abe192d0665c54da04bc3baa8014b50d4e6584e5c428",
+   "active": 1,
+   "warps": 8
+  },
+  "M80N128_p4s2r1i0_two_2305fc9af4c5": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "95c00285700406bd6da4810083996cdb260b22b00aea509aa43e677f04e497c9",
+    "cubin_bytes": 32768,
+    "cubin_sha256": "b8029540c25901c1b322082495cb2a566aa278c211e0136d1d1567261509643e"
+   },
+   "nt": 256,
+   "smem": 39936,
+   "regs": 126,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "2305fc9af4c5dd361719bc0a59039d6950675271682ab713953c6718e8a2a07b",
+   "text_bytes": 14080,
+   "profile": "M80N128_p4s2r1i0_two",
+   "module_input_sha256": "b8029540c25901c1b322082495cb2a566aa278c211e0136d1d1567261509643e",
+   "active": 2,
+   "warps": 16
+  },
+  "M80N128_p4s2r1i0_two_466287d29998": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "36d7bcdce8cfbfcd12c0a26116ebf2afe39c878048290ba19b2005abd4f6e72b",
+    "cubin_bytes": 31296,
+    "cubin_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3"
+   },
+   "nt": 256,
+   "smem": 39936,
+   "regs": 128,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "466287d299982b562bcb62e20e4db62a05040c8fe22bf3f59cb3acb477c9737a",
+   "text_bytes": 12416,
+   "profile": "M80N128_p4s2r1i0_two",
+   "module_input_sha256": "2046a8e157bfab52cd9b6dc0c60652eab653dc3d9c4f6ae6aa91156cf2be24b3",
+   "active": 2,
+   "warps": 16
+  },
+  "M80N128_p4s2r1i0_two_d6ba58efe953": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "6109c2e2e1454c7668f5ca02cbb41230881c2eaf1ae5ac8f8dd7e8e0ebd322b7",
+    "cubin_bytes": 32680,
+    "cubin_sha256": "a2596c8386c530ce9f62ee28469b0d7090a3a6ae00710307553a287577d355b1"
+   },
+   "nt": 256,
+   "smem": 39936,
+   "regs": 127,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "d6ba58efe95353fb4f4e40f72f55bd6ceac336e81a49ae578a5649ace1a01143",
+   "text_bytes": 13952,
+   "profile": "M80N128_p4s2r1i0_two",
+   "module_input_sha256": "a2596c8386c530ce9f62ee28469b0d7090a3a6ae00710307553a287577d355b1",
+   "active": 2,
+   "warps": 16
+  },
+  "M80N128_p4s2r1i0_two_798c015b4174": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "79030926a1ccd04d57216566bea9f12605dd32be0649276039f345da34cb6cd2",
+    "cubin_bytes": 32424,
+    "cubin_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448"
+   },
+   "nt": 256,
+   "smem": 39936,
+   "regs": 127,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "798c015b41743c450134315403670f4f0ed8863f36c088c376f06ad69c3982e6",
+   "text_bytes": 13440,
+   "profile": "M80N128_p4s2r1i0_two",
+   "module_input_sha256": "a28a8ced23bf1e004c231d89728c77689804db08c2403fca8da8cff30b8c1448",
+   "active": 2,
+   "warps": 16
+  },
+  "M80N128_p4s2r1i0_two_8426cdff84c0": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "90f288067dced93c242909151a01068f3a29c1a20bf3d5f600f30a3b355ebbef",
+    "cubin_bytes": 33824,
+    "cubin_sha256": "70bbdaa05669074ec76d23c046bc2d63173e5b0f5af38e8b75bd1453c6d1886d"
+   },
+   "nt": 256,
+   "smem": 39936,
+   "regs": 126,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "8426cdff84c0a9a32f4f36660b7d7a2deb35e824feae68ac164add7e7ac5b4b7",
+   "text_bytes": 14336,
+   "profile": "M80N128_p4s2r1i0_two",
+   "module_input_sha256": "70bbdaa05669074ec76d23c046bc2d63173e5b0f5af38e8b75bd1453c6d1886d",
+   "active": 2,
+   "warps": 16
+  },
+  "M80N128_p4s2r1i0_two_4dbf176952e3": {
+   "compile_audit": {
+    "options": [
+     "--gpu-architecture=sm_120a",
+     "--std=c++20",
+     "--ptxas-options=-v",
+     "--ptxas-options=-O1",
+     "-no-cache"
+    ],
+    "unit_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+    "ptx_sha256": "8d7bc350682f52721ace90d0e2e04fd4838a3723082fb2a0e2b4b1c4874fa433",
+    "cubin_bytes": 31312,
+    "cubin_sha256": "b946d21c914e1eec54e32663318a8ee4dbd2d512bc6d7b1d4c86cc7edd553ef1"
+   },
+   "nt": 256,
+   "smem": 39936,
+   "regs": 126,
+   "stores": 0,
+   "loads": 0,
+   "opt": "-O1",
+   "code_sha256": "9dd5112f9063a094fe312a1cf7c4c475ac4143efa72ce7cb0feec9f01fe5622e",
+   "warnings": [
+    "177"
+   ],
+   "text_sha256": "4dbf176952e358098e4723eac600c120669405368fb476be51cfd4b9376871dc",
+   "text_bytes": 12416,
+   "profile": "M80N128_p4s2r1i0_two",
+   "module_input_sha256": "b946d21c914e1eec54e32663318a8ee4dbd2d512bc6d7b1d4c86cc7edd553ef1",
+   "active": 2,
+   "warps": 16
+  }
+ },
+ "columns": [
+  "order",
+  "image",
+  "event_ms",
+  "launches",
+  "MHz",
+  "C",
+  "W",
+  "flags",
+  "limit_W"
+ ],
+ "gpu": "NVIDIA GeForce RTX 5090 D v2",
+ "driver": "595.79",
+ "SMs": 170,
+ "negative_control": true,
+ "verify": [
+  {
+   "K": 8192,
+   "profiles": 30,
+   "all_words": 16384,
+   "cpu_words": 512,
+   "digest": "c69b740f05fcb20414e89e6c5858d171f14f827417a30ccc6cade0f2b087b12c",
+   "range_ok": true,
+   "stop_ok": true
+  },
+  {
+   "K": 16384,
+   "profiles": 30,
+   "all_words": 16384,
+   "cpu_words": 512,
+   "digest": "8ba2993a1bf55caa0cff7da5e5d55c3329cb6b3104d07d64d548631ae491cbaf",
+   "range_ok": true,
+   "stop_ok": true
+  },
+  {
+   "K": 32768,
+   "profiles": 30,
+   "all_words": 16384,
+   "cpu_words": 512,
+   "digest": "3da6509140bb36756c2235fad352cf60361f749910a2da04684a0a0464f563db",
+   "range_ok": true,
+   "stop_ok": true
+  },
+  {
+   "K": 65536,
+   "profiles": 30,
+   "all_words": 16384,
+   "cpu_words": 512,
+   "digest": "f0df709cd8843d48011cd311320955a3adab06f4dfc08028a910492d7e82ed8e",
+   "range_ok": true,
+   "stop_ok": true
+  }
+ ]
+}

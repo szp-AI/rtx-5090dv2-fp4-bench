@@ -97,9 +97,9 @@ def isolate(src,sink):
 }
 """
 
-def compile_only(lib, source, opt="-O1", *, record=None, ptx_only=False):
-    """Return the original (binary, log) pair. Audited calls disable the cache.
-    Uninstrumented calls keep the initial device experiment's compiler options.
+def compile_only(lib, source, opt="-O1", *, record=None, ptx_only=False, preserve_device_flags=False):
+    """Return the original (binary, log) pair. Static scans disable the cache.
+    Device measurements can record the same metadata while retaining their previous flags.
     """
     if ptx_only and record is None:
         raise ValueError("PTX-only mode requires a metadata dictionary")
@@ -117,7 +117,7 @@ def compile_only(lib, source, opt="-O1", *, record=None, ptx_only=False):
     try:
         target='compute_120a' if ptx_only else 'sm_120a'
         flags=['--gpu-architecture='+target,'--std=c++20','--ptxas-options=-v','--ptxas-options='+opt]
-        if record is not None: flags.append('-no-cache')
+        if record is not None and (ptx_only or not preserve_device_flags): flags.append('-no-cache')
         opts=(string*len(flags))(*(x.encode() for x in flags))
         rc = call('CompileProgram', [ptr,C.c_int,C.POINTER(string)], prog, len(opts), opts)
         def get(label):

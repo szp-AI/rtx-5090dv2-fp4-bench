@@ -36,7 +36,7 @@ setp.ne.u32 bad,0,0;''')
     check(text.count('%clock64')==2 and text.count('%smid')==2,'timestamp generation')
     return text.encode('ascii'),a,b
 
-def test(d,es,fn,mode,nt):
+def test(d,es,fn,mode,nt,rounds=None):
     check(nt in (256,512),'block size')
     code,a,b=timed(mode)
     func=d.jit(es,code)
@@ -45,7 +45,8 @@ def test(d,es,fn,mode,nt):
     active=C.c_int()
     d.call('cuOccupancyMaxActiveBlocksPerMultiprocessor',ref(active),func,nt,C.c_size_t(sh))
     check(active.value==1,'need single-CTA residency')
-    rounds=4096 if mode!='ffma' else 16384
+    if rounds is None:rounds=4096 if mode!='ffma' else 16384
+    check(1<=rounds<=(16384 if mode=='ffma' else 4096),'rounds')
     args=[d.out,u32(rounds),u32(a),u32(b),u32(0x38383838),u32(0x38383838),u32(0x44444444),d.stamps]
     argv=(ptr*len(args))(*(C.addressof(x) for x in args))
     ops=rounds*UNROLL*(nt//32)*{'u8mix':8192,'fp4sp':32768,'ffma':64}[mode]

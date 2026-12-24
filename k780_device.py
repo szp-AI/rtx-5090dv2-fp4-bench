@@ -34,7 +34,7 @@ class Meter:
               'power or thermal stop '+str(d))
         return d
 
-def configs(all_slots=False):
+def configs(all_slots=False,extended=False):
     yield 'upstream',None
     for pl in ([14]+[i for i in range(35) if i!=14] if all_slots else [14,1,3,13,20,26,34]):
         yield 'PL'+str(pl),None
@@ -49,6 +49,14 @@ def configs(all_slots=False):
                 if (tm,tn,part)==(80,128,4):
                     yield label+'_two',(tm,tn,part,stages,reg,slot,2)
 
+    if not extended:return
+    # Fixed-size 160x256 controls with the same 160 accumulators/thread as upstream.
+    for stages in (1,2):
+        for idx in ((0,4) if stages==1 else range(8)):
+            yield f'M160N256_p1s{stages}r0i{idx}',(160,256,1,stages,0,idx,1)
+            if stages==2:
+                yield f'direct{idx}',(160,256,1,stages,0,idx,1)
+
 def render(orig,label,conf,full=False):
     if conf is None:
         src=orig if label=='upstream' else base.transform(orig,3,True,int(label[2:]))
@@ -61,6 +69,15 @@ def render(orig,label,conf,full=False):
     dyn=((tm+tn)//16)*(2048+512*s)+(0 if reg else nt*64)
     params=f'constexpr int TM={tm},TN={tn},PART={p},STAGES={s},REGTRACE={reg},INSERT={slot};\n'
     body=params+f'constexpr int MINB={minb};\n'+Path(__file__).with_name('k780_split.cuh').read_text(encoding='utf8')
+    if label.startswith('direct'):
+        check((tm,tn,p,s,reg)==(160,256,1,2,0),'direct layout')
+        # No partner warp for PART=1. Read this lane's own history directly.
+        start=body.index('    __syncthreads();\n    #pragma unroll\n    for(int j=0;j<16;j++) {\n      int at=REGTRACE')
+        body=body[:start]+'''    {
+      unsigned values[16];
+      #pragma unroll
+      for(int j=0;j<16;j++) values[j]=hist[j*NT2+tid];
+'''+body[body.index('      const uint32_t group='):]
     if full:
         # Keep the upstream final verifier and hit numbering, plus the existing prepare/chunk API.
         start=orig.index('      auto msg = cute::')
@@ -92,11 +109,14 @@ class Params(C.Structure):
           (t,u64) for t in ['key','target','count','ids']]+[('cap',i32),('ctrl',u64),('tile0',i32),('tile1',i32)]
 check(C.sizeof(Params)==104 and Params.ids.offset==72 and Params.ctrl.offset==88,'ABI')
 
-def compile_one(lib,src,name,conf,opt):
+def compile_one(lib,src,name,conf,opt,*,no_cache=False):
     code,nt,sh=render(src,name,conf)
-    cub,log=base.compile_only(lib,code,opt)
+    audit={}
+    cub,log=base.compile_only(lib,code,opt,record=audit,preserve_device_flags=not no_cache)
+    check(audit['unit_sha256']==hashlib.sha256(code.encode()).hexdigest(),'source identity')
+    check(audit['cubin_bytes']==len(cub) and len(cub)>0,'empty or truncated image')
     get=lambda term:int(re.search(r'(\d+) '+term,log)[1])
-    return cub,dict(nt=nt,smem=sh,regs=get('registers'),stores=get('bytes spill stores'),
+    return cub,dict(compile_audit=audit,nt=nt,smem=sh,regs=get('registers'),stores=get('bytes spill stores'),
                  loads=get('bytes spill loads'),opt=opt,code_sha256=hashlib.sha256(code.encode()).hexdigest(),
                  warnings=sorted(set(re.findall(r'warning #(\d+)',log))))
 
@@ -193,7 +213,11 @@ def interval(d,func,blocks,nt,sh,argv,n):
 class Loop:
     def __init__(self,d,es,cub,stats):
         self.d=d
+        image_sha256=hashlib.sha256(cub).hexdigest()
+        check(len(cub)==stats['compile_audit']['cubin_bytes'] and image_sha256==stats['compile_audit']['cubin_sha256'],
+              'image changed before loading')
         self.func=d.jit(es,cub)
+        stats['module_input_sha256']=image_sha256
         self.nt=stats['nt']
         self.sh=stats['smem']
         d.call('cuFuncSetAttribute',self.func,8,self.sh)
@@ -334,12 +358,12 @@ def main():
     p.add_argument('--seconds',type=int,choices=[15,30,45,60,90,120,300],default=60)
     p.add_argument('--repeat',type=int,choices=range(3,20),default=7)
     p.add_argument('--wait-idle',type=int,default=0)
-    p.add_argument('--emit',choices=list(dict(configs(True))),help='write a separate source copy only')
+    p.add_argument('--emit',choices=list(dict(configs(True,extended=True))),help='write a separate source copy only')
     a=p.parse_args()
     check(not a.out.exists() and not a.out.with_suffix('.partial').exists(),'choose fresh file')
     src=upstream(a.upstream)
     if a.emit:
-        a.out.write_bytes(render(src,a.emit,dict(configs(True))[a.emit],True).encode())
+        a.out.write_bytes(render(src,a.emit,dict(configs(True,extended=True))[a.emit],True).encode())
         return
     extra=['upstream','PL14','M80N128_p4s2r1i1_two','M80N128_p2s2r0i2','M160N256_p2s2r1i2']
     binaries,v=build(src,a.nvrtc,a.all_slots,extra)
