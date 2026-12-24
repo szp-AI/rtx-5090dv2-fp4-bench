@@ -1,0 +1,67 @@
+# RTX 5090 D v2 的 FP4 短时吞吐测试
+
+**Preliminary benchmark • no firmware or driver changes • no sustained unlock demonstrated**
+
+Of 202 timed launches under a concurrent GPU workload, 19 register-reuse samples averaged at least 3,352 sparse-equivalent TOPS over their individual CUDA event intervals. The longest such interval was 0.395328 ms. None of the 60 separate GEMM samples reached this rate. No idle GPU or matched RTX 5090 control was available. Test data, source and an offline report are included. Run `python -B audit.py` to recompute the throughput figures without a GPU.
+
+这里测量的运算为 D = A × B + C。A 和 B 使用 FP4 E2M1，C 和 D 使用 FP32。稀疏等效吞吐量包含按稠密矩阵尺寸折算的工作量，不能用作纯 FP32 浮点算力或模型推理速度。标准版 RTX 5090 的非 Tensor FP32 规格为 104.8 TFLOPS。
+
+本地实验记录 · 2026-12-24 · 单卡 · 400 W 功耗上限 · 与 PRL 矿工并行
+
+**结论**　这张卡可以在极短的稀疏 FP4 矩阵运算中测到超过 3352 的等效 TOPS。最长达标样本为 0.395328 ms。没有改动显卡配置，未验证持续 3352 TOPS、标准版 5090 的同负载表现或永久解锁。报告中的微秒级时间均指一次完整内核的平均吞吐所对应的 CUDA 事件区间，无法证明该区间内每一瞬间均达到相同速率。
+
+## 先看哪些数据
+
+| 实验 | 正式样本 | 看点 |
+| --- | ---: | --- |
+| repeat | 30 | 同一稀疏 FP4 内核 4 次达到目标，峰值 3875.83，中位数 648.59，按总运算量除以总计时得到 780.03 |
+| duration | 40 | 5 种循环长度各 8 次，64 和 128 轮各 1 次达标，256、512、1024 轮均无达标样本 |
+| compare | 24 | 6 种组合各 4 次，包含稠密对照。最高 3917.76 来自 4 链 UE8M0 4X 稀疏测试，仅 0.186368 ms |
+| resident | 40 | 带符号矩阵放入寄存器后重复乘加，8 次达标，最长 0.395328 ms，该次为 3693.87 |
+| longer | 8 | 复用次数增至 4096 和 8192，各 4 次，均未达标，峰值 1288.19 |
+| gemm | 60 | 矩阵乘法 6 个实现各 10 次，最高 586.37。32×32 分块、展开深度 1 的稠密与稀疏中位数分别为 66.41 和 123.78，约 1.86 倍 |
+
+数字单位为等效 TOPS。测试程序不改驱动、固件、显卡频率、功耗上限、矿工配置或进程优先级。正式样本的 CUDA 事件合计约 201 ms，不含初始试跑、预热、正确性验证、拷贝和各轮间隔。所有结果均在同一块正在挖矿的显卡上采集。该卡在其他应用中的性能不会因运行本测试自动改变。
+
+## 口径与正确性
+
+NVIDIA 规格页标注 RTX 5090 D v2 为 2375 AI TOPS，RTX 5090 为 3352 AI TOPS。Blackwell 白皮书第 48 页显示标准版 FP4 输入、FP32 累加的稠密与稀疏峰值为 1676 与 3352，按 Boost 频率计算。这里的稀疏计算以稠密等价运算量计数，乘加为两次操作。压缩后实际参与乘加的元素数约为稠密的一半。稀疏计数只适用于符合结构限制的输入。
+
+- **微基准**　直接执行 sm_120a 的 mma 和 mma.sp::ordered_metadata。每个 warp 的稠密形状为 16×8×64，稀疏为 16×8×128。矩阵 A 每 8 个元素按相邻两元素成对，四对中保留两对。计算式为 warp 数 × 循环轮数 × 32 × 2 × 16 × 8 × K。不同累加链轮流使用这 32 条指令，链数没有再乘入计数。各 FP32 累加器以不同初值开始。模式 0 为常数 1，模式 1、2 用不同元数据选择 B 的不同位置，模式 3 对 A 乘 0.5。各模式先跑小样本检查，再按计划计时。每次写回所有结果并逐值比对。
+- **额外计时**　微基准还采集设备全局时钟，取所有线程块中最早的开始标记到最晚的结束标记，含块内同步。该计时与 CUDA 事件都在同一 GPU 上，仅用于核对区间。所有主结果都采用 CUDA 事件，不改用更短计时。
+- **带符号复用测试**　以种子 34019 生成 E2M1 权重和输入。矩阵大小 M=2720、N=1024、K=128。把同一组寄存器操作数重复乘加，计入实际执行的每次乘加。参考输出等于 CPU 矩阵乘积乘复用次数。复用同一数据的次数不能当成独立推理样本数。
+- **独立矩阵乘法**　种子 41237，M=2720、N=1024、K=4096，按 2MNK 计数。两个内核分别读取稠密表示和压缩表示。两者使用相同的权重与输入，缩放因子为 1。权重每 8 个值固定保留前 4 个，后 4 个已为零。脚本不会自动把普通模型无损转换成此结构。分块宽度和 K 方向展开深度见各行数据。每次计算的 2,785,280 个 FP32 输出都与 CPU 对照相等。计时包括 GPU 上的操作数读入与结果写出，不含主机打包、上传、下载及 CPU 校验。这里没有完整模型、量化误差评估或端到端推理，也未使用经过厂商调优的 GEMM 库。
+- **统计**　TOPS = 等效操作数 ÷ CUDA 事件毫秒数 ÷ 10⁹。中位数取各次 TOPS 的中位数，合并吞吐以总操作数除以全部计时的总和。只汇总相同配置更有解释力。组内试次数有限，资料保留了全部正式样本。没有剔除慢样本。
+
+## 本机环境与限制
+
+Windows x64，Python 3.12.10，NumPy 2.5.5，NVIDIA 595.79，170 个 SM，CUDA 驱动接口 13.2。正式测试中的间隔采样显示图形时钟 2842–2872 MHz，核心温度 50–51 °C，功耗上限均为 400 W。这些采样不能代表每个内核执行时的瞬时频率、板卡功耗或显存结温。短内核、时钟变化、系统调度、其他计算负载和缓存均可能影响结果。没有同机标准版 5090 对照，无法将差异单独归因于硬件限制或调度。
+
+运行时只读本机矿工状态，未导出矿池、账号、钱包、主机名、GPU 序列号或登录信息。持续满载测试可能挤占 PRL 算力，因此只进行了有间隔的短测试。若要进一步验证持续达标，需要独占 GPU 的长时间对照，记录各时间窗口的实际数值、功耗和时钟，并由另一台标准版 5090 在相同协议下复测。
+
+## 离线检查与复现
+
+用浏览器打开压缩包内的 HTML 即可查看图表，无网络依赖。只复核已有数据时，在解压目录运行以下命令即可，无需显卡或 NumPy。
+
+```powershell
+python -B audit.py
+```
+
+重新测试会短暂占用 GPU。仅适用于 Windows x64、单个计算能力 12.0 的 GPU、支持 PTX 9.1 的驱动、可用的 nvidia-smi 和 64 位 Python 3.10 以上版本。后面三个矩阵实验需要 NumPy。程序默认在 127.0.0.1 的 12001 端口只读本地 Pearl 矿工摘要。它会在矿工断连、无效份额增加、检测到重启，或采样发现上限不为 400 W、显存余量不足 2 GiB、核心温度达到 65 °C 时停止。以上阈值只用于本实验。没有本地矿工的独立对照机可手动指定 `--standalone`，功耗和温度检查仍启用。各条命令独立运行，拒绝覆盖输出。
+
+```powershell
+python -B probe.py repeat new-repeat.json
+python -B probe.py duration new-duration.json
+python -B probe.py compare new-compare.json
+python -B gemm.py new-gemm.json
+python -B resident.py new-resident.json
+python -B resident.py new-longer.json --longer
+python -B audit.py new-repeat.json new-duration.json new-compare.json new-gemm.json new-resident.json new-longer.json
+```
+
+## NVIDIA 公开资料
+
+- [GeForce RTX 5090 D v2 产品规格](https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5090-d-v2/)
+- [GeForce RTX 5090 产品规格](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/)
+- [RTX Blackwell 架构白皮书，第 48 页](https://images.nvidia.cn/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf#page=48)
+- [PTX ISA 文档，矩阵乘加、稀疏元数据与全局计时器](https://docs.nvidia.com/cuda/parallel-thread-execution/)

@@ -1,0 +1,137 @@
+{
+  "test": "longer",
+  "M": 2720,
+  "N": 1024,
+  "K": 128,
+  "seed": 34019,
+  "SMs": 170,
+  "threads": 128,
+  "numpy": "2.5.5",
+  "miner_monitored": true,
+  "checks": [
+    {
+      "completed": 0,
+      "gpu": "NVIDIA GeForce RTX 5090 D v2",
+      "limit_W": 400.0,
+      "driver": "595.79",
+      "graphics_MHz": 2850,
+      "memory_MHz": 13801,
+      "free_MiB": 21311,
+      "temp_C": 50
+    },
+    {
+      "completed": 2,
+      "gpu": "NVIDIA GeForce RTX 5090 D v2",
+      "limit_W": 400.0,
+      "driver": "595.79",
+      "graphics_MHz": 2842,
+      "memory_MHz": 13801,
+      "free_MiB": 21311,
+      "temp_C": 50
+    },
+    {
+      "completed": 4,
+      "gpu": "NVIDIA GeForce RTX 5090 D v2",
+      "limit_W": 400.0,
+      "driver": "595.79",
+      "graphics_MHz": 2842,
+      "memory_MHz": 13801,
+      "free_MiB": 21321,
+      "temp_C": 50
+    },
+    {
+      "completed": 6,
+      "gpu": "NVIDIA GeForce RTX 5090 D v2",
+      "limit_W": 400.0,
+      "driver": "595.79",
+      "graphics_MHz": 2857,
+      "memory_MHz": 13801,
+      "free_MiB": 21384,
+      "temp_C": 50
+    },
+    {
+      "completed": 8,
+      "gpu": "NVIDIA GeForce RTX 5090 D v2",
+      "limit_W": 400.0,
+      "driver": "595.79",
+      "graphics_MHz": 2850,
+      "memory_MHz": 13801,
+      "free_MiB": 21855,
+      "temp_C": 50
+    }
+  ],
+  "rows": [
+    {
+      "reuses": 4096,
+      "sparse": true,
+      "ms": 4.077600002288818,
+      "effective_TOPS": 716.2492053268186,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "reuses": 8192,
+      "sparse": true,
+      "ms": 6.001823902130127,
+      "effective_TOPS": 973.2300743590455,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "reuses": 8192,
+      "sparse": true,
+      "ms": 6.666240215301514,
+      "effective_TOPS": 876.2293787662143,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "reuses": 4096,
+      "sparse": true,
+      "ms": 2.267199993133545,
+      "effective_TOPS": 1288.1870898576565,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "reuses": 4096,
+      "sparse": true,
+      "ms": 4.429696083068848,
+      "effective_TOPS": 659.3178643661381,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "reuses": 8192,
+      "sparse": true,
+      "ms": 5.9576640129089355,
+      "effective_TOPS": 980.4439306922163,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "reuses": 8192,
+      "sparse": true,
+      "ms": 5.736447811126709,
+      "effective_TOPS": 1018.253057446142,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "reuses": 4096,
+      "sparse": true,
+      "ms": 3.7316160202026367,
+      "effective_TOPS": 782.6576329044178,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    }
+  ]
+}

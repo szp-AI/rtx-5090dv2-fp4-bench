@@ -1,0 +1,605 @@
+{
+  "test": "gemm",
+  "M": 2720,
+  "N": 1024,
+  "K": 4096,
+  "seed": 41237,
+  "SMs": 170,
+  "threads": 128,
+  "numpy": "2.5.5",
+  "miner_monitored": true,
+  "checks": [
+    {
+      "completed": 0,
+      "gpu": "NVIDIA GeForce RTX 5090 D v2",
+      "limit_W": 400.0,
+      "driver": "595.79",
+      "graphics_MHz": 2850,
+      "memory_MHz": 13801,
+      "free_MiB": 21346,
+      "temp_C": 50
+    },
+    {
+      "completed": 6,
+      "gpu": "NVIDIA GeForce RTX 5090 D v2",
+      "limit_W": 400.0,
+      "driver": "595.79",
+      "graphics_MHz": 2850,
+      "memory_MHz": 13801,
+      "free_MiB": 21342,
+      "temp_C": 50
+    },
+    {
+      "completed": 12,
+      "gpu": "NVIDIA GeForce RTX 5090 D v2",
+      "limit_W": 400.0,
+      "driver": "595.79",
+      "graphics_MHz": 2850,
+      "memory_MHz": 13801,
+      "free_MiB": 21350,
+      "temp_C": 50
+    },
+    {
+      "completed": 18,
+      "gpu": "NVIDIA GeForce RTX 5090 D v2",
+      "limit_W": 400.0,
+      "driver": "595.79",
+      "graphics_MHz": 2857,
+      "memory_MHz": 13801,
+      "free_MiB": 21346,
+      "temp_C": 50
+    },
+    {
+      "completed": 24,
+      "gpu": "NVIDIA GeForce RTX 5090 D v2",
+      "limit_W": 400.0,
+      "driver": "595.79",
+      "graphics_MHz": 2857,
+      "memory_MHz": 13801,
+      "free_MiB": 21344,
+      "temp_C": 51
+    },
+    {
+      "completed": 30,
+      "gpu": "NVIDIA GeForce RTX 5090 D v2",
+      "limit_W": 400.0,
+      "driver": "595.79",
+      "graphics_MHz": 2850,
+      "memory_MHz": 13801,
+      "free_MiB": 21345,
+      "temp_C": 50
+    },
+    {
+      "completed": 36,
+      "gpu": "NVIDIA GeForce RTX 5090 D v2",
+      "limit_W": 400.0,
+      "driver": "595.79",
+      "graphics_MHz": 2850,
+      "memory_MHz": 13801,
+      "free_MiB": 21349,
+      "temp_C": 50
+    },
+    {
+      "completed": 42,
+      "gpu": "NVIDIA GeForce RTX 5090 D v2",
+      "limit_W": 400.0,
+      "driver": "595.79",
+      "graphics_MHz": 2857,
+      "memory_MHz": 13801,
+      "free_MiB": 21346,
+      "temp_C": 50
+    },
+    {
+      "completed": 48,
+      "gpu": "NVIDIA GeForce RTX 5090 D v2",
+      "limit_W": 400.0,
+      "driver": "595.79",
+      "graphics_MHz": 2850,
+      "memory_MHz": 13801,
+      "free_MiB": 21350,
+      "temp_C": 50
+    },
+    {
+      "completed": 54,
+      "gpu": "NVIDIA GeForce RTX 5090 D v2",
+      "limit_W": 400.0,
+      "driver": "595.79",
+      "graphics_MHz": 2850,
+      "memory_MHz": 13801,
+      "free_MiB": 21346,
+      "temp_C": 50
+    },
+    {
+      "completed": 60,
+      "gpu": "NVIDIA GeForce RTX 5090 D v2",
+      "limit_W": 400.0,
+      "driver": "595.79",
+      "graphics_MHz": 2850,
+      "memory_MHz": 13801,
+      "free_MiB": 21851,
+      "temp_C": 51
+    }
+  ],
+  "rows": [
+    {
+      "sparse": false,
+      "ms": 0.046431999653577805,
+      "effective_TOPS": 491.4070884354394,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "sparse": false,
+      "ms": 0.35023999214172363,
+      "effective_TOPS": 65.14679725885546,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.18636800348758698,
+      "effective_TOPS": 122.42988781880537,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "sparse": true,
+      "ms": 0.03891199827194214,
+      "effective_TOPS": 586.3747628826459,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.18432000279426575,
+      "effective_TOPS": 123.79022034557957,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 2
+    },
+    {
+      "sparse": true,
+      "ms": 0.18432000279426575,
+      "effective_TOPS": 123.79022034557957,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.18636800348758698,
+      "effective_TOPS": 122.42988781880537,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.04095999896526337,
+      "effective_TOPS": 557.0560140724185,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 2
+    },
+    {
+      "sparse": true,
+      "ms": 0.18636800348758698,
+      "effective_TOPS": 122.42988781880537,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.1863359957933426,
+      "effective_TOPS": 122.45091810014738,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "sparse": false,
+      "ms": 0.317440003156662,
+      "effective_TOPS": 71.8781928336216,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": false,
+      "ms": 0.35225600004196167,
+      "effective_TOPS": 64.77395348065605,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "sparse": false,
+      "ms": 0.32972800731658936,
+      "effective_TOPS": 69.19950157006886,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "sparse": false,
+      "ms": 0.33587199449539185,
+      "effective_TOPS": 67.93365964995051,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.18432000279426575,
+      "effective_TOPS": 123.79022034557957,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "sparse": true,
+      "ms": 0.18636800348758698,
+      "effective_TOPS": 122.42988781880537,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.18636800348758698,
+      "effective_TOPS": 122.42988781880537,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 2
+    },
+    {
+      "sparse": true,
+      "ms": 0.18432000279426575,
+      "effective_TOPS": 123.79022034557957,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.18700799345970154,
+      "effective_TOPS": 122.01090091326418,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.18636800348758698,
+      "effective_TOPS": 122.42988781880537,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 2
+    },
+    {
+      "sparse": true,
+      "ms": 0.03891199827194214,
+      "effective_TOPS": 586.3747628826459,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.03891199827194214,
+      "effective_TOPS": 586.3747628826459,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "sparse": false,
+      "ms": 0.32767999172210693,
+      "effective_TOPS": 69.63200175905232,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": false,
+      "ms": 0.3481599986553192,
+      "effective_TOPS": 65.53600025311638,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "sparse": false,
+      "ms": 0.07171200215816498,
+      "effective_TOPS": 318.1756619997271,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "sparse": false,
+      "ms": 0.3420160114765167,
+      "effective_TOPS": 66.71329117457604,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.038943998515605927,
+      "effective_TOPS": 585.8929393410026,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "sparse": true,
+      "ms": 0.18435199558734894,
+      "effective_TOPS": 123.76873755721799,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.18636800348758698,
+      "effective_TOPS": 122.42988781880537,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 2
+    },
+    {
+      "sparse": true,
+      "ms": 0.18636800348758698,
+      "effective_TOPS": 122.42988781880537,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.0830719992518425,
+      "effective_TOPS": 274.66551865241075,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.04095999896526337,
+      "effective_TOPS": 557.0560140724185,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 2
+    },
+    {
+      "sparse": true,
+      "ms": 0.18636800348758698,
+      "effective_TOPS": 122.42988781880537,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.18636800348758698,
+      "effective_TOPS": 122.42988781880537,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "sparse": false,
+      "ms": 0.3481599986553192,
+      "effective_TOPS": 65.53600025311638,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": false,
+      "ms": 0.3481599986553192,
+      "effective_TOPS": 65.53600025311638,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "sparse": false,
+      "ms": 0.35020801424980164,
+      "effective_TOPS": 65.15274588697659,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "sparse": false,
+      "ms": 0.31542399525642395,
+      "effective_TOPS": 72.3375967051933,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.03891199827194214,
+      "effective_TOPS": 586.3747628826459,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "sparse": true,
+      "ms": 0.18432000279426575,
+      "effective_TOPS": 123.79022034557957,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.18540799617767334,
+      "effective_TOPS": 123.06380647215907,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 2
+    },
+    {
+      "sparse": true,
+      "ms": 0.18636800348758698,
+      "effective_TOPS": 122.42988781880537,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.18636800348758698,
+      "effective_TOPS": 122.42988781880537,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.18636800348758698,
+      "effective_TOPS": 122.42988781880537,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 2
+    },
+    {
+      "sparse": true,
+      "ms": 0.18435199558734894,
+      "effective_TOPS": 123.76873755721799,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.18636800348758698,
+      "effective_TOPS": 122.42988781880537,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "sparse": false,
+      "ms": 0.1454080045223236,
+      "effective_TOPS": 156.91717821832182,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": false,
+      "ms": 0.3399679958820343,
+      "effective_TOPS": 67.1151815358446,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "sparse": false,
+      "ms": 0.09011200070381165,
+      "effective_TOPS": 253.2072707496202,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "sparse": false,
+      "ms": 0.3420479893684387,
+      "effective_TOPS": 66.70705418303903,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.03916800022125244,
+      "effective_TOPS": 582.5422189315541,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "sparse": true,
+      "ms": 0.03891199827194214,
+      "effective_TOPS": 586.3747628826459,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.1863359957933426,
+      "effective_TOPS": 122.45091810014738,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 2
+    },
+    {
+      "sparse": true,
+      "ms": 0.040991999208927155,
+      "effective_TOPS": 556.6211504763827,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.18636800348758698,
+      "effective_TOPS": 122.42988781880537,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.18636800348758698,
+      "effective_TOPS": 122.42988781880537,
+      "max_abs_error": 0,
+      "width": 64,
+      "depth": 2
+    },
+    {
+      "sparse": true,
+      "ms": 0.18636800348758698,
+      "effective_TOPS": 122.42988781880537,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": true,
+      "ms": 0.18435199558734894,
+      "effective_TOPS": 123.76873755721799,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    },
+    {
+      "sparse": false,
+      "ms": 0.35228800773620605,
+      "effective_TOPS": 64.76806833880484,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 4
+    },
+    {
+      "sparse": false,
+      "ms": 0.34723201394081116,
+      "effective_TOPS": 65.71114656464069,
+      "max_abs_error": 0,
+      "width": 32,
+      "depth": 1
+    }
+  ]
+}
