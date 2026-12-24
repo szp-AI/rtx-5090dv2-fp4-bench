@@ -1,0 +1,10 @@
+We preregister locally before the second GPU visit, after exploratory results.
+Split 85/85, fixed seed 781729, ten mask/complement pairs per condition.
+Prefix 320 and 1600 us, 5 histories, same single binary, 8-warp probes.
+First eight intervals >276 us for int8/fp4, >546 us for h32, >300 us scalar.
+Summarize difference in flagged fraction (history minus concurrent FFMA) per launch
+and after averaging each complementary pair. Report all launches and controls.
+Separate-kernel K780 trial 170 tiles, K=16384, same watch16 image. Score the first
+four 2048-K intervals (8192 K) >200 us. Compare gap and share of flagged SMs.
+Repeat throughput using upstream, PL30 and readB_pl on independent seeds in
+balanced orders. No production deployment from synthetic runs alone.
