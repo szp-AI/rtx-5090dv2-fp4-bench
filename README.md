@@ -1,5 +1,7 @@
 # RTX 5090 D v2 的 FP4 短时吞吐测试
 
+[Pearl INT8 离线内核实验](PRL-INT8.md) · [可复核数据](k780_offline.json)　已完成 CPU 校验与 SM 12.0 离线编译。候选内核尚未上卡，实际矿速增益未知。
+
 **Preliminary benchmark • no firmware or driver changes • no sustained unlock demonstrated**
 
 Of 202 timed launches under a concurrent GPU workload, 19 register-reuse samples averaged at least 3,352 sparse-equivalent TOPS over their individual CUDA event intervals. The longest such interval was 0.395328 ms. None of the 60 separate GEMM samples reached this rate. No idle GPU or matched RTX 5090 control was available. Test data, source and an offline report are included. Run `python -B audit.py` to recompute the throughput figures without a GPU.
