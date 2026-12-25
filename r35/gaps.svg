@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 944" width="1240" height="944">
+<title>R35 • 170 SM progress marker gaps at 400 W</title>
+<desc>Each dot is the last progress mark before a gap longer than 100 microseconds. Independent scalar-only kernels also have gaps.</desc>
+<rect width="1240" height="944" fill="#f4f7fb"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="32" y="45" fill="#142337" font-size="30" font-weight="700" text-anchor="start">R35    /    Long gaps also occur with zero Tensor work</text>
+<text x="34" y="77" fill="#526983" font-size="18" font-weight="400" text-anchor="start">RTX 5090 D v2    •    400 W limit    •    time from first in-kernel mark, µs    •    each gap exceeds 100 µs</text>
+<rect x="24" y="100" width="1192" height="558" rx="15" fill="white"/>
+<text x="48" y="137" fill="#526983" font-size="16" font-weight="600" text-anchor="start">Test condition</text>
+<text x="1148" y="137" fill="#526983" font-size="15" font-weight="600" text-anchor="middle">Runs with a gap</text>
+<text x="232" y="137" fill="#027664" font-size="16" font-weight="600" text-anchor="middle">0</text>
+<path d="M232.00 150.00 L232.00 592.00" stroke="#73a79d" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="382" y="137" fill="#027664" font-size="16" font-weight="600" text-anchor="middle">412</text>
+<path d="M381.57 150.00 L381.57 592.00" stroke="#73a79d" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="531" y="137" fill="#027664" font-size="16" font-weight="600" text-anchor="middle">824</text>
+<path d="M531.15 150.00 L531.15 592.00" stroke="#73a79d" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="681" y="137" fill="#027664" font-size="16" font-weight="600" text-anchor="middle">1236</text>
+<path d="M680.72 150.00 L680.72 592.00" stroke="#73a79d" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="830" y="137" fill="#027664" font-size="16" font-weight="600" text-anchor="middle">1648</text>
+<path d="M830.30 150.00 L830.30 592.00" stroke="#73a79d" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="980" y="137" fill="#027664" font-size="16" font-weight="600" text-anchor="middle">2060</text>
+<path d="M979.87 150.00 L979.87 592.00" stroke="#73a79d" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="48" y="176" fill="#2058b5" font-size="16" font-weight="600" text-anchor="start">R34 probe</text>
+<text x="1148" y="176" fill="#142337" font-size="16" font-weight="500" text-anchor="middle">5 / 16</text>
+<path d="M232.00 171.00 L1067.00 171.00" stroke="#dfe6ef" stroke-width="1" />
+<circle cx="381.35" cy="173.40" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>anchor #3   411.392 µs   length 350.080 µs   170 SMs</title></circle>
+<circle cx="381.28" cy="178.20" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>anchor #4   411.200 µs   length 353.728 µs   170 SMs</title></circle>
+<circle cx="531.17" cy="173.40" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>anchor #9   824.064 µs   length 229.824 µs   170 SMs</title></circle>
+<circle cx="381.74" cy="159.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>anchor #12   412.448 µs   length 272.000 µs   170 SMs</title></circle>
+<circle cx="680.76" cy="163.80" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="white"><title>anchor #13   1236.096 µs   length 626.112 µs   122 SMs</title></circle>
+<text x="48" y="216" fill="#2058b5" font-size="16" font-weight="600" text-anchor="start">Full FP4</text>
+<text x="1148" y="216" fill="#142337" font-size="16" font-weight="500" text-anchor="middle">6 / 16</text>
+<path d="M232.00 211.00 L1067.00 211.00" stroke="#dfe6ef" stroke-width="1" />
+<circle cx="681.09" cy="203.80" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="white"><title>full #1   1237.024 µs   length 322.720 µs   151 SMs</title></circle>
+<circle cx="681.53" cy="223.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="white"><title>full #5   1238.240 µs   length 436.512 µs   125 SMs</title></circle>
+<circle cx="381.77" cy="208.60" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>full #8   412.544 µs   length 308.416 µs   170 SMs</title></circle>
+<circle cx="784.41" cy="208.60" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="white"><title>full #8   1521.600 µs   length 429.120 µs   147 SMs</title></circle>
+<circle cx="382.26" cy="223.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>full #11   413.888 µs   length 255.840 µs   170 SMs</title></circle>
+<circle cx="614.97" cy="223.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>full #11   1054.880 µs   length 491.872 µs   170 SMs</title></circle>
+<circle cx="680.83" cy="203.80" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="white"><title>full #13   1236.288 µs   length 595.072 µs   147 SMs</title></circle>
+<circle cx="680.68" cy="208.60" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="white"><title>full #14   1235.872 µs   length 292.960 µs   134 SMs</title></circle>
+<text x="48" y="256" fill="#2058b5" font-size="16" font-weight="600" text-anchor="start">FP4 + INT32</text>
+<text x="1148" y="256" fill="#142337" font-size="16" font-weight="500" text-anchor="middle">3 / 16</text>
+<path d="M232.00 251.00 L1067.00 251.00" stroke="#dfe6ef" stroke-width="1" />
+<circle cx="380.61" cy="239.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>middle #0   409.344 µs   length 386.336 µs   170 SMs</title></circle>
+<circle cx="380.95" cy="253.40" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>middle #9   410.272 µs   length 262.784 µs   170 SMs</title></circle>
+<circle cx="610.31" cy="253.40" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>middle #9   1042.048 µs   length 504.384 µs   170 SMs</title></circle>
+<circle cx="381.07" cy="239.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>middle #12   410.624 µs   length 562.976 µs   170 SMs</title></circle>
+<text x="48" y="296" fill="#2058b5" font-size="16" font-weight="600" text-anchor="start">Half rate</text>
+<text x="1148" y="296" fill="#142337" font-size="16" font-weight="500" text-anchor="middle">2 / 16</text>
+<path d="M232.00 291.00 L1067.00 291.00" stroke="#dfe6ef" stroke-width="1" />
+<circle cx="680.90" cy="279.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>half #0   1236.480 µs   length 223.936 µs   170 SMs</title></circle>
+<circle cx="680.88" cy="298.20" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>half #4   1236.448 µs   length 208.288 µs   170 SMs</title></circle>
+<text x="48" y="336" fill="#2058b5" font-size="16" font-weight="600" text-anchor="start">Even SMs</text>
+<text x="1148" y="336" fill="#142337" font-size="16" font-weight="500" text-anchor="middle">8 / 16</text>
+<path d="M232.00 331.00 L1067.00 331.00" stroke="#dfe6ef" stroke-width="1" />
+<circle cx="531.39" cy="319.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>even #0   824.672 µs   length 256.864 µs   170 SMs</title></circle>
+<circle cx="761.09" cy="319.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="white"><title>even #0   1457.376 µs   length 168.416 µs   161 SMs</title></circle>
+<circle cx="681.65" cy="328.60" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="white"><title>even #2   1238.560 µs   length 246.944 µs   156 SMs</title></circle>
+<circle cx="914.49" cy="328.60" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="white"><title>even #2   1879.904 µs   length 300.160 µs   85 SMs</title></circle>
+<circle cx="827.51" cy="333.40" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="white"><title>even #3   1640.320 µs   length 210.560 µs   85 SMs</title></circle>
+<circle cx="825.32" cy="343.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="white"><title>even #5   1634.304 µs   length 220.448 µs   85 SMs</title></circle>
+<circle cx="531.24" cy="319.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>even #6   824.256 µs   length 446.912 µs   170 SMs</title></circle>
+<circle cx="824.18" cy="319.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="white"><title>even #6   1631.168 µs   length 245.376 µs   131 SMs</title></circle>
+<circle cx="381.12" cy="328.60" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>even #8   410.752 µs   length 294.336 µs   170 SMs</title></circle>
+<circle cx="381.25" cy="323.80" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>even #13   411.104 µs   length 513.728 µs   170 SMs</title></circle>
+<circle cx="684.14" cy="323.80" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>even #13   1245.408 µs   length 272.224 µs   170 SMs</title></circle>
+<circle cx="828.80" cy="328.60" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="white"><title>even #14   1643.872 µs   length 214.976 µs   85 SMs</title></circle>
+<text x="48" y="376" fill="#2058b5" font-size="16" font-weight="600" text-anchor="start">Odd SMs</text>
+<text x="1148" y="376" fill="#142337" font-size="16" font-weight="500" text-anchor="middle">6 / 16</text>
+<path d="M232.00 371.00 L1067.00 371.00" stroke="#dfe6ef" stroke-width="1" />
+<circle cx="680.81" cy="359.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="white"><title>odd #0   1236.256 µs   length 210.176 µs   152 SMs</title></circle>
+<circle cx="379.95" cy="383.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>odd #5   407.520 µs   length 356.448 µs   170 SMs</title></circle>
+<circle cx="380.49" cy="359.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>odd #6   409.024 µs   length 534.048 µs   170 SMs</title></circle>
+<circle cx="380.30" cy="373.40" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>odd #9   408.480 µs   length 252.896 µs   170 SMs</title></circle>
+<circle cx="607.60" cy="373.40" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>odd #9   1034.592 µs   length 343.008 µs   170 SMs</title></circle>
+<circle cx="531.04" cy="378.20" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>odd #10   823.712 µs   length 240.896 µs   170 SMs</title></circle>
+<circle cx="904.19" cy="378.20" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="white"><title>odd #10   1851.552 µs   length 227.296 µs   85 SMs</title></circle>
+<circle cx="681.12" cy="363.80" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="white"><title>odd #13   1237.088 µs   length 239.584 µs   156 SMs</title></circle>
+<text x="48" y="416" fill="#2058b5" font-size="16" font-weight="600" text-anchor="start">INT32 prefix</text>
+<text x="1148" y="416" fill="#142337" font-size="16" font-weight="500" text-anchor="middle">5 / 16</text>
+<path d="M232.00 411.00 L1067.00 411.00" stroke="#dfe6ef" stroke-width="1" />
+<circle cx="381.81" cy="403.80" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>prefix #1   412.640 µs   length 265.856 µs   170 SMs</title></circle>
+<circle cx="616.51" cy="403.80" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>prefix #1   1059.136 µs   length 525.440 µs   170 SMs</title></circle>
+<circle cx="531.57" cy="418.20" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>prefix #4   825.152 µs   length 263.808 µs   170 SMs</title></circle>
+<circle cx="831.19" cy="399.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="white"><title>prefix #6   1650.464 µs   length 169.440 µs   68 SMs</title></circle>
+<circle cx="381.63" cy="423.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>prefix #11   412.160 µs   length 335.424 µs   170 SMs</title></circle>
+<circle cx="640.49" cy="423.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>prefix #11   1125.184 µs   length 522.816 µs   170 SMs</title></circle>
+<circle cx="831.02" cy="403.80" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="white"><title>prefix #13   1649.984 µs   length 234.272 µs   99 SMs</title></circle>
+<text x="48" y="456" fill="#c64920" font-size="16" font-weight="600" text-anchor="start">INT32</text>
+<text x="1148" y="456" fill="#142337" font-size="16" font-weight="500" text-anchor="middle">8 / 16</text>
+<path d="M232.00 451.00 L1067.00 451.00" stroke="#dfe6ef" stroke-width="1" />
+<circle cx="382.24" cy="458.20" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>i32 #4   413.824 µs   length 257.600 µs   170 SMs</title></circle>
+<circle cx="381.81" cy="463.00" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>i32 #5   412.640 µs   length 224.512 µs   170 SMs</title></circle>
+<circle cx="604.51" cy="463.00" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>i32 #5   1026.080 µs   length 497.344 µs   170 SMs</title></circle>
+<circle cx="382.10" cy="443.80" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>i32 #7   413.440 µs   length 270.784 µs   170 SMs</title></circle>
+<circle cx="622.00" cy="443.80" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>i32 #7   1074.240 µs   length 228.544 µs   170 SMs</title></circle>
+<circle cx="846.69" cy="443.80" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>i32 #7   1693.152 µs   length 177.888 µs   170 SMs</title></circle>
+<circle cx="381.83" cy="448.60" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>i32 #8   412.704 µs   length 248.352 µs   170 SMs</title></circle>
+<circle cx="612.23" cy="448.60" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>i32 #8   1047.328 µs   length 325.312 µs   170 SMs</title></circle>
+<circle cx="380.90" cy="439.00" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>i32 #12   410.144 µs   length 381.856 µs   170 SMs</title></circle>
+<circle cx="381.78" cy="443.80" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>i32 #13   412.576 µs   length 239.520 µs   170 SMs</title></circle>
+<circle cx="608.60" cy="443.80" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>i32 #13   1037.344 µs   length 252.512 µs   170 SMs</title></circle>
+<circle cx="842.24" cy="443.80" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>i32 #13   1680.896 µs   length 393.376 µs   170 SMs</title></circle>
+<circle cx="531.01" cy="448.60" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>i32 #14   823.616 µs   length 310.592 µs   170 SMs</title></circle>
+<circle cx="531.23" cy="453.40" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>i32 #15   824.224 µs   length 393.344 µs   170 SMs</title></circle>
+<text x="48" y="496" fill="#c64920" font-size="16" font-weight="600" text-anchor="start">FP32</text>
+<text x="1148" y="496" fill="#142337" font-size="16" font-weight="500" text-anchor="middle">5 / 16</text>
+<path d="M232.00 491.00 L1067.00 491.00" stroke="#dfe6ef" stroke-width="1" />
+<circle cx="519.17" cy="488.60" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>f32 #2   791.008 µs   length 270.240 µs   170 SMs</title></circle>
+<circle cx="907.04" cy="488.60" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>f32 #2   1859.392 µs   length 487.072 µs   170 SMs</title></circle>
+<circle cx="518.97" cy="493.40" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>f32 #3   790.464 µs   length 268.704 µs   170 SMs</title></circle>
+<circle cx="906.62" cy="493.40" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>f32 #3   1858.240 µs   length 308.352 µs   170 SMs</title></circle>
+<circle cx="518.69" cy="483.80" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>f32 #7   789.696 µs   length 429.184 µs   170 SMs</title></circle>
+<circle cx="375.96" cy="498.20" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>f32 #10   396.544 µs   length 301.696 µs   170 SMs</title></circle>
+<circle cx="518.80" cy="483.80" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>f32 #13   789.984 µs   length 461.856 µs   170 SMs</title></circle>
+<text x="48" y="536" fill="#c64920" font-size="16" font-weight="600" text-anchor="start">INT32 fine</text>
+<text x="1148" y="536" fill="#142337" font-size="16" font-weight="500" text-anchor="middle">6 / 24</text>
+<path d="M232.00 531.00 L1067.00 531.00" stroke="#dfe6ef" stroke-width="1" />
+<circle cx="531.14" cy="523.80" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>fine_i32 #13   823.968 µs   length 275.936 µs   170 SMs</title></circle>
+<circle cx="980.73" cy="543.00" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>fine_i32 #17   2062.368 µs   length 279.520 µs   170 SMs</title></circle>
+<circle cx="830.70" cy="538.20" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>fine_i32 #22   1649.120 µs   length 278.464 µs   170 SMs</title></circle>
+<circle cx="531.24" cy="519.00" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>fine_i32 #30   824.256 µs   length 274.656 µs   170 SMs</title></circle>
+<circle cx="830.74" cy="523.80" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>fine_i32 #43   1649.216 µs   length 402.848 µs   170 SMs</title></circle>
+<circle cx="980.71" cy="533.40" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>fine_i32 #45   2062.304 µs   length 272.608 µs   170 SMs</title></circle>
+<text x="48" y="576" fill="#c64920" font-size="16" font-weight="600" text-anchor="start">FP32 fine</text>
+<text x="1148" y="576" fill="#142337" font-size="16" font-weight="500" text-anchor="middle">5 / 24</text>
+<path d="M232.00 571.00 L1067.00 571.00" stroke="#dfe6ef" stroke-width="1" />
+<circle cx="830.95" cy="568.60" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>fine_f32 #8   1649.792 µs   length 273.024 µs   170 SMs</title></circle>
+<circle cx="381.27" cy="573.40" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>fine_f32 #21   411.168 µs   length 179.488 µs   170 SMs</title></circle>
+<circle cx="1037.02" cy="573.40" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>fine_f32 #21   2217.408 µs   length 290.528 µs   170 SMs</title></circle>
+<circle cx="681.05" cy="563.80" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>fine_f32 #31   1236.896 µs   length 274.656 µs   170 SMs</title></circle>
+<circle cx="830.63" cy="559.00" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>fine_f32 #36   1648.928 µs   length 206.592 µs   170 SMs</title></circle>
+<circle cx="980.59" cy="583.00" r="4.3" stroke="#c64920" stroke-width="1.5" fill="#c64920"><title>fine_f32 #47   2061.984 µs   length 277.920 µs   170 SMs</title></circle>
+<circle cx="54.00" cy="624.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="#2058b5"><title>All</title></circle>
+<text x="68" y="630" fill="#526983" font-size="16" font-weight="400" text-anchor="start">All 170 SMs</text>
+<circle cx="221.00" cy="624.00" r="4.3" stroke="#2058b5" stroke-width="1.5" fill="white"><title>Subset</title></circle>
+<text x="235" y="630" fill="#526983" font-size="16" font-weight="400" text-anchor="start">Fewer SMs</text>
+<text x="400" y="630" fill="#526983" font-size="16" font-weight="400" text-anchor="start">Vertical guides every 412 µs. Overlapping dots are possible. Counts include all runs.</text>
+<rect x="24" y="680" width="1192" height="240" rx="15" fill="white"/>
+<text x="48" y="721" fill="#142337" font-size="23" font-weight="700" text-anchor="start">Same input, different work before the first gap</text>
+<text x="48" y="752" fill="#526983" font-size="16" font-weight="400" text-anchor="start">Batch 11    /    recorded OMMA per SM plus one unfinished chunk per crossing warp</text>
+<text x="48" y="807" fill="#2058b5" font-size="17" font-weight="600" text-anchor="start">Full FP4</text>
+<path d="M234.00 802.00 L784.41 802.00" stroke="#2058b5" stroke-width="16" />
+<path d="M784.41 802.00 L833.56 802.00" stroke="#9cb8eb" stroke-width="16" />
+<text x="862" y="808" fill="#142337" font-size="16" font-weight="600" text-anchor="start">275,203 – 299,779</text>
+<text x="1168" y="808" fill="#027664" font-size="17" font-weight="600" text-anchor="end">413.888 µs</text>
+<text x="48" y="865" fill="#2058b5" font-size="17" font-weight="600" text-anchor="start">INT32 prefix</text>
+<path d="M234.00 860.00 L578.21 860.00" stroke="#2058b5" stroke-width="16" />
+<path d="M578.21 860.00 L627.36 860.00" stroke="#9cb8eb" stroke-width="16" />
+<text x="862" y="866" fill="#142337" font-size="16" font-weight="600" text-anchor="start">172,104 – 196,680</text>
+<text x="1168" y="866" fill="#027664" font-size="17" font-weight="600" text-anchor="end">412.160 µs</text>
+<text x="48" y="900" fill="#526983" font-size="15" font-weight="400" text-anchor="start">Progress estimates from markers. These are not hardware instruction issue counters.</text>
+</g></svg>

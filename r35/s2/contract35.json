@@ -1,0 +1,112 @@
+{
+  "q0": {
+    "options": [
+      "--gpu-architecture=sm_120a",
+      "--std=c++20",
+      "--ptxas-options=-v",
+      "--ptxas-options=-O3",
+      "-no-cache"
+    ],
+    "unit_sha256": "3966b6d90dfb73cfc9e13bb72b591bf194e87da048c22e621e614cb7be2fecf3",
+    "ptx_sha256": "2d2df8432a82804151c86113293b8c0a9012e2e13d94a6ff87128e9522f99f29",
+    "cubin_bytes": 27512,
+    "cubin_sha256": "65bf366cb274aedc80b4b7b8f6f62bcff6f2bbea27cff1831dff7c6a8e651f30",
+    "entry": "orbit",
+    "text_sha256": "a7e5ec6f39f10fdfb571ad2eceaa01ce43aa740d33d86d22ab0a8e1319dd1602",
+    "nt": 128,
+    "smem": 0,
+    "registers": 134,
+    "loads": 0,
+    "stores": 0,
+    "stack": 0,
+    "kind": "fp"
+  },
+  "q5": {
+    "options": [
+      "--gpu-architecture=sm_120a",
+      "--std=c++20",
+      "--ptxas-options=-v",
+      "--ptxas-options=-O3",
+      "-no-cache"
+    ],
+    "unit_sha256": "89ba4093def487d88e79443d17873c74e3588ed4d965619ea7b85a0dd2db5182",
+    "ptx_sha256": "628a480748ba2bb5ccfcdebb1e1da1fe266fb818dd113d8675cee7736ab2b0a6",
+    "cubin_bytes": 31800,
+    "cubin_sha256": "ab3c7f1bf9ccde0b242875e7610d7ac4b70df38849aee77a12885e780af1c2fa",
+    "entry": "orbit",
+    "text_sha256": "5cf8c1e7ebb656ee2b46fe3f1b51718c0a36647374df4755e836b71c784e056e",
+    "nt": 128,
+    "smem": 0,
+    "registers": 156,
+    "loads": 0,
+    "stores": 0,
+    "stack": 0,
+    "kind": "fp"
+  },
+  "q16": {
+    "options": [
+      "--gpu-architecture=sm_120a",
+      "--std=c++20",
+      "--ptxas-options=-v",
+      "--ptxas-options=-O3",
+      "-no-cache"
+    ],
+    "unit_sha256": "7011ce5b883912232fadddb60ccbec721de152c267d371665488fa250fe1fe77",
+    "ptx_sha256": "305749a9aace229a83a6eaf78a82820f42aa641230e63606cae2cfad2ca93c4a",
+    "cubin_bytes": 40752,
+    "cubin_sha256": "dd7f9f71855a8af4c4a69d1bffc93e1f59c3b04757cafd5e6875e573bfa25f2f",
+    "entry": "orbit",
+    "text_sha256": "afe76b6a7b43aa52700cf020da82d99136ba8f97b641f901c98d79a161448018",
+    "nt": 128,
+    "smem": 0,
+    "registers": 160,
+    "loads": 0,
+    "stores": 0,
+    "stack": 0,
+    "kind": "fp"
+  },
+  "edge2047": {
+    "options": [
+      "--gpu-architecture=sm_120a",
+      "--std=c++20",
+      "--ptxas-options=-v",
+      "--ptxas-options=-O1",
+      "-no-cache"
+    ],
+    "unit_sha256": "d2dd9cea0a47b664113d105ca52f316bddbf8c85673d4aa69f1680803ea9675d",
+    "ptx_sha256": "e572003439dd582eb276eca8281fc0f6f914d1ac97dbf9174729e0870da23e08",
+    "cubin_bytes": 68744,
+    "cubin_sha256": "646ac5c768d748c9cdcc4f7db7c0a0ecd2e93d3f3bacabd177baffb14100d553",
+    "entry": "edge2047",
+    "registers": 255,
+    "stores": 0,
+    "loads": 0,
+    "stack": 0,
+    "nt": 256,
+    "smem": 96272,
+    "kind": "k",
+    "text_sha256": "22a3e9a38efea2b77fe3f52363e93efbf30eec8508798d7056d62f02e752d5e2"
+  },
+  "w40": {
+    "cubin_bytes": 53264,
+    "cubin_sha256": "1c21c8e63b5df1cc7ce20688caedbf5f7df07832dd96142652ee60194c2b9e57",
+    "entry": "probe",
+    "kind": "k",
+    "loads": 0,
+    "nt": 256,
+    "options": [
+      "--gpu-architecture=sm_120a",
+      "--std=c++20",
+      "--ptxas-options=-v",
+      "--ptxas-options=-O1",
+      "-no-cache"
+    ],
+    "ptx_sha256": "544cfdcf0c05187c3dd9104818117b64989ede8bb1dc8b1aa548e7652b5c0508",
+    "registers": 255,
+    "smem": 96272,
+    "stack": 0,
+    "stores": 0,
+    "text_sha256": "f6268d9901385637f1f0d64bd7d81a3ee3e668f2c6fd94bc0c0c8f5c20db3bc3",
+    "unit_sha256": "bfa0dfaa541ee5e1c54c8141aae5ad3efdb9353938d6af4f7a9c6f8942e6e3e6"
+  }
+}

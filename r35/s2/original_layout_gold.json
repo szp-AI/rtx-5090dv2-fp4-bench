@@ -1,0 +1,37 @@
+{
+  "device_tested": false,
+  "abi_verified": null,
+  "patterns": 24,
+  "identity_ctas": 384,
+  "signed_dense_ctas": 126,
+  "words": 4177920,
+  "negative_tests": [
+    "A_byte",
+    "B_byte",
+    "pad",
+    "meta",
+    "missing_plane",
+    "sign",
+    "lane",
+    "wrong_scale"
+  ],
+  "spec": {
+    "kind": "fp",
+    "rounds": 1,
+    "grid": [
+      510,
+      1
+    ],
+    "outputs": [
+      [
+        16711680,
+        "b9963fe4aebbe277fbb972d17fd6d3e97fb3ab8dd123a9d2ff0e5f562412140b"
+      ]
+    ],
+    "inputs": [
+      "b0e4ad5251af2fb8f4fe74fa8aa027c5e63b7410f8168c797b1f5839523dee91",
+      "16247bed56b29e1405c5f1a27ade85c63ac7f4110a641030c8237f214f8e7d1b"
+    ],
+    "ops": 2139095040
+  }
+}

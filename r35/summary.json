@@ -1,0 +1,3850 @@
+{
+  "gate": {
+    "c2_words": 99069952,
+    "checks": 205,
+    "q5": false,
+    "q16": {
+      "windows": 60,
+      "seconds": 4.4892021,
+      "wall": 936.83284525,
+      "event": 937.48794628,
+      "wall_range": [
+        905.99529605,
+        928.98777372,
+        937.14962377,
+        944.64663043,
+        961.04962755
+      ],
+      "event_ms": [
+        72.891937,
+        74.15146275,
+        74.7145425,
+        75.4042665,
+        77.307518
+      ],
+      "raw_instruction_rate": 0.33635141,
+      "mean_post_W": 289.40808333,
+      "mean_post_clock": 2921.4
+    },
+    "q0": {
+      "windows": 36,
+      "seconds": 1.1027171,
+      "wall": 2288.32869804,
+      "event": 2291.78761844,
+      "wall_range": [
+        2259.53993774,
+        2283.24921846,
+        2288.87316515,
+        2296.35471565,
+        2302.26588639
+      ],
+      "event_ms": [
+        30.410976,
+        30.49059225,
+        30.5711045,
+        30.645992,
+        30.991137
+      ],
+      "raw_instruction_rate": 0.4107897,
+      "mean_post_W": 290.27208333,
+      "mean_post_clock": 2917.0
+    }
+  },
+  "power": {
+    "fine": {
+      "dmon_n": 5,
+      "dmon_W": [
+        80.0,
+        80.0,
+        83.0,
+        83.0,
+        83.0
+      ],
+      "energy_calls": 2
+    },
+    "gate": {
+      "dmon_n": 15,
+      "dmon_W": [
+        66.0,
+        213.5,
+        311.0,
+        312.0,
+        318.0
+      ],
+      "energy_calls": 2
+    },
+    "raw": {
+      "dmon_n": 30,
+      "dmon_W": [
+        62.0,
+        71.25,
+        83.0,
+        83.0,
+        84.0
+      ],
+      "energy_calls": 2
+    }
+  },
+  "groups": {
+    "prefix": {
+      "launches": 16,
+      "affected": 5,
+      "count": 7,
+      "all170": 5,
+      "matches": 4,
+      "matches170": 3,
+      "first_matches": 4,
+      "first_starts": [
+        412.64,
+        825.152,
+        1650.464,
+        412.16,
+        1649.984
+      ],
+      "event_us": 1707.76,
+      "median_step_us": 24.4,
+      "early": 0.4232469,
+      "tensor_sms": [
+        170
+      ],
+      "crossing_GHz": [
+        2.86344814,
+        2.882823,
+        2.90630073,
+        2.91275137,
+        2.92933243
+      ]
+    },
+    "half": {
+      "launches": 16,
+      "affected": 2,
+      "count": 2,
+      "all170": 2,
+      "matches": 2,
+      "matches170": 2,
+      "first_matches": 2,
+      "first_starts": [
+        1236.48,
+        1236.448
+      ],
+      "event_us": 1404.304,
+      "median_step_us": 32.752,
+      "early": 0.34117203,
+      "tensor_sms": [
+        170
+      ],
+      "crossing_GHz": [
+        2.91668342,
+        2.91921449,
+        2.92174557,
+        2.92427664,
+        2.92680772
+      ]
+    },
+    "odd": {
+      "launches": 16,
+      "affected": 6,
+      "count": 8,
+      "all170": 5,
+      "matches": 3,
+      "matches170": 1,
+      "first_matches": 3,
+      "first_starts": [
+        1236.256,
+        407.52,
+        409.024,
+        408.48,
+        823.712,
+        1237.088
+      ],
+      "event_us": 1979.088,
+      "median_step_us": 33.056,
+      "early": 0.35280521,
+      "tensor_sms": [
+        85
+      ],
+      "crossing_GHz": [
+        2.88876885,
+        2.90626423,
+        2.91381395,
+        2.92051265,
+        2.92969835
+      ]
+    },
+    "full": {
+      "launches": 16,
+      "affected": 6,
+      "count": 8,
+      "all170": 3,
+      "matches": 5,
+      "matches170": 2,
+      "first_matches": 5,
+      "first_starts": [
+        1237.024,
+        1238.24,
+        412.544,
+        413.888,
+        1236.288,
+        1235.872
+      ],
+      "event_us": 1573.776,
+      "median_step_us": 24.144,
+      "early": 0.68790034,
+      "tensor_sms": [
+        170
+      ],
+      "crossing_GHz": [
+        2.86525245,
+        2.89582809,
+        2.91323137,
+        2.9174892,
+        2.92616613
+      ]
+    },
+    "middle": {
+      "launches": 16,
+      "affected": 3,
+      "count": 4,
+      "all170": 4,
+      "matches": 2,
+      "matches170": 2,
+      "first_matches": 2,
+      "first_starts": [
+        409.344,
+        410.272,
+        410.624
+      ],
+      "event_us": 1198.256,
+      "median_step_us": 33.584,
+      "early": 0.47482812,
+      "tensor_sms": [
+        170
+      ],
+      "crossing_GHz": [
+        2.81017762,
+        2.84397013,
+        2.86540739,
+        2.87905833,
+        2.88949193
+      ]
+    },
+    "anchor": {
+      "launches": 16,
+      "affected": 5,
+      "count": 5,
+      "all170": 4,
+      "matches": 5,
+      "matches170": 4,
+      "first_matches": 5,
+      "first_starts": [
+        411.392,
+        411.2,
+        824.064,
+        412.448,
+        1236.096
+      ],
+      "event_us": 1770.848,
+      "median_step_us": 10.096,
+      "early": 0.68892452,
+      "tensor_sms": [
+        170
+      ],
+      "crossing_GHz": [
+        2.8729188,
+        2.88125668,
+        2.88311303,
+        2.92168169,
+        2.92663083
+      ]
+    },
+    "even": {
+      "launches": 16,
+      "affected": 8,
+      "count": 12,
+      "all170": 5,
+      "matches": 4,
+      "matches170": 4,
+      "first_matches": 4,
+      "first_starts": [
+        824.672,
+        1238.56,
+        1640.32,
+        1634.304,
+        824.256,
+        410.752,
+        411.104,
+        1643.872
+      ],
+      "event_us": 2074.864,
+      "median_step_us": 33.056,
+      "early": 0.35280206,
+      "tensor_sms": [
+        85
+      ],
+      "crossing_GHz": [
+        2.89626579,
+        2.91183016,
+        2.91514892,
+        2.91926202,
+        2.9311409
+      ]
+    },
+    "i32": {
+      "launches": 16,
+      "affected": 8,
+      "count": 14,
+      "all170": 14,
+      "matches": 8,
+      "matches170": 8,
+      "first_matches": 8,
+      "first_starts": [
+        413.824,
+        412.64,
+        413.44,
+        412.704,
+        410.144,
+        412.576,
+        823.616,
+        824.224
+      ],
+      "event_us": 2137.44,
+      "median_step_us": 34.144,
+      "early": 0.0,
+      "tensor_sms": [
+        0
+      ],
+      "crossing_GHz": [
+        2.91402169,
+        2.92095841,
+        2.92266111,
+        2.92672324,
+        2.9283548
+      ]
+    },
+    "f32": {
+      "launches": 16,
+      "affected": 5,
+      "count": 7,
+      "all170": 7,
+      "matches": 0,
+      "matches170": 0,
+      "first_matches": 0,
+      "first_starts": [
+        791.008,
+        790.464,
+        789.696,
+        396.544,
+        789.984
+      ],
+      "event_us": 1805.616,
+      "median_step_us": 55.984,
+      "early": 0.0,
+      "tensor_sms": [
+        0
+      ],
+      "crossing_GHz": [
+        2.90965132,
+        2.92069839,
+        2.92818869,
+        2.92858787,
+        2.92954708
+      ]
+    },
+    "fine_i32": {
+      "launches": 24,
+      "affected": 6,
+      "count": 6,
+      "all170": 6,
+      "matches": 4,
+      "matches170": 4,
+      "first_matches": 4,
+      "first_starts": [
+        823.968,
+        2062.368,
+        1649.12,
+        824.256,
+        1649.216,
+        2062.304
+      ],
+      "event_us": 2209.184,
+      "median_step_us": 3.92,
+      "early": 0.0,
+      "tensor_sms": [
+        0
+      ],
+      "crossing_GHz": [
+        2.92417496,
+        2.92475043,
+        2.92559611,
+        2.92857825,
+        2.93043011
+      ]
+    },
+    "fine_f32": {
+      "launches": 24,
+      "affected": 5,
+      "count": 6,
+      "all170": 6,
+      "matches": 5,
+      "matches170": 5,
+      "first_matches": 5,
+      "first_starts": [
+        1649.792,
+        411.168,
+        1236.896,
+        1648.928,
+        2061.984
+      ],
+      "event_us": 2100.032,
+      "median_step_us": 3.792,
+      "early": 0.0,
+      "tensor_sms": [
+        0
+      ],
+      "crossing_GHz": [
+        2.92363649,
+        2.9264807,
+        2.92950874,
+        2.9304332,
+        2.93210279
+      ]
+    }
+  },
+  "events": [
+    {
+      "name": "prefix",
+      "j": 0,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1706720,
+      "early": 0.42277015,
+      "begin_us": 110.688,
+      "median_step_us": 24.384,
+      "blanks": []
+    },
+    {
+      "name": "half",
+      "j": 0,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1552704,
+      "early": 0.34181047,
+      "begin_us": 0.064,
+      "median_step_us": 32.8,
+      "blanks": [
+        {
+          "start": 1236.48,
+          "end": 1460.416,
+          "us": 223.936,
+          "sm": 170,
+          "tensor_sm": 170,
+          "paths": 680,
+          "cycle_GHz": 2.92680772,
+          "phase": 3,
+          "residual": 0.48,
+          "match": true,
+          "prior_omma_per_sm": 380247.34117647,
+          "unresolved_per_sm": 4096.0,
+          "prefix_us": 0.064
+        }
+      ]
+    },
+    {
+      "name": "odd",
+      "j": 0,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 2181568,
+      "early": 0.35307026,
+      "begin_us": 0.032,
+      "median_step_us": 32.896,
+      "blanks": [
+        {
+          "start": 1236.256,
+          "end": 1446.432,
+          "us": 210.176,
+          "sm": 152,
+          "tensor_sm": 67,
+          "paths": 764,
+          "cycle_GHz": 2.92969835,
+          "phase": 3,
+          "residual": 0.256,
+          "match": true,
+          "prior_omma_per_sm": 336161.12941176,
+          "unresolved_per_sm": 5107.95294118,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "full",
+      "j": 0,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1570400,
+      "early": 0.68645039,
+      "begin_us": 0.064,
+      "median_step_us": 24.224,
+      "blanks": []
+    },
+    {
+      "name": "middle",
+      "j": 0,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1456224,
+      "early": 0.47350015,
+      "begin_us": 0.064,
+      "median_step_us": 32.832,
+      "blanks": [
+        {
+          "start": 409.344,
+          "end": 795.68,
+          "us": 386.336,
+          "sm": 170,
+          "tensor_sm": 170,
+          "paths": 2040,
+          "cycle_GHz": 2.85523431,
+          "phase": 1,
+          "residual": -2.656,
+          "match": false,
+          "prior_omma_per_sm": 184320.0,
+          "unresolved_per_sm": 15360.0,
+          "prefix_us": 0.064
+        }
+      ]
+    },
+    {
+      "name": "anchor",
+      "j": 0,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1757344,
+      "early": 0.68989243,
+      "begin_us": 0.0,
+      "median_step_us": 10.208,
+      "blanks": []
+    },
+    {
+      "name": "even",
+      "j": 0,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 2415072,
+      "early": 0.35092447,
+      "begin_us": 0.032,
+      "median_step_us": 33.056,
+      "blanks": [
+        {
+          "start": 824.672,
+          "end": 1081.536,
+          "us": 256.864,
+          "sm": 170,
+          "tensor_sm": 85,
+          "paths": 1856,
+          "cycle_GHz": 2.91954399,
+          "phase": 2,
+          "residual": 0.672,
+          "match": true,
+          "prior_omma_per_sm": 252976.18823529,
+          "unresolved_per_sm": 10071.34117647,
+          "prefix_us": 0.032
+        },
+        {
+          "start": 1457.376,
+          "end": 1625.792,
+          "us": 168.416,
+          "sm": 161,
+          "tensor_sm": 76,
+          "paths": 644,
+          "cycle_GHz": 2.91394186,
+          "phase": 4,
+          "residual": -190.624,
+          "match": false,
+          "prior_omma_per_sm": 360182.96470588,
+          "unresolved_per_sm": 3662.30588235,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "i32",
+      "j": 0,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1999136,
+      "early": 0.0,
+      "begin_us": 0.064,
+      "median_step_us": 34.08,
+      "blanks": []
+    },
+    {
+      "name": "f32",
+      "j": 0,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1802656,
+      "early": 0.0,
+      "begin_us": 0.064,
+      "median_step_us": 55.936,
+      "blanks": []
+    },
+    {
+      "name": "f32",
+      "j": 1,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1802912,
+      "early": 0.0,
+      "begin_us": 0.032,
+      "median_step_us": 55.968,
+      "blanks": []
+    },
+    {
+      "name": "i32",
+      "j": 1,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1999744,
+      "early": 0.0,
+      "begin_us": 0.032,
+      "median_step_us": 34.144,
+      "blanks": []
+    },
+    {
+      "name": "even",
+      "j": 1,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 1969120,
+      "early": 0.35360338,
+      "begin_us": 0.064,
+      "median_step_us": 32.896,
+      "blanks": []
+    },
+    {
+      "name": "anchor",
+      "j": 1,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1760224,
+      "early": 0.68859488,
+      "begin_us": 0.0,
+      "median_step_us": 10.08,
+      "blanks": []
+    },
+    {
+      "name": "middle",
+      "j": 1,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1198272,
+      "early": 0.47414134,
+      "begin_us": 0.064,
+      "median_step_us": 33.408,
+      "blanks": []
+    },
+    {
+      "name": "full",
+      "j": 1,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1885056,
+      "early": 0.69009094,
+      "begin_us": 0.032,
+      "median_step_us": 24.16,
+      "blanks": [
+        {
+          "start": 1237.024,
+          "end": 1559.744,
+          "us": 322.72,
+          "sm": 151,
+          "tensor_sm": 151,
+          "paths": 968,
+          "cycle_GHz": 2.91224902,
+          "phase": 3,
+          "residual": 1.024,
+          "match": true,
+          "prior_omma_per_sm": 651312.18823529,
+          "unresolved_per_sm": 11661.55294118,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "odd",
+      "j": 1,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 1979072,
+      "early": 0.35261686,
+      "begin_us": 0.032,
+      "median_step_us": 32.896,
+      "blanks": []
+    },
+    {
+      "name": "half",
+      "j": 1,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1320672,
+      "early": 0.34186288,
+      "begin_us": 0.064,
+      "median_step_us": 32.8,
+      "blanks": []
+    },
+    {
+      "name": "prefix",
+      "j": 1,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 2137216,
+      "early": 0.42057234,
+      "begin_us": 110.784,
+      "median_step_us": 24.0,
+      "blanks": [
+        {
+          "start": 412.64,
+          "end": 678.496,
+          "us": 265.856,
+          "sm": 170,
+          "tensor_sm": 170,
+          "paths": 2040,
+          "cycle_GHz": 2.86344814,
+          "phase": 1,
+          "residual": 0.64,
+          "match": true,
+          "prior_omma_per_sm": 172044.04705882,
+          "unresolved_per_sm": 24576.0,
+          "prefix_us": 110.784
+        },
+        {
+          "start": 1059.136,
+          "end": 1584.576,
+          "us": 525.44,
+          "sm": 170,
+          "tensor_sm": 170,
+          "paths": 2040,
+          "cycle_GHz": 2.90630073,
+          "phase": 3,
+          "residual": -176.864,
+          "match": false,
+          "prior_omma_per_sm": 430429.36470588,
+          "unresolved_per_sm": 24576.0,
+          "prefix_us": 110.784
+        }
+      ]
+    },
+    {
+      "name": "prefix",
+      "j": 2,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1706176,
+      "early": 0.42356913,
+      "begin_us": 110.624,
+      "median_step_us": 24.352,
+      "blanks": []
+    },
+    {
+      "name": "middle",
+      "j": 2,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1198240,
+      "early": 0.47451689,
+      "begin_us": 0.064,
+      "median_step_us": 33.76,
+      "blanks": []
+    },
+    {
+      "name": "f32",
+      "j": 2,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2532896,
+      "early": 0.0,
+      "begin_us": 0.032,
+      "median_step_us": 56.0,
+      "blanks": [
+        {
+          "start": 791.008,
+          "end": 1061.248,
+          "us": 270.24,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 2040,
+          "cycle_GHz": 2.92842888,
+          "phase": 2,
+          "residual": -32.992,
+          "match": false,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.032
+        },
+        {
+          "start": 1859.392,
+          "end": 2346.464,
+          "us": 487.072,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 2040,
+          "cycle_GHz": 2.92818869,
+          "phase": 5,
+          "residual": -200.608,
+          "match": false,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "i32",
+      "j": 2,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2003584,
+      "early": 0.0,
+      "begin_us": 0.032,
+      "median_step_us": 34.112,
+      "blanks": []
+    },
+    {
+      "name": "anchor",
+      "j": 2,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1779776,
+      "early": 0.68842707,
+      "begin_us": 0.0,
+      "median_step_us": 9.968,
+      "blanks": []
+    },
+    {
+      "name": "full",
+      "j": 2,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1568448,
+      "early": 0.68707872,
+      "begin_us": 0.032,
+      "median_step_us": 24.16,
+      "blanks": []
+    },
+    {
+      "name": "odd",
+      "j": 2,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 1974464,
+      "early": 0.35226226,
+      "begin_us": 0.032,
+      "median_step_us": 33.056,
+      "blanks": []
+    },
+    {
+      "name": "even",
+      "j": 2,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 2538304,
+      "early": 0.35138826,
+      "begin_us": 0.032,
+      "median_step_us": 33.056,
+      "blanks": [
+        {
+          "start": 1238.56,
+          "end": 1485.504,
+          "us": 246.944,
+          "sm": 156,
+          "tensor_sm": 71,
+          "paths": 776,
+          "cycle_GHz": 2.91466991,
+          "phase": 3,
+          "residual": 2.56,
+          "match": false,
+          "prior_omma_per_sm": 329366.58823529,
+          "unresolved_per_sm": 5252.51764706,
+          "prefix_us": 0.032
+        },
+        {
+          "start": 1879.904,
+          "end": 2180.064,
+          "us": 300.16,
+          "sm": 85,
+          "tensor_sm": 0,
+          "paths": 340,
+          "cycle_GHz": 2.91755518,
+          "phase": 5,
+          "residual": -180.096,
+          "match": false,
+          "prior_omma_per_sm": 393216.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "half",
+      "j": 2,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1320416,
+      "early": 0.3417244,
+      "begin_us": 0.064,
+      "median_step_us": 32.832,
+      "blanks": []
+    },
+    {
+      "name": "half",
+      "j": 3,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1316544,
+      "early": 0.34115593,
+      "begin_us": 0.032,
+      "median_step_us": 32.832,
+      "blanks": []
+    },
+    {
+      "name": "even",
+      "j": 3,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 2172480,
+      "early": 0.35338871,
+      "begin_us": 0.032,
+      "median_step_us": 32.896,
+      "blanks": [
+        {
+          "start": 1640.32,
+          "end": 1850.88,
+          "us": 210.56,
+          "sm": 85,
+          "tensor_sm": 0,
+          "paths": 340,
+          "cycle_GHz": 2.93034229,
+          "phase": 4,
+          "residual": -7.68,
+          "match": false,
+          "prior_omma_per_sm": 393216.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "odd",
+      "j": 3,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 1974272,
+      "early": 0.35234494,
+      "begin_us": 0.064,
+      "median_step_us": 32.896,
+      "blanks": []
+    },
+    {
+      "name": "full",
+      "j": 3,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1573920,
+      "early": 0.68746516,
+      "begin_us": 0.064,
+      "median_step_us": 24.288,
+      "blanks": []
+    },
+    {
+      "name": "anchor",
+      "j": 3,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1919328,
+      "early": 0.68835489,
+      "begin_us": 0.0,
+      "median_step_us": 10.24,
+      "blanks": [
+        {
+          "start": 411.392,
+          "end": 761.472,
+          "us": 350.08,
+          "sm": 170,
+          "tensor_sm": 170,
+          "paths": 2040,
+          "cycle_GHz": 2.88311303,
+          "phase": 1,
+          "residual": -0.608,
+          "match": true,
+          "prior_omma_per_sm": 276564.32941176,
+          "unresolved_per_sm": 12288.0,
+          "prefix_us": 0.0
+        }
+      ]
+    },
+    {
+      "name": "i32",
+      "j": 3,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2001632,
+      "early": 0.0,
+      "begin_us": 0.032,
+      "median_step_us": 34.112,
+      "blanks": []
+    },
+    {
+      "name": "f32",
+      "j": 3,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2354752,
+      "early": 0.0,
+      "begin_us": 0.032,
+      "median_step_us": 56.096,
+      "blanks": [
+        {
+          "start": 790.464,
+          "end": 1059.168,
+          "us": 268.704,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 2040,
+          "cycle_GHz": 2.91365008,
+          "phase": 2,
+          "residual": -33.536,
+          "match": false,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.032
+        },
+        {
+          "start": 1858.24,
+          "end": 2166.592,
+          "us": 308.352,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 2040,
+          "cycle_GHz": 2.90965132,
+          "phase": 5,
+          "residual": -201.76,
+          "match": false,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "middle",
+      "j": 3,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1197312,
+      "early": 0.47449151,
+      "begin_us": 0.064,
+      "median_step_us": 33.664,
+      "blanks": []
+    },
+    {
+      "name": "prefix",
+      "j": 3,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1706560,
+      "early": 0.42445643,
+      "begin_us": 110.688,
+      "median_step_us": 24.512,
+      "blanks": []
+    },
+    {
+      "name": "odd",
+      "j": 4,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 1972928,
+      "early": 0.35223593,
+      "begin_us": 0.032,
+      "median_step_us": 33.056,
+      "blanks": []
+    },
+    {
+      "name": "even",
+      "j": 4,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 1977248,
+      "early": 0.35265225,
+      "begin_us": 0.032,
+      "median_step_us": 33.056,
+      "blanks": []
+    },
+    {
+      "name": "half",
+      "j": 4,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1535488,
+      "early": 0.34143979,
+      "begin_us": 0.032,
+      "median_step_us": 32.768,
+      "blanks": [
+        {
+          "start": 1236.448,
+          "end": 1444.736,
+          "us": 208.288,
+          "sm": 170,
+          "tensor_sm": 170,
+          "paths": 680,
+          "cycle_GHz": 2.91668342,
+          "phase": 3,
+          "residual": 0.448,
+          "match": true,
+          "prior_omma_per_sm": 380500.32941176,
+          "unresolved_per_sm": 4096.0,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "full",
+      "j": 4,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1570240,
+      "early": 0.68781957,
+      "begin_us": 0.064,
+      "median_step_us": 24.128,
+      "blanks": []
+    },
+    {
+      "name": "prefix",
+      "j": 4,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1716512,
+      "early": 0.42158129,
+      "begin_us": 110.688,
+      "median_step_us": 24.384,
+      "blanks": [
+        {
+          "start": 825.152,
+          "end": 1088.96,
+          "us": 263.808,
+          "sm": 170,
+          "tensor_sm": 170,
+          "paths": 2040,
+          "cycle_GHz": 2.8869919,
+          "phase": 2,
+          "residual": 1.152,
+          "match": true,
+          "prior_omma_per_sm": 434838.58823529,
+          "unresolved_per_sm": 24576.0,
+          "prefix_us": 110.688
+        }
+      ]
+    },
+    {
+      "name": "middle",
+      "j": 4,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1199584,
+      "early": 0.475923,
+      "begin_us": 0.032,
+      "median_step_us": 33.792,
+      "blanks": []
+    },
+    {
+      "name": "f32",
+      "j": 4,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1809792,
+      "early": 0.0,
+      "begin_us": 0.064,
+      "median_step_us": 56.128,
+      "blanks": []
+    },
+    {
+      "name": "anchor",
+      "j": 4,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1927488,
+      "early": 0.68821191,
+      "begin_us": 0.0,
+      "median_step_us": 10.272,
+      "blanks": [
+        {
+          "start": 411.2,
+          "end": 764.928,
+          "us": 353.728,
+          "sm": 170,
+          "tensor_sm": 170,
+          "paths": 2040,
+          "cycle_GHz": 2.88125668,
+          "phase": 1,
+          "residual": -0.8,
+          "match": true,
+          "prior_omma_per_sm": 276046.30588235,
+          "unresolved_per_sm": 12288.0,
+          "prefix_us": 0.0
+        }
+      ]
+    },
+    {
+      "name": "i32",
+      "j": 4,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2271104,
+      "early": 0.0,
+      "begin_us": 0.064,
+      "median_step_us": 34.112,
+      "blanks": [
+        {
+          "start": 413.824,
+          "end": 671.424,
+          "us": 257.6,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 2040,
+          "cycle_GHz": 2.91447917,
+          "phase": 1,
+          "residual": 1.824,
+          "match": true,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.064
+        }
+      ]
+    },
+    {
+      "name": "i32",
+      "j": 5,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2725568,
+      "early": 0.0,
+      "begin_us": 0.064,
+      "median_step_us": 34.176,
+      "blanks": [
+        {
+          "start": 412.64,
+          "end": 637.152,
+          "us": 224.512,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 2040,
+          "cycle_GHz": 2.91727648,
+          "phase": 1,
+          "residual": 0.64,
+          "match": true,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.064
+        },
+        {
+          "start": 1026.08,
+          "end": 1523.424,
+          "us": 497.344,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 2040,
+          "cycle_GHz": 2.92154011,
+          "phase": 2,
+          "residual": 202.08,
+          "match": false,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.064
+        }
+      ]
+    },
+    {
+      "name": "anchor",
+      "j": 5,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1757248,
+      "early": 0.68931233,
+      "begin_us": 0.0,
+      "median_step_us": 10.08,
+      "blanks": []
+    },
+    {
+      "name": "f32",
+      "j": 5,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1802240,
+      "early": 0.0,
+      "begin_us": 0.032,
+      "median_step_us": 55.968,
+      "blanks": []
+    },
+    {
+      "name": "middle",
+      "j": 5,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1196960,
+      "early": 0.47424885,
+      "begin_us": 0.064,
+      "median_step_us": 33.952,
+      "blanks": []
+    },
+    {
+      "name": "prefix",
+      "j": 5,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1706880,
+      "early": 0.42315985,
+      "begin_us": 110.72,
+      "median_step_us": 24.448,
+      "blanks": []
+    },
+    {
+      "name": "full",
+      "j": 5,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1993280,
+      "early": 0.68731598,
+      "begin_us": 0.032,
+      "median_step_us": 24.288,
+      "blanks": [
+        {
+          "start": 1238.24,
+          "end": 1674.752,
+          "us": 436.512,
+          "sm": 125,
+          "tensor_sm": 125,
+          "paths": 756,
+          "cycle_GHz": 2.91572937,
+          "phase": 3,
+          "residual": 2.24,
+          "match": false,
+          "prior_omma_per_sm": 688417.12941176,
+          "unresolved_per_sm": 9107.57647059,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "half",
+      "j": 5,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1320160,
+      "early": 0.34083023,
+      "begin_us": 0.064,
+      "median_step_us": 32.768,
+      "blanks": []
+    },
+    {
+      "name": "even",
+      "j": 5,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 2174176,
+      "early": 0.35190122,
+      "begin_us": 0.064,
+      "median_step_us": 32.896,
+      "blanks": [
+        {
+          "start": 1634.304,
+          "end": 1854.752,
+          "us": 220.448,
+          "sm": 85,
+          "tensor_sm": 0,
+          "paths": 340,
+          "cycle_GHz": 2.9311409,
+          "phase": 4,
+          "residual": -13.696,
+          "match": false,
+          "prior_omma_per_sm": 393216.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.064
+        }
+      ]
+    },
+    {
+      "name": "odd",
+      "j": 5,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 2329760,
+      "early": 0.35219552,
+      "begin_us": 0.064,
+      "median_step_us": 33.056,
+      "blanks": [
+        {
+          "start": 407.52,
+          "end": 763.968,
+          "us": 356.448,
+          "sm": 170,
+          "tensor_sm": 85,
+          "paths": 2040,
+          "cycle_GHz": 2.89822179,
+          "phase": 1,
+          "residual": -4.48,
+          "match": false,
+          "prior_omma_per_sm": 139264.0,
+          "unresolved_per_sm": 12288.0,
+          "prefix_us": 0.064
+        }
+      ]
+    },
+    {
+      "name": "even",
+      "j": 6,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 2682944,
+      "early": 0.35200476,
+      "begin_us": 0.064,
+      "median_step_us": 33.056,
+      "blanks": [
+        {
+          "start": 824.256,
+          "end": 1271.168,
+          "us": 446.912,
+          "sm": 170,
+          "tensor_sm": 85,
+          "paths": 1880,
+          "cycle_GHz": 2.91916804,
+          "phase": 2,
+          "residual": 0.256,
+          "match": true,
+          "prior_omma_per_sm": 248205.55294118,
+          "unresolved_per_sm": 10360.47058824,
+          "prefix_us": 0.064
+        },
+        {
+          "start": 1631.168,
+          "end": 1876.544,
+          "us": 245.376,
+          "sm": 131,
+          "tensor_sm": 46,
+          "paths": 524,
+          "cycle_GHz": 2.91447938,
+          "phase": 4,
+          "residual": -16.832,
+          "match": false,
+          "prior_omma_per_sm": 370435.01176471,
+          "unresolved_per_sm": 2216.65882353,
+          "prefix_us": 0.064
+        }
+      ]
+    },
+    {
+      "name": "anchor",
+      "j": 6,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1783584,
+      "early": 0.68810901,
+      "begin_us": 0.0,
+      "median_step_us": 9.92,
+      "blanks": []
+    },
+    {
+      "name": "full",
+      "j": 6,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1573792,
+      "early": 0.68794666,
+      "begin_us": 0.032,
+      "median_step_us": 24.16,
+      "blanks": []
+    },
+    {
+      "name": "odd",
+      "j": 6,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 2517600,
+      "early": 0.35310038,
+      "begin_us": 0.032,
+      "median_step_us": 33.056,
+      "blanks": [
+        {
+          "start": 409.024,
+          "end": 943.072,
+          "us": 534.048,
+          "sm": 170,
+          "tensor_sm": 85,
+          "paths": 2040,
+          "cycle_GHz": 2.90894504,
+          "phase": 1,
+          "residual": -2.976,
+          "match": false,
+          "prior_omma_per_sm": 139264.0,
+          "unresolved_per_sm": 12288.0,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "i32",
+      "j": 6,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1999776,
+      "early": 0.0,
+      "begin_us": 0.032,
+      "median_step_us": 34.08,
+      "blanks": []
+    },
+    {
+      "name": "prefix",
+      "j": 6,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1874112,
+      "early": 0.42423202,
+      "begin_us": 110.688,
+      "median_step_us": 24.512,
+      "blanks": [
+        {
+          "start": 1650.464,
+          "end": 1819.904,
+          "us": 169.44,
+          "sm": 68,
+          "tensor_sm": 68,
+          "paths": 272,
+          "cycle_GHz": 2.92933243,
+          "phase": 4,
+          "residual": 2.464,
+          "match": false,
+          "prior_omma_per_sm": 777179.85882353,
+          "unresolved_per_sm": 3276.8,
+          "prefix_us": 110.688
+        }
+      ]
+    },
+    {
+      "name": "half",
+      "j": 6,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1408512,
+      "early": 0.33995666,
+      "begin_us": 0.064,
+      "median_step_us": 32.128,
+      "blanks": []
+    },
+    {
+      "name": "middle",
+      "j": 6,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1200832,
+      "early": 0.47535575,
+      "begin_us": 0.096,
+      "median_step_us": 33.568,
+      "blanks": []
+    },
+    {
+      "name": "f32",
+      "j": 6,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1804832,
+      "early": 0.0,
+      "begin_us": 0.064,
+      "median_step_us": 55.968,
+      "blanks": []
+    },
+    {
+      "name": "f32",
+      "j": 7,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2200512,
+      "early": 0.0,
+      "begin_us": 0.064,
+      "median_step_us": 56.0,
+      "blanks": [
+        {
+          "start": 789.696,
+          "end": 1218.88,
+          "us": 429.184,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 2040,
+          "cycle_GHz": 2.92954708,
+          "phase": 2,
+          "residual": -34.304,
+          "match": false,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.064
+        }
+      ]
+    },
+    {
+      "name": "middle",
+      "j": 7,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1200224,
+      "early": 0.47684227,
+      "begin_us": 0.064,
+      "median_step_us": 33.6,
+      "blanks": []
+    },
+    {
+      "name": "half",
+      "j": 7,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1408320,
+      "early": 0.3410581,
+      "begin_us": 0.032,
+      "median_step_us": 32.192,
+      "blanks": []
+    },
+    {
+      "name": "prefix",
+      "j": 7,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1710432,
+      "early": 0.42194888,
+      "begin_us": 110.56,
+      "median_step_us": 24.512,
+      "blanks": []
+    },
+    {
+      "name": "i32",
+      "j": 7,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2687104,
+      "early": 0.0,
+      "begin_us": 0.032,
+      "median_step_us": 34.176,
+      "blanks": [
+        {
+          "start": 413.44,
+          "end": 684.224,
+          "us": 270.784,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 2040,
+          "cycle_GHz": 2.92213566,
+          "phase": 1,
+          "residual": 1.44,
+          "match": true,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.032
+        },
+        {
+          "start": 1074.24,
+          "end": 1302.784,
+          "us": 228.544,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 2040,
+          "cycle_GHz": 2.92675695,
+          "phase": 3,
+          "residual": -161.76,
+          "match": false,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.032
+        },
+        {
+          "start": 1693.152,
+          "end": 1871.04,
+          "us": 177.888,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 680,
+          "cycle_GHz": 2.92710208,
+          "phase": 4,
+          "residual": 45.152,
+          "match": false,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "odd",
+      "j": 7,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 1966528,
+      "early": 0.3549712,
+      "begin_us": 0.064,
+      "median_step_us": 32.896,
+      "blanks": []
+    },
+    {
+      "name": "full",
+      "j": 7,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1572128,
+      "early": 0.68785402,
+      "begin_us": 0.096,
+      "median_step_us": 24.032,
+      "blanks": []
+    },
+    {
+      "name": "anchor",
+      "j": 7,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1759872,
+      "early": 0.69287698,
+      "begin_us": 0.0,
+      "median_step_us": 10.208,
+      "blanks": []
+    },
+    {
+      "name": "even",
+      "j": 7,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 1973600,
+      "early": 0.35194335,
+      "begin_us": 0.032,
+      "median_step_us": 32.896,
+      "blanks": []
+    },
+    {
+      "name": "full",
+      "j": 8,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 2081984,
+      "early": 0.69278407,
+      "begin_us": 0.064,
+      "median_step_us": 23.968,
+      "blanks": [
+        {
+          "start": 412.544,
+          "end": 720.96,
+          "us": 308.416,
+          "sm": 170,
+          "tensor_sm": 170,
+          "paths": 2040,
+          "cycle_GHz": 2.86772392,
+          "phase": 1,
+          "residual": 0.544,
+          "match": true,
+          "prior_omma_per_sm": 271155.2,
+          "unresolved_per_sm": 24576.0,
+          "prefix_us": 0.064
+        },
+        {
+          "start": 1521.6,
+          "end": 1950.72,
+          "us": 429.12,
+          "sm": 147,
+          "tensor_sm": 147,
+          "paths": 588,
+          "cycle_GHz": 2.9227687,
+          "phase": 4,
+          "residual": -126.4,
+          "match": false,
+          "prior_omma_per_sm": 735882.54117647,
+          "unresolved_per_sm": 7083.67058824,
+          "prefix_us": 0.064
+        }
+      ]
+    },
+    {
+      "name": "half",
+      "j": 8,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1410176,
+      "early": 0.34071369,
+      "begin_us": 0.032,
+      "median_step_us": 32.192,
+      "blanks": []
+    },
+    {
+      "name": "even",
+      "j": 8,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 2299936,
+      "early": 0.35139091,
+      "begin_us": 0.064,
+      "median_step_us": 33.056,
+      "blanks": [
+        {
+          "start": 410.752,
+          "end": 705.088,
+          "us": 294.336,
+          "sm": 170,
+          "tensor_sm": 85,
+          "paths": 2040,
+          "cycle_GHz": 2.89626579,
+          "phase": 1,
+          "residual": -1.248,
+          "match": true,
+          "prior_omma_per_sm": 137721.97647059,
+          "unresolved_per_sm": 12288.0,
+          "prefix_us": 0.064
+        }
+      ]
+    },
+    {
+      "name": "f32",
+      "j": 8,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1807008,
+      "early": 0.0,
+      "begin_us": 0.032,
+      "median_step_us": 56.128,
+      "blanks": []
+    },
+    {
+      "name": "i32",
+      "j": 8,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2564288,
+      "early": 0.0,
+      "begin_us": 0.064,
+      "median_step_us": 34.112,
+      "blanks": [
+        {
+          "start": 412.704,
+          "end": 661.056,
+          "us": 248.352,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 2040,
+          "cycle_GHz": 2.92316316,
+          "phase": 1,
+          "residual": 0.704,
+          "match": true,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.064
+        },
+        {
+          "start": 1047.328,
+          "end": 1372.64,
+          "us": 325.312,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 2040,
+          "cycle_GHz": 2.92662213,
+          "phase": 3,
+          "residual": -188.672,
+          "match": false,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.064
+        }
+      ]
+    },
+    {
+      "name": "prefix",
+      "j": 8,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1710208,
+      "early": 0.42309303,
+      "begin_us": 110.848,
+      "median_step_us": 24.448,
+      "blanks": []
+    },
+    {
+      "name": "odd",
+      "j": 8,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 1968160,
+      "early": 0.35411674,
+      "begin_us": 0.064,
+      "median_step_us": 32.896,
+      "blanks": []
+    },
+    {
+      "name": "anchor",
+      "j": 8,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1780544,
+      "early": 0.68917667,
+      "begin_us": 0.0,
+      "median_step_us": 9.952,
+      "blanks": []
+    },
+    {
+      "name": "middle",
+      "j": 8,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1197024,
+      "early": 0.47604808,
+      "begin_us": 0.032,
+      "median_step_us": 33.28,
+      "blanks": []
+    },
+    {
+      "name": "middle",
+      "j": 9,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1830240,
+      "early": 0.47339927,
+      "begin_us": 0.032,
+      "median_step_us": 32.416,
+      "blanks": [
+        {
+          "start": 410.272,
+          "end": 673.056,
+          "us": 262.784,
+          "sm": 170,
+          "tensor_sm": 170,
+          "paths": 2040,
+          "cycle_GHz": 2.81017762,
+          "phase": 1,
+          "residual": -1.728,
+          "match": true,
+          "prior_omma_per_sm": 184320.0,
+          "unresolved_per_sm": 15360.0,
+          "prefix_us": 0.032
+        },
+        {
+          "start": 1042.048,
+          "end": 1546.432,
+          "us": 504.384,
+          "sm": 170,
+          "tensor_sm": 170,
+          "paths": 2040,
+          "cycle_GHz": 2.88949193,
+          "phase": 3,
+          "residual": -193.952,
+          "match": false,
+          "prior_omma_per_sm": 363053.17647059,
+          "unresolved_per_sm": 15360.0,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "anchor",
+      "j": 9,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1764864,
+      "early": 0.69020454,
+      "begin_us": 0.0,
+      "median_step_us": 10.208,
+      "blanks": [
+        {
+          "start": 824.064,
+          "end": 1053.888,
+          "us": 229.824,
+          "sm": 170,
+          "tensor_sm": 170,
+          "paths": 2040,
+          "cycle_GHz": 2.92168169,
+          "phase": 2,
+          "residual": 0.064,
+          "match": true,
+          "prior_omma_per_sm": 497182.11764706,
+          "unresolved_per_sm": 12288.0,
+          "prefix_us": 0.0
+        }
+      ]
+    },
+    {
+      "name": "odd",
+      "j": 9,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 2573664,
+      "early": 0.35299356,
+      "begin_us": 0.032,
+      "median_step_us": 32.896,
+      "blanks": [
+        {
+          "start": 408.48,
+          "end": 661.376,
+          "us": 252.896,
+          "sm": 170,
+          "tensor_sm": 85,
+          "paths": 2040,
+          "cycle_GHz": 2.88876885,
+          "phase": 1,
+          "residual": -3.52,
+          "match": false,
+          "prior_omma_per_sm": 139264.0,
+          "unresolved_per_sm": 12288.0,
+          "prefix_us": 0.032
+        },
+        {
+          "start": 1034.592,
+          "end": 1377.6,
+          "us": 343.008,
+          "sm": 170,
+          "tensor_sm": 85,
+          "paths": 1812,
+          "cycle_GHz": 2.92476298,
+          "phase": 3,
+          "residual": -201.408,
+          "match": false,
+          "prior_omma_per_sm": 259035.85882353,
+          "unresolved_per_sm": 9541.27058824,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "prefix",
+      "j": 9,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1706016,
+      "early": 0.42137639,
+      "begin_us": 110.848,
+      "median_step_us": 24.448,
+      "blanks": []
+    },
+    {
+      "name": "i32",
+      "j": 9,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2003776,
+      "early": 0.0,
+      "begin_us": 0.064,
+      "median_step_us": 34.144,
+      "blanks": []
+    },
+    {
+      "name": "f32",
+      "j": 9,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1802432,
+      "early": 0.0,
+      "begin_us": 0.064,
+      "median_step_us": 55.936,
+      "blanks": []
+    },
+    {
+      "name": "even",
+      "j": 9,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 1970240,
+      "early": 0.35283939,
+      "begin_us": 0.064,
+      "median_step_us": 33.056,
+      "blanks": []
+    },
+    {
+      "name": "half",
+      "j": 9,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1322016,
+      "early": 0.34205889,
+      "begin_us": 0.064,
+      "median_step_us": 32.832,
+      "blanks": []
+    },
+    {
+      "name": "full",
+      "j": 9,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1573760,
+      "early": 0.68777623,
+      "begin_us": 0.064,
+      "median_step_us": 24.16,
+      "blanks": []
+    },
+    {
+      "name": "f32",
+      "j": 10,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2063136,
+      "early": 0.0,
+      "begin_us": 0.064,
+      "median_step_us": 55.968,
+      "blanks": [
+        {
+          "start": 396.544,
+          "end": 698.24,
+          "us": 301.696,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 2040,
+          "cycle_GHz": 2.9277467,
+          "phase": 1,
+          "residual": -15.456,
+          "match": false,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.064
+        }
+      ]
+    },
+    {
+      "name": "prefix",
+      "j": 10,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1706112,
+      "early": 0.42399892,
+      "begin_us": 110.624,
+      "median_step_us": 24.384,
+      "blanks": []
+    },
+    {
+      "name": "anchor",
+      "j": 10,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1760160,
+      "early": 0.68602619,
+      "begin_us": 0.0,
+      "median_step_us": 10.112,
+      "blanks": []
+    },
+    {
+      "name": "even",
+      "j": 10,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 1974432,
+      "early": 0.35311925,
+      "begin_us": 0.064,
+      "median_step_us": 32.896,
+      "blanks": []
+    },
+    {
+      "name": "half",
+      "j": 10,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1316064,
+      "early": 0.3430006,
+      "begin_us": 0.064,
+      "median_step_us": 32.736,
+      "blanks": []
+    },
+    {
+      "name": "full",
+      "j": 10,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1567872,
+      "early": 0.69032579,
+      "begin_us": 0.032,
+      "median_step_us": 24.0,
+      "blanks": []
+    },
+    {
+      "name": "middle",
+      "j": 10,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1196288,
+      "early": 0.47122354,
+      "begin_us": 0.032,
+      "median_step_us": 33.888,
+      "blanks": []
+    },
+    {
+      "name": "odd",
+      "j": 10,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 2436864,
+      "early": 0.35375345,
+      "begin_us": 0.032,
+      "median_step_us": 33.056,
+      "blanks": [
+        {
+          "start": 823.712,
+          "end": 1064.608,
+          "us": 240.896,
+          "sm": 170,
+          "tensor_sm": 85,
+          "paths": 1840,
+          "cycle_GHz": 2.91909587,
+          "phase": 2,
+          "residual": -0.288,
+          "match": true,
+          "prior_omma_per_sm": 257975.71764706,
+          "unresolved_per_sm": 9878.58823529,
+          "prefix_us": 0.032
+        },
+        {
+          "start": 1851.552,
+          "end": 2078.848,
+          "us": 227.296,
+          "sm": 85,
+          "tensor_sm": 0,
+          "paths": 340,
+          "cycle_GHz": 2.91813739,
+          "phase": 4,
+          "residual": 203.552,
+          "match": false,
+          "prior_omma_per_sm": 393216.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "i32",
+      "j": 10,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2003200,
+      "early": 0.0,
+      "begin_us": 0.032,
+      "median_step_us": 34.144,
+      "blanks": []
+    },
+    {
+      "name": "i32",
+      "j": 11,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2001792,
+      "early": 0.0,
+      "begin_us": 0.064,
+      "median_step_us": 34.144,
+      "blanks": []
+    },
+    {
+      "name": "odd",
+      "j": 11,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 1974880,
+      "early": 0.35188404,
+      "begin_us": 0.064,
+      "median_step_us": 33.056,
+      "blanks": []
+    },
+    {
+      "name": "middle",
+      "j": 11,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1197280,
+      "early": 0.47227483,
+      "begin_us": 0.032,
+      "median_step_us": 33.92,
+      "blanks": []
+    },
+    {
+      "name": "full",
+      "j": 11,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 2072512,
+      "early": 0.68868622,
+      "begin_us": 0.032,
+      "median_step_us": 23.84,
+      "blanks": [
+        {
+          "start": 413.888,
+          "end": 669.728,
+          "us": 255.84,
+          "sm": 170,
+          "tensor_sm": 170,
+          "paths": 2040,
+          "cycle_GHz": 2.86525245,
+          "phase": 1,
+          "residual": 1.888,
+          "match": true,
+          "prior_omma_per_sm": 275203.01176471,
+          "unresolved_per_sm": 24576.0,
+          "prefix_us": 0.032
+        },
+        {
+          "start": 1054.88,
+          "end": 1546.752,
+          "us": 491.872,
+          "sm": 170,
+          "tensor_sm": 170,
+          "paths": 1607,
+          "cycle_GHz": 2.90519615,
+          "phase": 3,
+          "residual": -181.12,
+          "match": false,
+          "prior_omma_per_sm": 510494.11764706,
+          "unresolved_per_sm": 19359.62352941,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "half",
+      "j": 11,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1406400,
+      "early": 0.34066455,
+      "begin_us": 0.064,
+      "median_step_us": 32.064,
+      "blanks": []
+    },
+    {
+      "name": "even",
+      "j": 11,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 1974336,
+      "early": 0.35518516,
+      "begin_us": 0.032,
+      "median_step_us": 33.088,
+      "blanks": []
+    },
+    {
+      "name": "anchor",
+      "j": 11,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1776832,
+      "early": 0.69270907,
+      "begin_us": 0.0,
+      "median_step_us": 9.952,
+      "blanks": []
+    },
+    {
+      "name": "prefix",
+      "j": 11,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 2205248,
+      "early": 0.42084838,
+      "begin_us": 110.304,
+      "median_step_us": 23.936,
+      "blanks": [
+        {
+          "start": 412.16,
+          "end": 747.584,
+          "us": 335.424,
+          "sm": 170,
+          "tensor_sm": 170,
+          "paths": 2040,
+          "cycle_GHz": 2.87865409,
+          "phase": 1,
+          "residual": 0.16,
+          "match": true,
+          "prior_omma_per_sm": 172104.28235294,
+          "unresolved_per_sm": 24576.0,
+          "prefix_us": 110.304
+        },
+        {
+          "start": 1125.184,
+          "end": 1648.0,
+          "us": 522.816,
+          "sm": 170,
+          "tensor_sm": 170,
+          "paths": 2040,
+          "cycle_GHz": 2.90679186,
+          "phase": 3,
+          "residual": -110.816,
+          "match": false,
+          "prior_omma_per_sm": 425273.22352941,
+          "unresolved_per_sm": 24576.0,
+          "prefix_us": 110.304
+        }
+      ]
+    },
+    {
+      "name": "f32",
+      "j": 11,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1801504,
+      "early": 0.0,
+      "begin_us": 0.032,
+      "median_step_us": 55.968,
+      "blanks": []
+    },
+    {
+      "name": "i32",
+      "j": 12,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2399072,
+      "early": 0.0,
+      "begin_us": 0.064,
+      "median_step_us": 34.08,
+      "blanks": [
+        {
+          "start": 410.144,
+          "end": 792.0,
+          "us": 381.856,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 2040,
+          "cycle_GHz": 2.92076451,
+          "phase": 1,
+          "residual": -1.856,
+          "match": true,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.064
+        }
+      ]
+    },
+    {
+      "name": "half",
+      "j": 12,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1406816,
+      "early": 0.340802,
+      "begin_us": 0.064,
+      "median_step_us": 32.288,
+      "blanks": []
+    },
+    {
+      "name": "odd",
+      "j": 12,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 1979104,
+      "early": 0.35604805,
+      "begin_us": 0.064,
+      "median_step_us": 33.056,
+      "blanks": []
+    },
+    {
+      "name": "even",
+      "j": 12,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 1973568,
+      "early": 0.35392717,
+      "begin_us": 0.064,
+      "median_step_us": 32.96,
+      "blanks": []
+    },
+    {
+      "name": "prefix",
+      "j": 12,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1704064,
+      "early": 0.42333395,
+      "begin_us": 110.496,
+      "median_step_us": 24.384,
+      "blanks": []
+    },
+    {
+      "name": "f32",
+      "j": 12,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1804288,
+      "early": 0.0,
+      "begin_us": 0.064,
+      "median_step_us": 56.096,
+      "blanks": []
+    },
+    {
+      "name": "anchor",
+      "j": 12,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 2040640,
+      "early": 0.69042363,
+      "begin_us": 0.0,
+      "median_step_us": 10.208,
+      "blanks": [
+        {
+          "start": 412.448,
+          "end": 684.448,
+          "us": 272.0,
+          "sm": 170,
+          "tensor_sm": 170,
+          "paths": 2040,
+          "cycle_GHz": 2.8729188,
+          "phase": 1,
+          "residual": 0.448,
+          "match": true,
+          "prior_omma_per_sm": 275600.56470588,
+          "unresolved_per_sm": 12288.0,
+          "prefix_us": 0.0
+        }
+      ]
+    },
+    {
+      "name": "full",
+      "j": 12,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1570144,
+      "early": 0.69073445,
+      "begin_us": 0.032,
+      "median_step_us": 24.0,
+      "blanks": []
+    },
+    {
+      "name": "middle",
+      "j": 12,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1639936,
+      "early": 0.47585407,
+      "begin_us": 0.064,
+      "median_step_us": 32.8,
+      "blanks": [
+        {
+          "start": 410.624,
+          "end": 973.6,
+          "us": 562.976,
+          "sm": 170,
+          "tensor_sm": 170,
+          "paths": 2040,
+          "cycle_GHz": 2.87558047,
+          "phase": 1,
+          "residual": -1.376,
+          "match": true,
+          "prior_omma_per_sm": 184320.0,
+          "unresolved_per_sm": 15360.0,
+          "prefix_us": 0.064
+        }
+      ]
+    },
+    {
+      "name": "middle",
+      "j": 13,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1201088,
+      "early": 0.47845428,
+      "begin_us": 0.032,
+      "median_step_us": 33.568,
+      "blanks": []
+    },
+    {
+      "name": "full",
+      "j": 13,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 2163040,
+      "early": 0.69066254,
+      "begin_us": 0.032,
+      "median_step_us": 24.224,
+      "blanks": [
+        {
+          "start": 1236.288,
+          "end": 1831.36,
+          "us": 595.072,
+          "sm": 147,
+          "tensor_sm": 147,
+          "paths": 936,
+          "cycle_GHz": 2.91421371,
+          "phase": 3,
+          "residual": 0.288,
+          "match": true,
+          "prior_omma_per_sm": 657841.69411765,
+          "unresolved_per_sm": 11276.04705882,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "anchor",
+      "j": 13,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 2299136,
+      "early": 0.68659011,
+      "begin_us": 0.0,
+      "median_step_us": 10.048,
+      "blanks": [
+        {
+          "start": 1236.096,
+          "end": 1862.208,
+          "us": 626.112,
+          "sm": 122,
+          "tensor_sm": 122,
+          "paths": 964,
+          "cycle_GHz": 2.92663083,
+          "phase": 3,
+          "residual": 0.096,
+          "match": true,
+          "prior_omma_per_sm": 689368.84705882,
+          "unresolved_per_sm": 5806.68235294,
+          "prefix_us": 0.0
+        }
+      ]
+    },
+    {
+      "name": "f32",
+      "j": 13,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2235328,
+      "early": 0.0,
+      "begin_us": 0.064,
+      "median_step_us": 56.0,
+      "blanks": [
+        {
+          "start": 789.984,
+          "end": 1251.84,
+          "us": 461.856,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 2040,
+          "cycle_GHz": 2.92874685,
+          "phase": 2,
+          "residual": -34.016,
+          "match": false,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.064
+        }
+      ]
+    },
+    {
+      "name": "prefix",
+      "j": 13,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1944064,
+      "early": 0.42388625,
+      "begin_us": 110.368,
+      "median_step_us": 24.384,
+      "blanks": [
+        {
+          "start": 1649.984,
+          "end": 1884.256,
+          "us": 234.272,
+          "sm": 99,
+          "tensor_sm": 99,
+          "paths": 395,
+          "cycle_GHz": 2.91871088,
+          "phase": 4,
+          "residual": 1.984,
+          "match": true,
+          "prior_omma_per_sm": 772252.61176471,
+          "unresolved_per_sm": 4758.58823529,
+          "prefix_us": 110.368
+        }
+      ]
+    },
+    {
+      "name": "even",
+      "j": 13,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 2795232,
+      "early": 0.35364947,
+      "begin_us": 0.032,
+      "median_step_us": 33.056,
+      "blanks": [
+        {
+          "start": 411.104,
+          "end": 924.832,
+          "us": 513.728,
+          "sm": 170,
+          "tensor_sm": 85,
+          "paths": 2040,
+          "cycle_GHz": 2.90227891,
+          "phase": 1,
+          "residual": -0.896,
+          "match": true,
+          "prior_omma_per_sm": 138878.49411765,
+          "unresolved_per_sm": 12288.0,
+          "prefix_us": 0.032
+        },
+        {
+          "start": 1245.408,
+          "end": 1517.632,
+          "us": 272.224,
+          "sm": 170,
+          "tensor_sm": 85,
+          "paths": 2040,
+          "cycle_GHz": 2.90549506,
+          "phase": 3,
+          "residual": 9.408,
+          "match": false,
+          "prior_omma_per_sm": 249434.35294118,
+          "unresolved_per_sm": 12288.0,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "odd",
+      "j": 13,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 2230752,
+      "early": 0.35542634,
+      "begin_us": 0.032,
+      "median_step_us": 33.056,
+      "blanks": [
+        {
+          "start": 1237.088,
+          "end": 1476.672,
+          "us": 239.584,
+          "sm": 156,
+          "tensor_sm": 71,
+          "paths": 792,
+          "cycle_GHz": 2.90949051,
+          "phase": 3,
+          "residual": 1.088,
+          "match": true,
+          "prior_omma_per_sm": 327993.22352941,
+          "unresolved_per_sm": 5445.27058824,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "half",
+      "j": 13,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1407968,
+      "early": 0.34118814,
+      "begin_us": 0.032,
+      "median_step_us": 32.192,
+      "blanks": []
+    },
+    {
+      "name": "i32",
+      "j": 13,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2889920,
+      "early": 0.0,
+      "begin_us": 0.064,
+      "median_step_us": 34.176,
+      "blanks": [
+        {
+          "start": 412.576,
+          "end": 652.096,
+          "us": 239.52,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 2040,
+          "cycle_GHz": 2.92215906,
+          "phase": 1,
+          "residual": 0.576,
+          "match": true,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.064
+        },
+        {
+          "start": 1037.344,
+          "end": 1289.856,
+          "us": 252.512,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 2040,
+          "cycle_GHz": 2.9281807,
+          "phase": 3,
+          "residual": -198.656,
+          "match": false,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.064
+        },
+        {
+          "start": 1680.896,
+          "end": 2074.272,
+          "us": 393.376,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 680,
+          "cycle_GHz": 2.9283548,
+          "phase": 4,
+          "residual": 32.896,
+          "match": false,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.064
+        }
+      ]
+    },
+    {
+      "name": "anchor",
+      "j": 14,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1760096,
+      "early": 0.68867237,
+      "begin_us": 0.0,
+      "median_step_us": 10.112,
+      "blanks": []
+    },
+    {
+      "name": "f32",
+      "j": 14,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1800352,
+      "early": 0.0,
+      "begin_us": 0.064,
+      "median_step_us": 55.968,
+      "blanks": []
+    },
+    {
+      "name": "middle",
+      "j": 14,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1196480,
+      "early": 0.47513936,
+      "begin_us": 0.064,
+      "median_step_us": 33.536,
+      "blanks": []
+    },
+    {
+      "name": "i32",
+      "j": 14,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2313984,
+      "early": 0.0,
+      "begin_us": 0.064,
+      "median_step_us": 34.176,
+      "blanks": [
+        {
+          "start": 823.616,
+          "end": 1134.208,
+          "us": 310.592,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 2040,
+          "cycle_GHz": 2.92614181,
+          "phase": 2,
+          "residual": -0.384,
+          "match": true,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.064
+        }
+      ]
+    },
+    {
+      "name": "prefix",
+      "j": 14,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1708640,
+      "early": 0.42343153,
+      "begin_us": 110.912,
+      "median_step_us": 24.448,
+      "blanks": []
+    },
+    {
+      "name": "full",
+      "j": 14,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1852448,
+      "early": 0.68735395,
+      "begin_us": 0.064,
+      "median_step_us": 24.128,
+      "blanks": [
+        {
+          "start": 1235.872,
+          "end": 1528.832,
+          "us": 292.96,
+          "sm": 134,
+          "tensor_sm": 134,
+          "paths": 820,
+          "cycle_GHz": 2.92616613,
+          "phase": 3,
+          "residual": -0.128,
+          "match": true,
+          "prior_omma_per_sm": 674394.35294118,
+          "unresolved_per_sm": 9878.58823529,
+          "prefix_us": 0.064
+        }
+      ]
+    },
+    {
+      "name": "even",
+      "j": 14,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 2182720,
+      "early": 0.35276472,
+      "begin_us": 0.032,
+      "median_step_us": 33.056,
+      "blanks": [
+        {
+          "start": 1643.872,
+          "end": 1858.848,
+          "us": 214.976,
+          "sm": 85,
+          "tensor_sm": 0,
+          "paths": 340,
+          "cycle_GHz": 2.91562793,
+          "phase": 4,
+          "residual": -4.128,
+          "match": false,
+          "prior_omma_per_sm": 393216.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "half",
+      "j": 14,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1315904,
+      "early": 0.34038822,
+      "begin_us": 0.064,
+      "median_step_us": 32.704,
+      "blanks": []
+    },
+    {
+      "name": "odd",
+      "j": 14,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 1980704,
+      "early": 0.35102906,
+      "begin_us": 0.064,
+      "median_step_us": 33.056,
+      "blanks": []
+    },
+    {
+      "name": "odd",
+      "j": 15,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 1976704,
+      "early": 0.35122351,
+      "begin_us": 0.064,
+      "median_step_us": 33.056,
+      "blanks": []
+    },
+    {
+      "name": "half",
+      "j": 15,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1402208,
+      "early": 0.34211533,
+      "begin_us": 0.064,
+      "median_step_us": 32.768,
+      "blanks": []
+    },
+    {
+      "name": "even",
+      "j": 15,
+      "sm": 170,
+      "tensor_sms": 85,
+      "event_ns": 1970880,
+      "early": 0.35360229,
+      "begin_us": 0.064,
+      "median_step_us": 33.056,
+      "blanks": []
+    },
+    {
+      "name": "full",
+      "j": 15,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1566336,
+      "early": 0.69231043,
+      "begin_us": 0.032,
+      "median_step_us": 24.0,
+      "blanks": []
+    },
+    {
+      "name": "prefix",
+      "j": 15,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1704736,
+      "early": 0.42365158,
+      "begin_us": 110.656,
+      "median_step_us": 24.416,
+      "blanks": []
+    },
+    {
+      "name": "i32",
+      "j": 15,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2402016,
+      "early": 0.0,
+      "begin_us": 0.032,
+      "median_step_us": 34.176,
+      "blanks": [
+        {
+          "start": 824.224,
+          "end": 1217.568,
+          "us": 393.344,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 2040,
+          "cycle_GHz": 2.91402169,
+          "phase": 2,
+          "residual": 0.224,
+          "match": true,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.032
+        }
+      ]
+    },
+    {
+      "name": "middle",
+      "j": 15,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1195840,
+      "early": 0.47571598,
+      "begin_us": 0.064,
+      "median_step_us": 33.824,
+      "blanks": []
+    },
+    {
+      "name": "f32",
+      "j": 15,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1806400,
+      "early": 0.0,
+      "begin_us": 0.064,
+      "median_step_us": 56.032,
+      "blanks": []
+    },
+    {
+      "name": "anchor",
+      "j": 15,
+      "sm": 170,
+      "tensor_sms": 170,
+      "event_ns": 1757568,
+      "early": 0.6903086,
+      "begin_us": 0.0,
+      "median_step_us": 10.048,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 0,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1816672,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.552,
+      "blanks": []
+    },
+    {
+      "name": "fine_f32",
+      "j": 1,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1761856,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.424,
+      "blanks": []
+    },
+    {
+      "name": "fine_f32",
+      "j": 2,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2137152,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.16,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 3,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2209504,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.32,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 4,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2209376,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.32,
+      "blanks": []
+    },
+    {
+      "name": "fine_f32",
+      "j": 5,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2133280,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.16,
+      "blanks": []
+    },
+    {
+      "name": "fine_f32",
+      "j": 6,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1760832,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.424,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 7,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1816864,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.552,
+      "blanks": []
+    },
+    {
+      "name": "fine_f32",
+      "j": 8,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2063296,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.424,
+      "blanks": [
+        {
+          "start": 1649.792,
+          "end": 1922.816,
+          "us": 273.024,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 170,
+          "cycle_GHz": 2.92551141,
+          "phase": 4,
+          "residual": 1.792,
+          "match": true,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.0
+        }
+      ]
+    },
+    {
+      "name": "fine_f32",
+      "j": 9,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2141504,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.16,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 10,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1821536,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.552,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 11,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2209120,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.32,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 12,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2209344,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.32,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 13,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2125248,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.552,
+      "blanks": [
+        {
+          "start": 823.968,
+          "end": 1099.904,
+          "us": 275.936,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 170,
+          "cycle_GHz": 2.92417496,
+          "phase": 2,
+          "residual": -0.032,
+          "match": true,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.0
+        }
+      ]
+    },
+    {
+      "name": "fine_f32",
+      "j": 14,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2139552,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.16,
+      "blanks": []
+    },
+    {
+      "name": "fine_f32",
+      "j": 15,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1761952,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.424,
+      "blanks": []
+    },
+    {
+      "name": "fine_f32",
+      "j": 16,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1763456,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.424,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 17,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2523712,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.32,
+      "blanks": [
+        {
+          "start": 2062.368,
+          "end": 2341.888,
+          "us": 279.52,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 170,
+          "cycle_GHz": 2.92639015,
+          "phase": 5,
+          "residual": 2.368,
+          "match": false,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.0
+        }
+      ]
+    },
+    {
+      "name": "fine_f32",
+      "j": 18,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2133056,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.16,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 19,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1822880,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.552,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 20,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1819040,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.552,
+      "blanks": []
+    },
+    {
+      "name": "fine_f32",
+      "j": 21,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2642176,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.16,
+      "blanks": [
+        {
+          "start": 411.168,
+          "end": 590.656,
+          "us": 179.488,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 170,
+          "cycle_GHz": 2.9307013,
+          "phase": 1,
+          "residual": -0.832,
+          "match": true,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.0
+        },
+        {
+          "start": 2217.408,
+          "end": 2507.936,
+          "us": 290.528,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 170,
+          "cycle_GHz": 2.92938855,
+          "phase": 5,
+          "residual": 157.408,
+          "match": false,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.0
+        }
+      ]
+    },
+    {
+      "name": "fine_i32",
+      "j": 22,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2518304,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.32,
+      "blanks": [
+        {
+          "start": 1649.12,
+          "end": 1927.584,
+          "us": 278.464,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 170,
+          "cycle_GHz": 2.92930762,
+          "phase": 4,
+          "residual": 1.12,
+          "match": true,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.0
+        }
+      ]
+    },
+    {
+      "name": "fine_f32",
+      "j": 23,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1763936,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.424,
+      "blanks": []
+    },
+    {
+      "name": "fine_f32",
+      "j": 24,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1761504,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.424,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 25,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2209248,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.288,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 26,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1823104,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.552,
+      "blanks": []
+    },
+    {
+      "name": "fine_f32",
+      "j": 27,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2137920,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.16,
+      "blanks": []
+    },
+    {
+      "name": "fine_f32",
+      "j": 28,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2136512,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.16,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 29,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1820800,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.552,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 30,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2527008,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.32,
+      "blanks": [
+        {
+          "start": 824.256,
+          "end": 1098.912,
+          "us": 274.656,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 170,
+          "cycle_GHz": 2.92480206,
+          "phase": 2,
+          "residual": 0.256,
+          "match": true,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.0
+        }
+      ]
+    },
+    {
+      "name": "fine_f32",
+      "j": 31,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2067008,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.424,
+      "blanks": [
+        {
+          "start": 1236.896,
+          "end": 1511.552,
+          "us": 274.656,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 170,
+          "cycle_GHz": 2.92363649,
+          "phase": 3,
+          "residual": 0.896,
+          "match": true,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.0
+        }
+      ]
+    },
+    {
+      "name": "fine_i32",
+      "j": 32,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1821344,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.552,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 33,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2215424,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.32,
+      "blanks": []
+    },
+    {
+      "name": "fine_f32",
+      "j": 34,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2137824,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.16,
+      "blanks": []
+    },
+    {
+      "name": "fine_f32",
+      "j": 35,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1761056,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.424,
+      "blanks": []
+    },
+    {
+      "name": "fine_f32",
+      "j": 36,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1976352,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.424,
+      "blanks": [
+        {
+          "start": 1648.928,
+          "end": 1855.52,
+          "us": 206.592,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 170,
+          "cycle_GHz": 2.93210279,
+          "phase": 4,
+          "residual": 0.928,
+          "match": true,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.0
+        }
+      ]
+    },
+    {
+      "name": "fine_f32",
+      "j": 37,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2138336,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.16,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 38,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2213728,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.32,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 39,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1823648,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.552,
+      "blanks": []
+    },
+    {
+      "name": "fine_f32",
+      "j": 40,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2137792,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.16,
+      "blanks": []
+    },
+    {
+      "name": "fine_f32",
+      "j": 41,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1761280,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.424,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 42,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2213536,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.32,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 43,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2254176,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.552,
+      "blanks": [
+        {
+          "start": 1649.216,
+          "end": 2052.064,
+          "us": 402.848,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 170,
+          "cycle_GHz": 2.93043011,
+          "phase": 4,
+          "residual": 1.216,
+          "match": true,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.0
+        }
+      ]
+    },
+    {
+      "name": "fine_i32",
+      "j": 44,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1817056,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.552,
+      "blanks": []
+    },
+    {
+      "name": "fine_i32",
+      "j": 45,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2514656,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.32,
+      "blanks": [
+        {
+          "start": 2062.304,
+          "end": 2334.912,
+          "us": 272.608,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 170,
+          "cycle_GHz": 2.92473322,
+          "phase": 5,
+          "residual": 2.304,
+          "match": false,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.0
+        }
+      ]
+    },
+    {
+      "name": "fine_f32",
+      "j": 46,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 1756704,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 3.424,
+      "blanks": []
+    },
+    {
+      "name": "fine_f32",
+      "j": 47,
+      "sm": 170,
+      "tensor_sms": 0,
+      "event_ns": 2442752,
+      "early": 0,
+      "begin_us": 0.0,
+      "median_step_us": 4.16,
+      "blanks": [
+        {
+          "start": 2061.984,
+          "end": 2339.904,
+          "us": 277.92,
+          "sm": 170,
+          "tensor_sm": 0,
+          "paths": 170,
+          "cycle_GHz": 2.92962892,
+          "phase": 5,
+          "residual": 1.984,
+          "match": true,
+          "prior_omma_per_sm": 0.0,
+          "unresolved_per_sm": 0.0,
+          "prefix_us": 0.0
+        }
+      ]
+    }
+  ],
+  "files": {
+    "fine/fine.json.gz": "db4d17e59cf83cb9c4af582b0d68c5b7f3aeaabaf30b5d012df30775c71cab42",
+    "fine/fine0.xz": "203cfb68873ff033138f9121e230efd5dcf83ec14b4b47463e40e4667b17428c",
+    "fine/fine16.xz": "9cc15f7d5b4a1e2059ea431d0d4c01f6a6578f1f9a36a7d487f07cc867a77160",
+    "fine/fine24.xz": "3d83656c1a662e7be143b698090c4da0f5ce283f7d415cde7e2ee57492160bbf",
+    "fine/fine32.xz": "832ec19ebb261a462f162998e6676d1c5234d8b5f9b9bb4960dd68332a9918d0",
+    "fine/fine40.xz": "edc8ac1df80156c578953a2dd2d2f63cddd519b2a5d9a1d11250a459f23c5eec",
+    "fine/fine8.xz": "df7513002f5eb34c7a8f933a90daf22cd2f5668bde748ab46f8f5c8fcf1a2e44",
+    "fine/manifest.json.gz": "8ec3214f14f50764cf1a0004556bcf347b5d8e63bfd9a162a87d4c2436fd0b62",
+    "fine/power.json.gz": "382b128acb5a895a372cb51532b7b2d98aef634ccb578ac78fe4a9d13b8f187b",
+    "gate/checks.json.gz": "efe8aa0ebae3e5f2f5c6dd1405bb7a51757196cf96762deab439b23f1788a9ef",
+    "gate/manifest.json.gz": "b3b6915c40d96bee723209213fb59268cca2f4cde8bf14fcee74bd10edec266c",
+    "gate/power.json.gz": "7cf350cb12216eda5cf7b0260201f94a02bf3f344a3fb869e6775af0e349b5e2",
+    "gate/q.json.gz": "ad7b220d490c7afc19506f9add41531004591d6daf2de1d76cc2f38b4ed7cd20",
+    "raw/manifest.json.gz": "4e38455c8179169f85d46b2c1b271fa82f009301f91a4d01eafecbd4e4d3fe05",
+    "raw/panel0.json.gz": "0228ee7da0a91fbd32eb8ce73898d4809a1ae02d1e391e465c5e33743e0dac69",
+    "raw/panel0.xz": "5a778b20dc5a1aee0c9e0a1f4d71dd72d0106f85a8a756092f6ea582b03bf29b",
+    "raw/panel1.json.gz": "0f9c590ddaf19bab135de0ad80eb4beebe70ff54c37d3c12d3bf0390c9f5ff49",
+    "raw/panel1.xz": "add4e4309e915472541a005160ae397eebaea9363309a2c24b7040e4dd7542ec",
+    "raw/panel10.json.gz": "1286b5c4425df5366f90fc05830a059ff8dc63bf8acc545f1ffde06e39968a98",
+    "raw/panel10.xz": "c7e31e5ecab5d7c72a596858d7844d9262ad3a74b909160bf3c1c9674f37a649",
+    "raw/panel11.json.gz": "78e6966ef47062ee3df86d8aa61838aca38bfd620a4591ba45fb0aabfb52a6a3",
+    "raw/panel11.xz": "1bf483bcd6acec5027b2281f4dc91e0950d4e9a2b31c9ee50b967e1f143bcd6d",
+    "raw/panel12.json.gz": "446c606fe6ce6a49cb5ce3b781489e1a662f19f80f20e95023499abe4aac3855",
+    "raw/panel12.xz": "ea25f9d6d014256f087f1e98e42d3322e522c1503efd52a228c019f7d7b48ab4",
+    "raw/panel13.json.gz": "b4861cd0f758e99650998fb4d2468cd6f797e1fb2dba2621aedfaf5b729e2c62",
+    "raw/panel13.xz": "3f0e846008de3a70ab58f22f1aca159881dcc5ca74cb081dd7de116683dd20bc",
+    "raw/panel14.json.gz": "4d7477930c353b0538abe3e83a09381cd530850dab5c54de8f16a62db5abcaa1",
+    "raw/panel14.xz": "3a6a47beb80782815b511bd5d31c88d4f8a4ffa88d51ba52a40851b78b7af01e",
+    "raw/panel15.json.gz": "b4d91c949648a75752dc9067d7d820e3ebf8d1c5afec27c15c8fe4a4cc6a8a36",
+    "raw/panel15.xz": "ca05d95954b8143de0bc6678cf477e1ac381603e5c9107c1f42e2ddd89a3e250",
+    "raw/panel2.json.gz": "e650bd303dc234852f221d8f288c85b6ada9daf2a635e039607980c2f6c71395",
+    "raw/panel2.xz": "815efbaab55f1e62b0b984d9f5ecf8f68a095dca72e7f14bf9e58363c83553eb",
+    "raw/panel3.json.gz": "1f92e1aeb2d698d6a556c1d2d6e3ff823ec7c060c48ce3844ca58a5b0a2fc523",
+    "raw/panel3.xz": "2faeb19e9a67b216bbd1fe7bc172932c4882fa8ea36217f5bb05125dca880f44",
+    "raw/panel4.json.gz": "3966d2c9c12b29eba04e812bbb1b9b2547bd5667914f953217e86720e5317f68",
+    "raw/panel4.xz": "ce9995a776a64962dbdbc5f2acd1c43ee1d195eeeaa380c8c7a31cdd29728199",
+    "raw/panel5.json.gz": "d35ff8b8c300d7d797861d5a35632dc0ae89951ff6dcd79f1c0cc7d57687a158",
+    "raw/panel5.xz": "cd0f7944f6b35412a9854769dd7681be6d9f829e35f1df62b223de0c069dfce4",
+    "raw/panel6.json.gz": "3a64b0c07ac5498caf7fd15f6013ff5718721d8c334c24893ca8d6ab8cd1966c",
+    "raw/panel6.xz": "aa0e96b33da33e1767f79d3e29702c60ac58b24e8a92a0e2c201972e7160b551",
+    "raw/panel7.json.gz": "0da37903c322226cc8b6d7811f71b002f369c9b4f30c8593883d62552be5022c",
+    "raw/panel7.xz": "82d3ee19d1ef06c84c3eb1ae82f16dbe751ac7649339ad40d2efadf69930fbd5",
+    "raw/panel8.json.gz": "73ee7e8e2280696311f21ea7440fc6d50396a8cb813dd6daabc177423b2284ed",
+    "raw/panel8.xz": "cb205c1d7259a8cb9b957c1b293a7c72d3d222a78a0af6238a65b2b048333b98",
+    "raw/panel9.json.gz": "405e28664cf44ff3f7bc37920cc5d2ed741ec9686e49ff2350546206561c09a7",
+    "raw/panel9.xz": "b8b2182477c115c241b99e5f38cd8186068327659948afa749b18d751dd896d4",
+    "raw/pilot.json.gz": "c228b01858ad4b09a30b275dab1e2cf14fd22cc64f202e23f391e9a1bfab96bd",
+    "raw/power.json.gz": "3deef397e2988307694ef627a493d3dc3e2c55eb833909aabf87b04bdc90722b"
+  },
+  "follow": {
+    "first_n": 59,
+    "first_matched": 42,
+    "later_n": 20,
+    "later_matched": 0,
+    "from_previous_end_us": [
+      375.84,
+      380.64,
+      798.144,
+      394.4,
+      799.072,
+      388.928,
+      360.0,
+      390.016,
+      390.368,
+      800.64,
+      386.272,
+      368.992,
+      373.216,
+      786.944,
+      385.152,
+      377.6,
+      320.576,
+      385.248,
+      391.04,
+      1626.752
+    ],
+    "initial_unchanged_q5_projection": 2997.8651048
+  }
+}

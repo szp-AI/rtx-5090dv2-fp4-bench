@@ -1,0 +1,19 @@
+{
+  "archive": "S3-R35.zip",
+  "sha256": "bc6d00179aeff05b34abdd74e1885b9db3190cdd2bddfe42af234aa6acb8171b",
+  "original": {
+    "LICENSE": "b5c64be5af07c3a2d358c9f136de7517f5a21dd88b39e934309acaaae0090e24",
+    "s3pins.json": "e99116dca6c4fb5982b37b42543038fdbd8a7993a25d4e905bbd57b01b0aeeb4",
+    "contract35.json": "4263623f7d24e3a95b31e04ac6fb171d5bac7cf1a61bcb3b12263f05aac5d4d4",
+    "layout_gold.json": "3d94c73a9ab27144e9f166e0a377aa02b4d8b150965d3840a3aee9108b461337",
+    "edge_gold.json": "ab34308936daee201b5b1b0db4bfbd505b6b0792b38255cf41234032181aafaf",
+    "edge35.py": "bb5714fb28d66d60d3a0138d13c5a0ffc0307cf3e92b73cc32c2ccadbfdf36cf",
+    "reference34.py": "34fb5145a72ddee86fba4da526f0f5dadd630ba1ac2fdf394e71ad915c296b43",
+    "q35.py": "a70da5ab3dcf79039ca677166b2ac6c8e9fe594e4eecd23ab12621ab283623f9",
+    "cu/w40.cu": "bfa0dfaa541ee5e1c54c8141aae5ad3efdb9353938d6af4f7a9c6f8942e6e3e6",
+    "cu/edge2047.cu": "d2dd9cea0a47b664113d105ca52f316bddbf8c85673d4aa69f1680803ea9675d",
+    "cu/q0.cu": "3966b6d90dfb73cfc9e13bb72b591bf194e87da048c22e621e614cb7be2fecf3",
+    "cu/q5.cu": "89ba4093def487d88e79443d17873c74e3588ed4d965619ea7b85a0dd2db5182",
+    "cu/q16.cu": "7011ce5b883912232fadddb60ccbec721de152c267d371665488fa250fe1fe77"
+  }
+}
