@@ -1,0 +1,144 @@
+--- a/build.rs
++++ b/build.rs
+@@ -11,7 +11,7 @@
+     knobs: Vec<(String, i32)>,
+ }
+
+-const KNOBS: [&str; 10] = ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7", "PL", "MID"];
++const KNOBS: [&str; 12] = ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7", "PL", "MID", "VEC", "AP"];
+
+ fn parse_variants(text: &str) -> Vec<Variant> {
+     let mut out: Vec<Variant> = Vec::new();
+@@ -37,7 +37,7 @@
+             .map(|kv| {
+                 let (k, v) = kv.split_once('=').unwrap_or_else(|| bad("knob must be KNOB=VALUE"));
+                 if !KNOBS.contains(&k) {
+-                    bad("unknown knob (P0..P7, PL, MID)");
++                    bad("unknown knob (P0..P7, PL, MID, VEC, AP)");
+                 }
+                 (k.to_string(), v.parse().unwrap_or_else(|_| bad("knob value must be an integer")))
+             })
+--- a/kernels/variants.txt
++++ b/kernels/variants.txt
+@@ -20,3 +20,5 @@
+ u10       -O1  P0=8 PL=24
+ # Placement of the previous kernel (1b51df4) in the current source layout.
+ p1b51     -O1  P0=8 PL=0 MID=0
++r26-p4 -O1 VEC=0 AP=4
++r26-v4 -O1 VEC=1 AP=4
+--- a/kernels/kernel780.cu
++++ b/kernels/kernel780.cu
+@@ -54,6 +54,15 @@
+ #define K780_LAUNCH pm_k780_launch
+ #endif
+
++
++#ifndef K780_AP
++#define K780_AP 0
++#endif
++#ifndef K780_VEC
++#define K780_VEC 0
++#endif
++static_assert(K780_AP==0 || K780_AP==1 || K780_AP==2 || K780_AP==4);
++static_assert(K780_VEC==0 || K780_VEC==1);
+ namespace K780_NS {
+ constexpr int P0 = K780_P0, P1 = K780_P1, P2 = K780_P2, P3 = K780_P3, P4 = K780_P4, P5 = K780_P5, P6 = K780_P6, P7 = K780_P7, PL = K780_PL;
+ constexpr bool MIDX = K780_MID;
+@@ -61,7 +70,7 @@
+ constexpr int FA = BM / 16, FB = BN / 16, FR = FA + FB, RQ = (FR + 7) / 8;
+ constexpr int BASA = FA * 2048, BASB = FB * 2048, STG = FR * 512, TRACE = NT * 16 * 4;
+ constexpr int OFF_BA = 0, OFF_BB = BASA, OFF_STG = BASA + BASB, OFF_TR = OFF_STG + 2 * STG, OFF_BAR = OFF_TR + TRACE;
+-constexpr int SHARED = OFF_BAR + 16;
++constexpr int SHARED = OFF_BAR + 16 + 512*K780_AP;
+ static_assert(SHARED <= 101376 - 1024);
+ static_assert(P0 < P1 && P2 >= 2 * MI && P4 >= 4 * MI && RQ == 4);
+ // Order of the reads and writes of the two ldmatrix slots, and the MMA index range.
+@@ -84,7 +93,11 @@
+   int tile0, tile1;
+ };
+
++#if K780_AP
++__device__ __align__(16) Pair g_pairs[65536];
++#else
+ __device__ Pair g_pairs[65536];
++#endif
+ __device__ uint32_t g_zero[16];
+
+ __device__ __forceinline__ Pair ldpair(const Pair *p) {
+@@ -171,9 +184,38 @@
+   for (int tile = blockIdx.x + p.tile0; tile < tiles; tile += gridDim.x) {
+     const int bm = tile / tilesN, bn = tile % tilesN, row = bm * BM;
+     __syncthreads();
++#if K780_VEC
++    // 256 threads x (5 + 8) aligned 16 B copies. The baseline TMA path is preserved.
++    #pragma unroll
++    for(int z=0;z<13;++z){
++      const unsigned off=16u*(tidv+256u*z);
++      const uint8_t *from=z<5 ? p.basA+size_t(row/16)*2048+off :
++                             p.basB+size_t((bn*BN)/16)*2048+(off-BASA);
++      asm volatile("cp.async.cg.shared.global [%0], [%1], 16;"::"r"(sa(sm+off)),"l"(from):"memory");
++    }
++    asm volatile("cp.async.commit_group;":::"memory");
++    asm volatile("cp.async.wait_group 0;":::"memory");
++    __syncthreads();
++#else
+     if (threadIdx.x == 0) issue(tile);
+     asm volatile("{ .reg .pred q; L: mbarrier.try_wait.parity.shared::cta.b64 q, [%0], %1; @!q bra L; }" ::"r"(bar), "r"(phase) : "memory");
+     phase ^= 1;
++#endif
++#if K780_AP
++    // Two pages of AP K32 pair lists. S>=8 and S%4==0 in the supported host contract.
++    // Use subtraction, not a power-of-two mask, for the producer wrap.
++    const unsigned pair_shared=sa(sm+OFF_BAR+16);
++    auto stage_pairs = [&](int next,int page) {
++      const int from=next>=S ? next-S : next;
++      if(tidv<16u*K780_AP){
++        asm volatile("cp.async.cg.shared.global [%0], [%1], 16;" ::
++            "r"(pair_shared+page*(256*K780_AP)+16u*tidv),
++            "l"(pbase+from*32+2*tidv) : "memory");
++      }
++      asm volatile("cp.async.commit_group;":::"memory");
++    };
++    stage_pairs(4,0);
++#endif
+     const bool hasNonce = (row / 16 + FA - 1) >= lastfrag;
+     int32_t acc[MI][NJ][4];
+ #pragma unroll
+@@ -225,6 +267,9 @@
+     ldsm2(prC, 0, 0);
+     ldsm2(prC, 1, 1);
+     Pair prN = __ldg(pbase + 64 + lane), prNN = __ldg(pbase + ((S > 3 ? 96 : 0) + lane)), prL = prNN;
++#if K780_AP
++    asm volatile("cp.async.wait_group 0;":::"memory");
++#endif
+     asm volatile("bar.sync 0;" ::: "memory");
+ #pragma unroll
+     for (int k = 0; k < MI; ++k) LDS4(stg0 + aoff[k], af[0][k][0], af[0][k][1], af[0][k][2], af[0][k][3]);
+@@ -248,7 +293,16 @@
+           if (pp == P4) { sts2(nxt, 2, 0, s + 1, corr); bf[2][0] = ov[0]; bf[2][1] = ov[2]; bf[3][0] = ov[1]; bf[3][1] = ov[3]; }
+           if (pp == P5) { sts2(nxt, 3, 1, s + 1, corr); af[O][MI - 1][0] = ov[0]; af[O][MI - 1][1] = ov[1]; af[O][MI - 1][2] = ov[2]; af[O][MI - 1][3] = ov[3]; }
+         }
++#if K780_AP
++        if (pp == P0 && !(s & (K780_AP-1)))
++          stage_pairs(s+4+K780_AP,((s/K780_AP)&1)^1);
++        if (pp == PL) {
++          const unsigned addr=pair_shared+256u*(s&(2*K780_AP-1))+8u*lane;
++          asm volatile("ld.shared.v2.u32 {%0,%1}, [%2];" : "=r"(prL.x),"=r"(prL.y) : "r"(addr) : "memory");
++        }
++#else
+         if (pp == PL) prL = ldp((s + 4) & (S - 1));
++#endif
+         if (doIssue) {
+           if (pp == P6) ldsm2(prN, 0, 0);
+           if (pp == P7) ldsm2(prN, 1, 1);
+@@ -257,6 +311,10 @@
+       prC = prN;
+       prN = prNN;
+       prNN = prL;
++#if K780_AP
++      if((s&(K780_AP-1))==K780_AP-1)
++        asm volatile("cp.async.wait_group 0;":::"memory");
++#endif
+       asm volatile("bar.sync 0;" ::: "memory");
+       // Deferred column 7 with the current A set; loads of the next stage.
+ #pragma unroll
