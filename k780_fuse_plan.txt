@@ -1,0 +1,13 @@
+Fused preparation follow-up. Single 170-SM card, unchanged 400 W limit.
+Exactly eight synthetic jobs, different matrices, 1360 tiles each, K=65536.
+Primary comparison: split upstream preparation then K780 per job vs fused
+preparation then K780 per job. Also test all eight preparations followed by
+eight matrix stages, with both versions. No dummy work or gaps in measured
+groups. Each preparation is used once. All 24 permutations, same job order
+within a round. Report aggregate event rate change and 24 paired differences.
+Separate microbenchmark: preparation only, upstream, lane128, fused. Six orders
+with four rounds of eight jobs per timing. CPU match for all output pairs at
+end of each timing. Matrix rows require matching full traces and intact guards.
+Warmup, clears, verification, copies, allocation, mining and proof checking
+excluded. Exploratory engineering, one device and eight input sets reused.
+This is a test of grouped launches. It cannot establish long-run mining gains.

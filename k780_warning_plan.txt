@@ -1,0 +1,13 @@
+K780 late warning. Group C is held out from development on A, B and order.
+Single D v2 400 W and driver 595.79. Same two events as B, ten new seeds in
+k780_warning.py, 200 launches per seed, 40 prespecified eligible. Retain all.
+Use only 20 old training launches for per-stamp minimum remaining times.
+Fixed cutoff 716472.32 ns. For j=1..7, check the 85 treated SMs at
+floor(cutoff - min_training_time_from_j_to_end) + 1 ns after first matrix
+stamp. Alert if any has not yet recorded j. Do not use future timestamps.
+Primary: TP FP FN TN on all 400 C launches for last treated marker past cutoff.
+Secondary: K780 CUDA event past the same cutoff, split by history, fixed-cut
+training deletions, warning lead to cutoff, TP/FP by 500,600,650 and 686 us.
+Simple baseline: treated work not finished at 686 us.
+The empirical minima are not physical bounds. No extrapolation to mining or
+online visibility of timestamps. Never stop jobs or change clocks based on it.

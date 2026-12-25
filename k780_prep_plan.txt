@@ -1,0 +1,21 @@
+Pre-analysis plan for secondary intervention, after the K780 tail study
+Single card at an existing 400 W cap. Two questions, neither about real shares.
+1. Kernel test. Compare the upstream reorder_pairs with K780_EXCHANGES=0 lane
+storage, and smaller versions with 64 or 32 threads. One warp per 128 columns.
+Four screening seeds, eight balanced orders, 32 distinct copies of the same
+65536-column input for each batch. Pick lowest summed event time among challengers.
+Freeze the winner. Eight fresh seeds, four balanced orders per seed. Compare both
+preparation alone (32 per event) and one preparation feeding the unchanged
+1360-tile matrix stage (one per event). Ratio of summed times and wins by seed.
+All pair words must equal greedy CPU output. All final stage words must match
+the baseline in the combined runs. Exclude uploads, input resets and queue warmup.
+2. Intervention. Does moving a fixed amount of independent work into the gap
+reduce subsequent latency? Same upstream preparation on independent buffers,
+once, 8 or 32 copies, placed before or after watch16. No-preparation control.
+Randomize orders within each matched triplet. 8 reps x 2 modes x 2 masks x 3
+work sizes x 3 placements. 1.6 ms requested prework as in the earlier study.
+Primary: total event duration AFTER the prefix for before versus after, summed
+per size. Secondary: isolated K780 event, full event including variable prefix,
+counts of treated markers above 716.47232 us from first K780 stamp. Keep all.
+Copies are repeated synthetic inputs, not claimed to be pending work in a miner.
+Exploratory. A shorter K780 interval alone does not establish a net win.

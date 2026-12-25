@@ -1,0 +1,25 @@
+K780 prospective transfer and scheduling check, version 1
+Hardware condition: single 170 SM RTX 5090 D v2, limit 400 W. No write APIs.
+Training, unmodified: k780_handoff, 1.6 ms INT8/FP4, rep 0..4, both inversions (20).
+Existing validation rep 5..9 (20) is a reconstruction, NOT new evidence.
+Keep all extremes. Slow outlier if final treated marker (from first K780 stamp)
+exceeds training median + 4 * 1.4826 * MAD = 716.47232 us, regardless of mode.
+Primary readout: launch MAE in us for maximum over all 85 treated SMs.
+Secondary: last across 170, complete handoff event, isolated K780 event in arm B.
+Freeze audit least squares at 100 us and 40+100 us. Keep 0-progress, bin >=3 as 3.
+Report all 20 single-deletion refits with original later set and independent arms.
+Also compare training-only median and 5-nearest launch median, using unscaled
+treated fractions at 0,1,2,3+ steps at 40/100 us and Euclidean distance, stable ties.
+No refit on the new data. Use per-batch differences. No claim of independent SMs.
+Seeds 910301,910313,910321,910327,910339,910349 run original handoff (A).
+Seeds 910307,910315,910323,910331,910343,910357 add a CUDA event before K780 (B).
+Execution in alternating order AB BA AB BA AB BA. Preserve full 200-launch schedule
+and five negative controls per batch. Retain every targeted row, no outcome filter.
+Each arm has 240 targeted launches and is reported separately.
+Grid: fixed 1360 tiles, K=65536, 170/340/680/1360 blocks, same isolated upstream
+image. Equal order counts, 4 launches per timing, 8 orderings, 6 inputs.
+Watch16 interleaved only outside primary timings to estimate imbalance headroom.
+Confirm largest non-baseline aggregate event rate against 170 in a fresh ABBA
+(or BAAB) for each of 6 independent input seeds, 10 launches per timing.
+Separately, 60 s each of baseline stage, dense INT8, sparse FP4 on synthetic inputs.
+Report total operations per summed CUDA interval and per wall second. No mining conversion.
