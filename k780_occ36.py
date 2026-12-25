@@ -1,7 +1,7 @@
 """Optional one-pass q16 counter diagnostic after the matched trial. No miner or power control.
 Run with the isolated standard library. --check validates host metrics without launching a kernel.
 """
-import argparse,ctypes as c,hashlib,json,math,os,random,time,sys
+import argparse,ctypes as c,gzip,hashlib,json,math,os,random,time,sys
 from pathlib import Path
 from contextlib import ExitStack
 ROOT=Path(__file__).resolve().parent
@@ -138,7 +138,8 @@ def main():
         if args.check:return
         spec,data=inputs(args.device)
         dest=ROOT/'r36'/'occupancy.json'
-        require(not dest.exists() and (ROOT/'r36'/'raw'/'end.json.gz').is_file(),'matched results required')
+        stop=json.loads(gzip.decompress((ROOT/'r36'/'raw'/'end.json.gz').read_bytes()))
+        require(not dest.exists() and stop.get('all_done') is True,'complete capture required')
         result=measure(api,spec,data)
         with dest.open('x',encoding='ascii',newline='\n') as f:
             json.dump(result,f,indent=2,allow_nan=False)

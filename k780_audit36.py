@@ -99,7 +99,23 @@ def summarize(rows):
                conditional=model)
     return out
 
+def split_valid(x):
+    # Re-derive allocation from the recorded byte count without trusting the summary.
+    budget=x['initial_free_bytes']-4*2**30-64*2**20
+    total=min(1200,budget//(WORDS*4+32768)//4*4)
+    nw,nt=x['warm_slots'],x['timed_slots']
+    check(x['status']=='complete' and x['remaining_bytes']>=4*2**30 and
+          nw==80 and nt>=1024 and nw+nt==total==x['slots'] and
+          0<x['warm_batches']*4<=nw and 0<x['launches']<=nt,'split capacity')
+
 def audit(root,rebuild=True):
+    stop=read(root/'end.json.gz')
+    if stop.get('status')=='capture_incomplete':
+        check(stop['all_done'] is False and stop['decision']=='RETEST_HELDOUT' and
+              stop['assessed']=='RETEST_HELDOUT' and stop['performance_pass'] is None and
+              stop['q5_TOPS'] is None,'invalid hold')
+        return stop
+    check(stop['status']=='complete' and stop['all_done'] is True,'capture not complete')
     binding()
     z=read(root/'q.json.gz')
     first=read(root/'manifest.json.gz')
@@ -115,6 +131,7 @@ def audit(root,rebuild=True):
             j=side+12
             w=z['plan']['bindings'][j]
             x=read(root/('long_%d_%s.json.gz'%(side,t)))
+            split_valid(x)
             a=x['blocks']
             k=x['warm_batches']
             count=x['batch']*len(a)
@@ -145,7 +162,6 @@ def audit(root,rebuild=True):
                       estimated_raw_per_cycle_sm=raw/x['wall_ns']/170*1000/pw['sm_MHz'],
                       estimated_event_raw_per_cycle_sm=raw/x['event_ns']/170*1000/pw['sm_MHz']))
             long.append(x)
-    stop=read(root/'end.json.gz')
     check(stop['all_done'] and stop['finish']>last and stop['safety']['limit']==400,'end')
     steady=summarize(long)
     sides=[summarize([v for v in long if v['side']==side]) for side in (0,1)]
@@ -171,6 +187,9 @@ def audit(root,rebuild=True):
                 raw_sha256={p.name:digest(p.read_bytes()) for p in sorted(root.glob('*.json.gz'))})
 if __name__=='__main__':
     doc=audit(D/'raw')
+    if doc.get('status')=='capture_incomplete':
+        print(doc['status'],doc['decision'],doc['reason'])
+        raise SystemExit(3)
     out=D/'summary.json'
     body=json.dumps(doc,indent=2,allow_nan=False)+'\n'
     if out.exists():check(json.loads(out.read_bytes())==doc,'summary mismatch')

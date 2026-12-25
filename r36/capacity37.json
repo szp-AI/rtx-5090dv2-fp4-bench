@@ -1,0 +1,35 @@
+{
+  "scope": "offline capacity regression only",
+  "device_launches": 0,
+  "tests": 7,
+  "target_TOPS": 3352,
+  "ops_per_launch": 70093866270720,
+  "stride_bytes": 16744448,
+  "minimum_needed": {
+    "warm": 72,
+    "timed": 1008
+  },
+  "cases": [
+    {
+      "slots": 1104,
+      "output_bytes": 18485870592,
+      "required_free_bytes": 22847946752,
+      "warm_slots": 80,
+      "timed_slots": 1024
+    },
+    {
+      "slots": 1200,
+      "output_bytes": 20093337600,
+      "required_free_bytes": 24455413760,
+      "warm_slots": 80,
+      "timed_slots": 1120
+    }
+  ],
+  "reserve_bytes": 4294967296,
+  "case_allowance": 67108864,
+  "overflow": {
+    "status": "capture_incomplete",
+    "decision": "RETEST_HELDOUT",
+    "performance_pass": null
+  }
+}

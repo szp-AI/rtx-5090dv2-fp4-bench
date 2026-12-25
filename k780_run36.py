@@ -12,8 +12,51 @@ SEC=10**9
 SECONDS=21
 WORDS=4177920
 STRIDE=4*WORDS+2*PAD
-SLOTS=992
 BATCH=4
+SLOTS=1200                    # Nominal total. The pools are physically separate.
+WARM_SLOTS=80
+MIN_TIMED_SLOTS=1024
+RESERVE=4*2**30
+CASE_BUDGET=64*2**20          # Inputs, Case's own output and allocation rounding.
+
+class CaptureIncomplete(RuntimeError):
+    def __init__(self,reason,**context):
+        super().__init__(reason)
+        self.details=dict(reason=reason,**context)
+
+def split_capacity(free):
+    # Both pools coexist through the last launch. No transfer or reuse in the window.
+    available=(free-RESERVE-CASE_BUDGET)//STRIDE
+    timed=min(SLOTS,available//BATCH*BATCH)-WARM_SLOTS
+    if timed<MIN_TIMED_SLOTS:
+        raise CaptureIncomplete('insufficient_free_memory',free_bytes=free,
+            required_bytes=RESERVE+CASE_BUDGET+(WARM_SLOTS+MIN_TIMED_SLOTS)*STRIDE)
+    return WARM_SLOTS,timed
+
+def check_batch(phase,offset,capacity):
+    check(offset>=0 and offset%BATCH==0 and capacity%BATCH==0,'batch alignment')
+    if offset+BATCH>capacity:
+        raise CaptureIncomplete('distinct_output_capacity_exhausted',phase=phase,
+                                used=offset,capacity=capacity,requested=offset+BATCH)
+
+def hold(root,ex,window):
+    record=dict(status='capture_incomplete',decision='RETEST_HELDOUT',assessed='RETEST_HELDOUT',
+                all_done=False,performance_pass=None,q5_TOPS=None,window=window,**ex.details)
+    save(root,'end',record)
+    print('capture_incomplete / RETEST_HELDOUT',record,flush=True)
+    return record
+
+def free_bytes(dev):
+    avail,total=C.c_size_t(),C.c_size_t()
+    dev.call('cuMemGetInfo_v2',C.byref(avail),C.byref(total))
+    return avail.value
+
+def reserve(dev,es,slots):
+    try:
+        return d.memory(dev,es,slots*STRIDE)
+    except RuntimeError as ex:
+        if not str(ex).startswith('cuMemAlloc_v2 failed (2)'):raise
+        raise CaptureIncomplete('device_allocation_failed',slots=slots) from ex
 
 def save(root,name,data):
     r.write_new(root/(name+'.json.gz'),data)
@@ -150,9 +193,9 @@ class Trial:
         save(self.root,'q',z)
         print('MATCHED',z['score']['state'],flush=True)
         for k,v in z['score']['evidence'].items():print(k,v['TOPS'],flush=True)
-    def block(self,c,t,pool,offset):
+    def block(self,c,t,pool,offset,capacity,phase):
         v=self.dev
-        check(offset+BATCH<=SLOTS,'distinct output capacity exhausted')
+        check_batch(phase,offset,capacity)
         a=self.now()
         v.call('cuEventRecord',v.start,v.stream)
         for p in range(offset,offset+BATCH):
@@ -166,48 +209,61 @@ class Trial:
         v.call('cuEventElapsedTime',C.byref(ms),v.start,v.end)
         check(0<ms.value<1200,'batch duration')
         return [a,b,round(ms.value*1e6)]
-    def verify_pool(self,pool,n,gold):
+    def verify_pool(self,pools,gold):
         # Bit-for-bit validation of every distinct output after the continuous interval.
         target=gold.view('<u4').ravel()
         a=np.empty(STRIDE,'u1')
         out=a[PAD:-PAD].view('<u4')
         counts=[]
-        for k in range(n):
-            if k%64==0:self.guard()
-            start=d.u64(pool.value+k*STRIDE)
-            self.dev.call('cuMemcpyDtoH_v2',d.ptr(a.ctypes.data),start,C.c_size_t(STRIDE))
-            check((a[:PAD]==0x96).all() and (a[-PAD:]==0x96).all(),'continuous canaries')
-            counts.append(int(np.count_nonzero(out!=target)))
-            check(not counts[-1],('continuous mismatch',k,counts[-1]))
+        for pool,used in pools:
+            for k in range(used):
+                if k%64==0:self.guard()
+                start=d.u64(pool.value+k*STRIDE)
+                self.dev.call('cuMemcpyDtoH_v2',d.ptr(a.ctypes.data),start,C.c_size_t(STRIDE))
+                check((a[:PAD]==0x96).all() and (a[-PAD:]==0x96).all(),'continuous canaries')
+                counts.append(int(np.count_nonzero(out!=target)))
+                check(not counts[-1],('continuous mismatch',len(counts)-1,counts[-1]))
+        n=len(counts)
         return dict(errors=counts,canary_pairs=n,words=n*WORDS,expected=q.sha(target),ok=True)
     def steady(self,cases):
+        self.window=None
+        try:
+            self.capture(cases)
+        except CaptureIncomplete as ex:
+            hold(self.root,ex,self.window)
+            raise
+    def capture(self,cases):
         with ExitStack() as es,ThreadPoolExecutor(1) as reader:
             v=self.dev
-            avail=C.c_size_t()
-            total=C.c_size_t()
-            v.call('cuMemGetInfo_v2',C.byref(avail),C.byref(total))
-            size=STRIDE*SLOTS
-            check(avail.value>size+4*2**30,'leave 4 GiB headroom')
-            pool=d.memory(v,es,size)
+            initial=free_bytes(v)
+            nw,nt=split_capacity(initial)
+            warm_pool=reserve(v,es,nw)
+            timed_pool=reserve(v,es,nt)
+            print('Independent slots',nw,nt,'of',SLOTS,flush=True)
             for side,seq in enumerate(self.spec['steady']):
                 j=12+side
                 host,gold=cases[j]
                 for t in seq:
+                    self.window=dict(side=side,tag=t)
                     self.guard()
                     device_free()
                     print('STEADY',side,t,flush=True)
                     with ExitStack() as inner:
                         c=Case(v,inner,host)
-                        v.call('cuMemsetD8Async',pool,0x96,C.c_size_t(size),v.stream)
+                        remaining=free_bytes(v)
+                        if remaining<RESERVE:
+                            raise CaptureIncomplete('device_headroom',free_bytes=remaining)
+                        for pool,slots in ((warm_pool,nw),(timed_pool,nt)):
+                            v.call('cuMemsetD8Async',pool,0x96,C.c_size_t(slots*STRIDE),v.stream)
                         v.call('cuCtxSynchronize')
                         blocks=[]
-                        while not blocks or self.now()-blocks[0][0]<1.5*SEC:
-                            blocks.append(self.block(c,t,pool,len(blocks)*BATCH))
+                        while not blocks or blocks[-1][1]-blocks[0][0]<1.5*SEC:
+                            blocks.append(self.block(c,t,warm_pool,len(blocks)*BATCH,nw,'warm'))
                             self.guard()
                         warm=len(blocks)
                         future=reader.submit(power,self.m,self.zero)
                         while not future.done():
-                            blocks.append(self.block(c,t,pool,len(blocks)*BATCH))
+                            blocks.append(self.block(c,t,timed_pool,(len(blocks)-warm)*BATCH,nt,'timed'))
                             check(self.now()-blocks[0][0]<27*SEC,'meter timeout')
                         watts=future.result()
                         self.guard()
@@ -219,15 +275,18 @@ class Trial:
                         work=q.totals(t,N)
                         tops=work['ops']*timed/elapsed/1000
                         print('READBACK',round(tops,3),'TOPS',timed,'timed launches',flush=True)
-                        result=self.verify_pool(pool,len(blocks)*BATCH,gold)
+                        result=self.verify_pool(((warm_pool,warm*BATCH),(timed_pool,timed)),gold)
+                        check(result['words']==len(blocks)*BATCH*WORDS,'incomplete verification')
                         doc=dict(j=j,side=side,tag=t,n=N,cubin=self.im[t]['cubin_sha256'],
                                  binding_sha256=c.m['wire36']['binding_sha256'],work=work,
                                  warm_batches=warm,batch=BATCH,wall_ns=elapsed,begin_ns=a,end_ns=b,
                                  blocks=blocks,launches=timed,event_ns=sum(z[2] for z in blocks[warm:]),
-                                 slots=SLOTS,stride=STRIDE,meter=watts,readback=result)
+                                 slots=nw+nt,warm_slots=nw,timed_slots=nt,stride=STRIDE,
+                                 initial_free_bytes=initial,remaining_bytes=remaining,
+                                 status='complete',meter=watts,readback=result)
                         save(self.root,'long_%d_%s'%(side,t),doc)
                         print('VERIFIED',t,result['words'],flush=True)
-        save(self.root,'end',dict(finish=self.now(),safety=self.guard(),all_done=True))
+        save(self.root,'end',dict(finish=self.now(),safety=self.guard(),all_done=True,status='complete'))
 
 def main():
     args=r.parse(__doc__)
@@ -236,11 +295,15 @@ def main():
     if not args.device:return
     print('READY FOR IDLE',flush=True)
     wait_ready()
-    with ExitStack() as es:
-        trial=Trial(args,es,bins,spec)
-        trial.check_all(layout,cases)
-        trial.matched(cases)
-        trial.steady(cases)
-    print('DEVICE RELEASED',flush=True)
+    try:
+        with ExitStack() as es:
+            trial=Trial(args,es,bins,spec)
+            trial.check_all(layout,cases)
+            trial.matched(cases)
+            trial.steady(cases)
+    except CaptureIncomplete:
+        raise SystemExit(3)
+    finally:
+        print('DEVICE RELEASED',flush=True)
 
 if __name__=='__main__':main()

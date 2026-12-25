@@ -5,6 +5,7 @@ from k780_audit36 import read,validate_short
 def prepare_inputs(args):
     binding()
     check(not args.device,'preparation only')
+    check(read(BASE/'r36'/'raw'/'end.json.gz').get('all_done') is True,'complete capture required')
     recorded=read(BASE/'r36'/'raw'/'q.json.gz')
     validate_short(recorded,False)
     seed=int(recorded['plan']['seeds'][12])
