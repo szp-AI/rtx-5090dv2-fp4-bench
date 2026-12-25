@@ -1,0 +1,142 @@
+--- a/build.rs
++++ b/build.rs
+@@ -11,7 +11,7 @@
+     knobs: Vec<(String, i32)>,
+ }
+
+-const KNOBS: [&str; 12] = ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7", "PL", "MID", "VEC", "AP"];
++const KNOBS: [&str; 13] = ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7", "PL", "MID", "VEC", "AP", "BC"];
+
+ fn parse_variants(text: &str) -> Vec<Variant> {
+     let mut out: Vec<Variant> = Vec::new();
+@@ -37,7 +37,7 @@
+             .map(|kv| {
+                 let (k, v) = kv.split_once('=').unwrap_or_else(|| bad("knob must be KNOB=VALUE"));
+                 if !KNOBS.contains(&k) {
+-                    bad("unknown knob (P0..P7, PL, MID, VEC, AP)");
++                    bad("unknown knob (P0..P7, PL, MID, VEC, AP, BC)");
+                 }
+                 (k.to_string(), v.parse().unwrap_or_else(|_| bad("knob value must be an integer")))
+             })
+--- a/kernels/variants.txt
++++ b/kernels/variants.txt
+@@ -22,3 +22,8 @@
+ p1b51     -O1  P0=8 PL=0 MID=0
+ r26-p4 -O1 VEC=0 AP=4
+ r26-v4 -O1 VEC=1 AP=4
++# R29 after S3's R26, compare the two mechanisms separately.
++r29-walk    -O1 BC=1
++r29-carry   -O1 BC=2
++r29-ahead   -O1 BC=3
++r29-both    -O1 BC=3 AP=4 VEC=0
+--- a/kernels/kernel780.cu
++++ b/kernels/kernel780.cu
+@@ -13,6 +13,12 @@
+ #include <utility>
+ #include "gemm/pow_utils.hpp"
+
++// R29: 0 original, 1 traversal control, 2 retain B, 3 retain B + early next tile.
++#ifndef K780_BC
++#define K780_BC 0
++#endif
++static_assert(K780_BC >= 0 && K780_BC <= 3);
++
+ // Placement knobs (MMA index 0..34 of a step at which an operation is issued) for the kernel
+ // tuning (README, "Kernel tuning"). The defaults are the measured best on an RTX PRO 4500.
+ // K780_MID 1: the steady-state loop carries no code for the final fold.
+@@ -63,6 +69,7 @@
+ #endif
+ static_assert(K780_AP==0 || K780_AP==1 || K780_AP==2 || K780_AP==4);
+ static_assert(K780_VEC==0 || K780_VEC==1);
++static_assert(!K780_VEC || !K780_BC, "R29 requires bulk copies");
+ namespace K780_NS {
+ constexpr int P0 = K780_P0, P1 = K780_P1, P2 = K780_P2, P3 = K780_P3, P4 = K780_P4, P5 = K780_P5, P6 = K780_P6, P7 = K780_P7, PL = K780_PL;
+ constexpr bool MIDX = K780_MID;
+@@ -174,14 +181,47 @@
+ #pragma unroll
+   for (int jp = 0; jp < NJ / 2; ++jp) boff[jp] = (FA + wc * (NJ / 2) + (jp < 2 ? wr * 2 + jp : (1 - wr) * 2 + jp - 2)) * 512 + lane * 16;
+   unsigned phase = 0;
++#if K780_BC >= 2
++  auto issue = [&](int t, bool loadB) {
++#else
+   auto issue = [&](int t) {
++#endif
+     const int row_ = (t / tilesN) * BM, col_ = (t % tilesN) * BN;
+     asm volatile("fence.proxy.async.shared::cta;" ::: "memory");
++#if K780_BC >= 2
++    asm volatile("mbarrier.arrive.expect_tx.shared::cta.b64 _, [%0], %1;" ::"r"(bar), "r"(BASA + (loadB ? BASB : 0)) : "memory");
++#else
+     asm volatile("mbarrier.arrive.expect_tx.shared::cta.b64 _, [%0], %1;" ::"r"(bar), "r"(BASA + BASB) : "memory");
++#endif
+     asm volatile("cp.async.bulk.shared::cta.global.mbarrier::complete_tx::bytes [%0], [%1], %2, [%3];" ::"r"(sa(sm + OFF_BA)), "l"(p.basA + size_t(row_ / 16) * 2048), "r"(BASA), "r"(bar) : "memory");
++#if K780_BC >= 2
++    if (loadB)
++#endif
+     asm volatile("cp.async.bulk.shared::cta.global.mbarrier::complete_tx::bytes [%0], [%1], %2, [%3];" ::"r"(sa(sm + OFF_BB)), "l"(p.basB + size_t(col_ / 16) * 2048), "r"(BASB), "r"(bar) : "memory");
+   };
++#if K780_BC
++  // Balance columns INSIDE the current [tile0, tiles) only. Work per CTA
++  // is identical to grid-stride traversal, including short final waves.
++  const int jobs = tiles - p.tile0, grid = int(gridDim.x), rank = int(blockIdx.x);
++  if (jobs <= rank || tilesN <= 0) return;
++  const int allot = jobs / grid, extra = jobs % grid;
++  const int take = allot + int(rank < extra);
++  const int start = rank * allot + min(rank, extra);
++  // First longCols local columns have a final partial-row element.
++  const int height = jobs / tilesN, longCols = jobs % tilesN;
++  const int split = longCols * (height + 1);
++  const bool tall = start < split;
++  const int major = tall ? start : start - split;
++  const int width = height + int(tall); // nonzero even for jobs < tilesN
++  int column = (tall ? 0 : longCols) + major / width;
++  int tile = p.tile0 + column + (major % width) * tilesN;
++  for (int iter = 0; iter < take; ++iter) {
++    const bool advanceCol = tile >= tiles - tilesN;
++    const int nextTile = (iter + 1 == take) ? tile :
++        (advanceCol ? p.tile0 + column + 1 : tile + tilesN);
++#else
+   for (int tile = blockIdx.x + p.tile0; tile < tiles; tile += gridDim.x) {
++#endif
+     const int bm = tile / tilesN, bn = tile % tilesN, row = bm * BM;
+     __syncthreads();
+ #if K780_VEC
+@@ -197,7 +237,13 @@
+     asm volatile("cp.async.wait_group 0;":::"memory");
+     __syncthreads();
+ #else
++#if K780_BC == 3
++    if (threadIdx.x == 0 && iter == 0) issue(tile, true);
++#elif K780_BC == 2
++    if (threadIdx.x == 0) issue(tile, iter == 0 || tile - p.tile0 < tilesN);
++#else
+     if (threadIdx.x == 0) issue(tile);
++#endif
+     asm volatile("{ .reg .pred q; L: mbarrier.try_wait.parity.shared::cta.b64 q, [%0], %1; @!q bra L; }" ::"r"(bar), "r"(phase) : "memory");
+     phase ^= 1;
+ #endif
+@@ -316,6 +362,14 @@
+         asm volatile("cp.async.wait_group 0;":::"memory");
+ #endif
+       asm volatile("bar.sync 0;" ::: "memory");
++#if K780_BC == 3
++      // At S-2 all final basis reads are complete across the CTA after bar.sync.
++      // S-1 consumes only registers and stage storage. Never issue past the chunk.
++      if constexpr (PAR == 0) {
++        if (doStore && !doIssue && iter + 1 < take && tidv == 0)
++          issue(nextTile, advanceCol);
++      }
++#endif
+       // Deferred column 7 with the current A set; loads of the next stage.
+ #pragma unroll
+       for (int i = 0; i < MI; ++i) {
+@@ -394,6 +448,10 @@
+         if (at < uint32_t(p.cap)) p.ids[at] = group;
+       }
+     }
++#if K780_BC
++    column += int(advanceCol);
++    tile = nextTile;
++#endif
+   }
+ }
+

@@ -1,0 +1,125 @@
+--- a/build.rs
++++ b/build.rs
+@@ -11,7 +11,7 @@
+     knobs: Vec<(String, i32)>,
+ }
+
+-const KNOBS: [&str; 13] = ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7", "PL", "MID", "VEC", "AP", "BC"];
++const KNOBS: [&str; 14] = ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7", "PL", "MID", "VEC", "AP", "BC", "R32"];
+
+ fn parse_variants(text: &str) -> Vec<Variant> {
+     let mut out: Vec<Variant> = Vec::new();
+@@ -37,7 +37,7 @@
+             .map(|kv| {
+                 let (k, v) = kv.split_once('=').unwrap_or_else(|| bad("knob must be KNOB=VALUE"));
+                 if !KNOBS.contains(&k) {
+-                    bad("unknown knob (P0..P7, PL, MID, VEC, AP, BC)");
++                    bad("unknown knob (P0..P7, PL, MID, VEC, AP, BC, R32)");
+                 }
+                 (k.to_string(), v.parse().unwrap_or_else(|_| bad("knob value must be an integer")))
+             })
+--- a/kernels/variants.txt
++++ b/kernels/variants.txt
+@@ -27,3 +27,8 @@
+ r29-carry   -O1 BC=2
+ r29-ahead   -O1 BC=3
+ r29-both    -O1 BC=3 AP=4 VEC=0
++# R32 optional, no change to the default variant
++r32-packet -O1 BC=3 R32=1
++r32-compact -O1 BC=3 R32=2
++r32-spread -O1 BC=3 R32=3
++r32-map -O1 BC=3 R32=4
+--- a/kernels/kernel780.cu
++++ b/kernels/kernel780.cu
+@@ -70,6 +70,12 @@
+ static_assert(K780_AP==0 || K780_AP==1 || K780_AP==2 || K780_AP==4);
+ static_assert(K780_VEC==0 || K780_VEC==1);
+ static_assert(!K780_VEC || !K780_BC, "R29 requires bulk copies");
++// K780_R32 1 packs, 2/3 compact/spread equivalent load phases, 4 spread only
++#ifndef K780_R32
++#define K780_R32 0
++#endif
++static_assert(K780_R32 >= 0 && K780_R32 <= 4);
++static_assert(K780_R32 == 0 || (K780_BC == 3 && K780_VEC == 0 && K780_AP == 0));
+ namespace K780_NS {
+ constexpr int P0 = K780_P0, P1 = K780_P1, P2 = K780_P2, P3 = K780_P3, P4 = K780_P4, P5 = K780_P5, P6 = K780_P6, P7 = K780_P7, PL = K780_PL;
+ constexpr bool MIDX = K780_MID;
+@@ -79,6 +85,7 @@
+ constexpr int OFF_BA = 0, OFF_BB = BASA, OFF_STG = BASA + BASB, OFF_TR = OFF_STG + 2 * STG, OFF_BAR = OFF_TR + TRACE;
+ constexpr int SHARED = OFF_BAR + 16 + 512*K780_AP;
+ static_assert(SHARED <= 101376 - 1024);
++static_assert(!K780_R32 || (PL == 20 && P2 >= 9 && P4 >= 19));
+ static_assert(P0 < P1 && P2 >= 2 * MI && P4 >= 4 * MI && RQ == 4);
+ // Order of the reads and writes of the two ldmatrix slots, and the MMA index range.
+ static_assert(P1 <= P4 && P4 <= P6 && P2 <= P3 && P3 <= P5 && P5 <= P7 && P0 >= 0 && P7 < (NJ - 1) * MI && PL >= 0 && PL < (NJ - 1) * MI);
+@@ -138,7 +145,14 @@
+ __device__ __forceinline__ void body(const Params &p) {
+   extern __shared__ __align__(1024) uint8_t sm[];
+   const uint32_t tidv = threadIdx.x;
++#if K780_R32
++  // Map physical 0,1,6,7 to the exact same logical owners as 0,1,4,5.
++  const int physical = tidv >> 5;
++  const int warp = (K780_R32 >= 3) ? (physical ^ ((physical & 4) >> 1)) : physical;
++  const int lane = tidv & 31, wr = warp / (BN / WN), wc = warp % (BN / WN);
++#else
+   const int lane = tidv & 31, warp = tidv >> 5, wr = warp / (BN / WN), wc = warp % (BN / WN);
++#endif
+   const Pair *pbase = p.pairs;
+   const int tilesN = p.N / BN, tiles = min((p.M / BM) * tilesN, p.tile1), S = p.K / 32;
+   const unsigned bar = sa(sm + OFF_BAR), stg0 = sa(sm + OFF_STG);
+@@ -326,6 +340,47 @@
+     // FOLD: last step of a 4-step group; FZ: streamed fold of the previous group.
+     auto step = [&]<int PAR, int FOLD = 2, int FZ = 0>(const int s, const unsigned nxt, const bool doStore, const bool doIssue, const bool doLoad, const bool corr) {
+       constexpr int Q = PAR, O = PAR ^ 1;
++#if K780_R32
++#pragma unroll
++      for (int pp = 0; pp < (NJ - 1) * MI; ++pp) {
++        // First 8 lanes of each 10 issue slots visit 4 rows x 2 columns.
++        // All 5 rows of each column pair finish before the corresponding bf rewrite.
++        const int m = pp % 10;
++        const int i = pp < 30 ? m / 2 : pp - 30;
++        const int j = pp < 30 ? (pp / 10) * 2 + (m & 1) : 6;
++        if (FZ) hacc ^= uint32_t(acc[i][j][0]) ^ uint32_t(acc[i][j][1]) ^ uint32_t(acc[i][j][2]) ^ uint32_t(acc[i][j][3]);
++        mma(acc[i][j], af[Q][i], bf[j]);
++        if (doStore) {
++          if (pp == P0) { sts2(nxt, 0, 0, s + 1, corr); af[O][0][0] = ov[0]; af[O][0][1] = ov[1]; af[O][0][2] = ov[2]; af[O][0][3] = ov[3]; }
++          if (pp == P1) ldsm2(prC, 2, 0);
++          if (pp == P2) { sts2(nxt, 1, 1, s + 1, corr); bf[0][0] = ov[0]; bf[0][1] = ov[2]; bf[1][0] = ov[1]; bf[1][1] = ov[3]; }
++          if (pp == P3) ldsm2(prC, 3, 1);
++          if (pp == P4) { sts2(nxt, 2, 0, s + 1, corr); bf[2][0] = ov[0]; bf[2][1] = ov[2]; bf[3][0] = ov[1]; bf[3][1] = ov[3]; }
++          if (pp == P5) { sts2(nxt, 3, 1, s + 1, corr); af[O][MI - 1][0] = ov[0]; af[O][MI - 1][1] = ov[1]; af[O][MI - 1][2] = ov[2]; af[O][MI - 1][3] = ov[3]; }
++        }
++#if K780_AP
++        if (pp == P0 && !(s & (K780_AP-1)))
++          stage_pairs(s+4+K780_AP,((s/K780_AP)&1)^1);
++        if (pp == PL) {
++          const unsigned addr=pair_shared+256u*(s&(2*K780_AP-1))+8u*lane;
++          asm volatile("ld.shared.v2.u32 {%0,%1}, [%2];" : "=r"(prL.x),"=r"(prL.y) : "r"(addr) : "memory");
++        }
++#else
++
++#if K780_R32 == 2 || K780_R32 == 3
++        if (pp == PL - 4 + (5) && !(warp & 2)) prL = ldp((s + 4) & (S - 1));
++        if (pp == PL + 4 + (5) && (warp & 2)) prL = ldp((s + 4) & (S - 1));
++#else
++        if (pp == PL) prL = ldp((s + 4) & (S - 1));
++#endif
++
++#endif
++        if (doIssue) {
++          if (pp == P6) ldsm2(prN, 0, 0);
++          if (pp == P7) ldsm2(prN, 1, 1);
++        }
++      }
++#else
+ #pragma unroll
+       for (int pp = 0; pp < (NJ - 1) * MI; ++pp) {
+         const int j = pp / MI, i = pp % MI;
+@@ -354,6 +409,7 @@
+           if (pp == P7) ldsm2(prN, 1, 1);
+         }
+       }
++#endif
+       prC = prN;
+       prN = prNN;
+       prNN = prL;
