@@ -25,10 +25,11 @@ def dense(a,b,pairs):
     return sums,fold
 
 
-def integer(seed,mixed,lo):
+def integer(seed,mixed,lo,waves=1):
     # Permute whole lane groups. Check the permutation against fresh dense tiles.
     rng=np.random.default_rng(seed)
-    rows,cols=(17,10) if mixed else (204,128)
+    check(waves in (1,4,8,16) and (mixed or waves==1),'wave grid')
+    rows,cols=(17*waves,10) if mixed else (204,128)
     count=rows*cols if mixed else 2720
     check(0<=lo<=rows*cols-count,'range')
     a=rng.integers(-32,32,(160,128),dtype='i1')
@@ -75,7 +76,7 @@ def integer(seed,mixed,lo):
         lo=lo,hi=lo+count,ops=2*160*256*count*K,imma=count*8* (28 if mixed else 40)*(K//32))
 
 
-def sparse(seed):
+def sparse(seed,steps=1024):
     # Packed 2:4 E2M1, exact signed reference in sixteenths. The scale product differs by panel.
     rng=np.random.default_rng(seed)
     codes=np.array([1,2,3,4,9,10,11,12],np.uint8)
@@ -83,7 +84,8 @@ def sparse(seed):
     pairs=[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]
     masks=np.array([(x+4*y)*0x11111111 for x,y in pairs],'<u4')
     def pack(x):return (x.astype('<u4')<<(np.arange(8,dtype='<u4')*4)).sum(axis=-1,dtype='<u4')
-    z=1020;steps=1024
+    check(steps in (512,768,1024),'dual rounds')
+    z=1020
     inp=np.empty((z,2,16,32,4),'<u4');desc=np.empty((z,2,10),'<u4');gold=np.empty((z,128,64),'<f4')
     for start in range(0,z,20):
         a=rng.choice(codes,size=(20,2,128,64))
