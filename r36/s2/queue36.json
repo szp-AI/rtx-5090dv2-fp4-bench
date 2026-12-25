@@ -1,0 +1,152 @@
+{
+  "version": "S2R36.v1",
+  "task": "OMMA_QMMA_joint_only",
+  "source": "offline_plan",
+  "purpose": "Close missing matched q5; never replay isolated speed gates or completed joint evidence.",
+  "device_cli": false,
+  "controller": "S3_exclusive_only",
+  "power_limit_setting_W": 400,
+  "require_continuous_exclusivity": true,
+  "protocol": "S2.R36.E2M1.K128x8.K64bits2to5.v1",
+  "q5_gate": {
+    "mode": "safety_correctness_only",
+    "q16_speed_range_required": false,
+    "admission_order": [
+      "existing S3 exclusive lease and guards",
+      "device, compiler and source fingerprints",
+      "one n=1 layout launch for q16, q0, q5 each, with full output and canaries",
+      "three long checks per seed, equal work and input",
+      "balanced joint timing on all three arms"
+    ],
+    "q16_pilot_required": false,
+    "failure_action": "abort without speed classification; no fallback to alternate packing",
+    "skipped_q5_score": null,
+    "serial_formula": "1/(11/(16*M)+5/(16*D))",
+    "parallel_if_unchanged": "min(16*M/11,16*D/5)",
+    "branches": [
+      {
+        "lo": 0,
+        "lo_inclusive": false,
+        "hi": 1047.5,
+        "hi_inclusive": false,
+        "route": "joint",
+        "example": 936.83284525,
+        "diagnostic": "Q endpoint below the fixed-share requirement. Measure q5 once, not a reason to reject it."
+      },
+      {
+        "lo": 1047.5,
+        "lo_inclusive": true,
+        "hi": 2189,
+        "hi_inclusive": false,
+        "route": "joint",
+        "example": 1094,
+        "diagnostic": "Includes half-throughput case. Compare q5 against both independent and serial predictions."
+      },
+      {
+        "lo": 2189,
+        "lo_inclusive": true,
+        "hi": 2312,
+        "hi_inclusive": true,
+        "route": "joint",
+        "example": 2250,
+        "diagnostic": "High K64 throughput. Confirm 16384 ops per QMMA and unchanged full input, then measure joint."
+      },
+      {
+        "lo": 2312,
+        "lo_inclusive": false,
+        "hi": null,
+        "hi_inclusive": false,
+        "route": "joint",
+        "example": 2400,
+        "diagnostic": "Unexpected high rate. Retain work-count audit and independent holdout. No speed veto."
+      }
+    ]
+  },
+  "trial": {
+    "arms": [
+      "q0",
+      "q5",
+      "q16"
+    ],
+    "layout_order": [
+      "q16",
+      "q0",
+      "q5"
+    ],
+    "grid": [
+      510,
+      1,
+      1
+    ],
+    "threads": 128,
+    "residency": 3,
+    "SM": 170,
+    "correct_words_per_launch": 4177920,
+    "seeds": 12,
+    "no_old_seed_reuse": true,
+    "ordering": "each of 6 permutations twice with reverse within seed",
+    "n": 32768,
+    "repetitions_per_window": 1,
+    "ops_per_launch": "70093866270720",
+    "min_wall_ns": 10000000,
+    "min_event_ns": 10000000,
+    "include_tail": true,
+    "trim_fraction": 0,
+    "layout_checks": 3,
+    "full_checks": 36,
+    "timed": 72,
+    "run_if_matched_result_exists": false
+  },
+  "capture": {
+    "omma_ops_per_instruction": 32768,
+    "qmma_ops_per_instruction": 16384,
+    "raw_rate_source": "derived from verified work, not a hardware counter",
+    "q5_omma_share": "11/16",
+    "q5_qmma_share": "5/16",
+    "target_OMMA_TOPS": 2304.5,
+    "target_QMMA_TOPS": 1047.5
+  },
+  "advisory": {
+    "provisional_ratio": 1.02244,
+    "reference_TOPS": 2311.7824,
+    "acceptance_TOPS": 3352,
+    "minimum_acceptance_wall_ns": 1800000000000,
+    "stop_if": "both directions, both time bases at or below ratio, no absolute signal",
+    "absolute": "all four above reference for an arm -> independent holdout",
+    "H0_proven": false,
+    "H1_proven": false,
+    "short_window_acceptance": false,
+    "noise_calibrated": false
+  },
+  "energy": {
+    "limit_setting_separate_from_average": true,
+    "energy_calls_by_this_module": 0,
+    "endpoint_calls_if_metered": 2,
+    "min_duration_s": 20,
+    "forbid_energy_poll_over_Hz": 1,
+    "reference_sample_Hz": 1,
+    "reference": "timestamp-aligned PowerUsage or dmon integration",
+    "max_relative_error": 0.05,
+    "error_denominator": "integrated_reference_W",
+    "screen_only": true,
+    "independent_meter_for_absolute": true
+  },
+  "excluded": [
+    "edge replay",
+    "DP4A",
+    "K780 transfer",
+    "q16 speed gate replay",
+    "412us replay",
+    "5 encoding sweep"
+  ],
+  "prior_snapshot": {
+    "source": "S3 R35 gate only",
+    "source_sha256": "ad7b220d490c7afc19506f9add41531004591d6daf2de1d76cc2f38b4ed7cd20",
+    "n_q5": 0,
+    "q5_TOPS": null,
+    "q16": 936.83284525,
+    "enabled": false,
+    "reason": "legacy speed filter",
+    "prior_q5_status": "missing_not_failed"
+  }
+}

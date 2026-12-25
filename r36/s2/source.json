@@ -1,0 +1,65 @@
+{
+  "archive": "S3-R36.zip",
+  "sha256": "ed9a297e042047f27024313c0ba2237f68b216d89ababb3cb21857e72ae43f88",
+  "verified_files": 23,
+  "subset": {
+    "q36.py": "af748fd4aa089d21dee638244da8837be6bf91ae4ac09e6ee4cf8f9f49e73978",
+    "reference36.py": "025f7ae0bf4731f20b3be6854accb7b57f27d765cb06418ecb8ca79951fc99aa",
+    "wire36.py": "3e4d7b0ad936070fe5c697ab0f47aaeb1e165197b48ef935a3c9f64369701467",
+    "policy36.py": "6a5a424021fcc52da3306d0ddb932efc240e9a2a2ee8a2efac7731994cb048f1",
+    "queue36.json": "f80ed826561280b644c73693934a16514ae7596f84daa04c365cee0c6f7953ae",
+    "contract36.json": "764a3653df33db9e61e99b2af02d9bde7cd3b425e390988061af0e30ffe12aaf",
+    "LICENSE": "b5c64be5af07c3a2d358c9f136de7517f5a21dd88b39e934309acaaae0090e24",
+    "s3pins.json": "e99116dca6c4fb5982b37b42543038fdbd8a7993a25d4e905bbd57b01b0aeeb4"
+  },
+  "layout": {
+    "abi": "S2.R36.E2M1.K128x8.K64bits2to5.v1",
+    "rounds": 1,
+    "grid": [
+      510,
+      1,
+      1
+    ],
+    "threads": 128,
+    "inputs": [
+      "ebafcdfe25e68bc09d7da4d6ada4a31456dece886a40d53f1e339bb7c9ed607f",
+      "16247bed56b29e1405c5f1a27ade85c63ac7f4110a641030c8237f214f8e7d1b"
+    ],
+    "planes": [
+      "37edebc8c1aed571a48fccd035ad4b008e84e7d22ccdb09d0d4f94ad6c768889",
+      "8e23d051127cba4cf56dad6454a6ca999bce9643dbbf78736864f9220c60a58e",
+      "f7a8d68cab6263a76935aaea7e69188048b1f1375d9903905dd47275b200c207"
+    ],
+    "output": "b9963fe4aebbe277fbb972d17fd6d3e97fb3ab8dd123a9d2ff0e5f562412140b",
+    "shape": [
+      [
+        510,
+        3,
+        16,
+        32,
+        4
+      ],
+      [
+        510,
+        9
+      ],
+      [
+        510,
+        128,
+        64
+      ]
+    ],
+    "types": [
+      "<u4",
+      "<u4",
+      "<f4"
+    ],
+    "bytes": [
+      12533760,
+      18360,
+      16711680
+    ],
+    "binding_sha256": "85c1d8bc2cce013b3ecfc3783b74e58090d87923444ed00d1c25e3bd5b40fb93"
+  },
+  "units": "r35/s2/cu"
+}

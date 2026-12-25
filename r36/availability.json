@@ -1,0 +1,22 @@
+{
+  "api": 130300,
+  "dll_sha256": "b9801f0da0c72d794c73468cfa7faa567b1c3ff6d64359b050d0bea3d45cad46",
+  "access": {
+    "range": {
+      "code": 0,
+      "detail": "CUPTI_SUCCESS",
+      "read": {
+        "code": 35,
+        "detail": "CUPTI_ERROR_INSUFFICIENT_PRIVILEGES"
+      }
+    },
+    "pm_sampling": {
+      "code": 0,
+      "detail": "CUPTI_SUCCESS",
+      "read": {
+        "code": 35,
+        "detail": "CUPTI_ERROR_INSUFFICIENT_PRIVILEGES"
+      }
+    }
+  }
+}
