@@ -1,0 +1,70 @@
+{
+ "cpu_only": true,
+ "program": "2f3426f72b3e7d267891273d90d601f8a6c4c1050de98086b92c5b3c9a9941e7",
+ "records": [
+  {
+   "kind": "int8",
+   "seed": 748731,
+   "tiles": "c1f3c28e3523ec71a9665528de2131f8e2a853c96fa877f069308bc93577bad0",
+   "desc": "14e031a10c7910634e06608e94390048f0995b0159ef8d206090c9299cfdd59e",
+   "outputs": {
+    "1": [
+     "318984d339e89a988e2fb91e034517f94f62c9abf238df611cf2e70ccca55743",
+     "03eaefce9c717b2268668f2d9431260ffdc777e6455ba87e1a543146b708d7fb"
+    ],
+    "128": [
+     "68f0cdacedeb9b23ef240ca088b944aac3bbbf176853f521df8ba8512e84ff75",
+     "daaca743c68e238c1e19e47238627f84b592302c46a79892d2d8d9298732bd99"
+    ]
+   }
+  },
+  {
+   "kind": "int8",
+   "seed": 297208,
+   "tiles": "59f6a55bd6570e6e541f225c315eca690336c3b0ee50653d6ca939b5b4486724",
+   "desc": "14e031a10c7910634e06608e94390048f0995b0159ef8d206090c9299cfdd59e",
+   "outputs": {
+    "1": [
+     "b6487704d807c669a0f4f6928a2a67f45615c866c3adbdf9d95f963247cfec3d",
+     "3728a1ca8234358c6aab0b3abd6b4569536c52da79d498f8df5dd60f140c32c5"
+    ],
+    "128": [
+     "2d1ea7ba6864c68e5b63fb6e1efd7fbf10b1f6a4836d9c1681c53993add96d12",
+     "e97af5973f10fdd5c9b786a0721e775a6d69635643c397d221dfa7edb2613ebd"
+    ]
+   }
+  },
+  {
+   "kind": "fp4",
+   "seed": 748731,
+   "tiles": "086e48521940ca792c8b7619e78c7e95a993c86f73116dac19ea6ab479141288",
+   "desc": "3d0610090565ed3bbf9d43fcf0fc16204d71c8ff5f232c42f2de4bf425ca3e95",
+   "outputs": {
+    "1": [
+     "40f6831d3ca5beb5e89aec7769d7baaf2615edb5ea2840166d121cdbbebeb7a8",
+     "5766932c89983a056fd012b70fc4bb1f29f8fe44082289b8bd14da469570bc45"
+    ],
+    "128": [
+     "22c872ea2146cda03c1315f7dd430547815f49b4a7b9693d186a3065e6a04ec9",
+     "7ab68043e187735c3d7dce20eee1cb78960d651d24a0927d1e33cc3ef934748d"
+    ]
+   }
+  },
+  {
+   "kind": "fp4",
+   "seed": 297208,
+   "tiles": "41a3de1d0b6c59bf38abe8b62e95151bdea5764f0f868da832214c3b73deaad1",
+   "desc": "9b70f003f04a8705f06320b63c9c0ebdafa52b6b30249d0ff548399e375f714d",
+   "outputs": {
+    "1": [
+     "4c57c84ca563e62f93e80e34b4b7f725cc977e482fed0d0f57618881bc9b385f",
+     "fe1f4bc7a0bd5f1e57a15b0c32511de26fdca8f6d86a6f5be21b2fa4784aafe3"
+    ],
+    "128": [
+     "56fd95391f4a90e3c8047d02275faf5b65759e7ff535da3d83adee71a1fad461",
+     "e2f839e7bd8fb88390b962b75a2458eaca6145792f35e44d557dc618fad4d779"
+    ]
+   }
+  }
+ ]
+}

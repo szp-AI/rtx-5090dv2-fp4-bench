@@ -1,0 +1,90 @@
+{
+  "cubin": "dd7f9f71855a8af4c4a69d1bffc93e1f59c3b04757cafd5e6875e573bfa25f2f",
+  "readbacks": [
+    "b9963fe4aebbe277fbb972d17fd6d3e97fb3ab8dd123a9d2ff0e5f562412140b",
+    "e7729fad2f55e9e8b65f4366c311b91a5382774d3e032219cfcfb886eeb73b2f",
+    "e7729fad2f55e9e8b65f4366c311b91a5382774d3e032219cfcfb886eeb73b2f",
+    "e7729fad2f55e9e8b65f4366c311b91a5382774d3e032219cfcfb886eeb73b2f",
+    "e7729fad2f55e9e8b65f4366c311b91a5382774d3e032219cfcfb886eeb73b2f"
+  ],
+  "seed": "14778285812351141326",
+  "raw": {
+    "metrics": [
+      "sm__cycles_elapsed.sum",
+      "sm__cycles_active.sum",
+      "smsp__warps_active.sum",
+      "sm__pipe_tensor_cycles_active.sum",
+      "sm__issue_active.sum",
+      "smsp__warps_eligible.sum"
+    ],
+    "raw": [
+      {
+        "name": "x00_q16_510_4",
+        "counters": [
+          34834450652.0,
+          34238477844.0,
+          348522333197.0,
+          136912099456.0,
+          1086463243.0,
+          10951932608.0
+        ]
+      },
+      {
+        "name": "x01_q16_510_4",
+        "counters": [
+          34945368400.0,
+          34238358760.0,
+          348655716614.0,
+          136912155596.0,
+          1086466166.0,
+          10956158014.0
+        ]
+      },
+      {
+        "name": "x02_q16_510_4",
+        "counters": [
+          34840213244.0,
+          34238197233.0,
+          349114868145.0,
+          136912078252.0,
+          1086462885.5,
+          10970536442.0
+        ]
+      }
+    ],
+    "dropped": 0,
+    "passes": 1,
+    "planned": [
+      "x00_q16_510_4",
+      "x01_q16_510_4",
+      "x02_q16_510_4"
+    ],
+    "ms": [
+      81.0337,
+      82.5259,
+      80.0949
+    ],
+    "manual": true
+  },
+  "derived": [
+    {
+      "active_warps_per_active_sm": 10.179258984145394,
+      "achieved_occupancy": 0.21206789550302904,
+      "elapsed_occupancy": 0.2084396855900263,
+      "raw_qmma_per_elapsed_sm_cycle": 0.1228149145436393
+    },
+    {
+      "active_warps_per_active_sm": 10.183190118953004,
+      "achieved_occupancy": 0.21214979414485424,
+      "elapsed_occupancy": 0.20785761018881307,
+      "raw_qmma_per_elapsed_sm_cycle": 0.12242509596779641
+    },
+    {
+      "active_warps_per_active_sm": 10.196648666084283,
+      "achieved_occupancy": 0.21243018054342253,
+      "elapsed_occupancy": 0.20875952649170587,
+      "raw_qmma_per_elapsed_sm_cycle": 0.1227946008837006
+    }
+  ],
+  "scored": false
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "Historical comparison only. Mixed power levels. No imputation of missing device rate.",
+  "miner_version": "v2.22.7",
+  "seconds": 244489,
+  "windows": 158090,
+  "reports": 4076,
+  "rate_missing": 1,
+  "max_single_tabled_THS": 287.3,
+  "device_W_over_440": 1205,
+  "peak_reported_W": 467,
+  "accepted": {
+    "least": 2530,
+    "most": 2760,
+    "max_THS": 287.729976193115,
+    "meets": false
+  },
+  "including_stale": {
+    "least": 2533,
+    "most": 2766,
+    "max_THS": 288.35547614136095,
+    "meets": false
+  }
+}
