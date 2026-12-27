@@ -1,0 +1,58 @@
+{
+  "structured": [
+    {
+      "index": 0,
+      "wire": "5a3d4163327ee56fca027e622106e07010de310f4d2a1c4bdc1a10a2c409d3a6",
+      "output": "c1888cfb34079c1af73834372060e85bdaff1f59b60f472d2d98919786489ad7",
+      "words": 4177920
+    },
+    {
+      "index": 1,
+      "wire": "13e959489116eee090d5245c6934799ad1a733b3cc8079fbae649dc27824b7c0",
+      "output": "db8ef3cd32f13b9923ad61567ac0f6b718b4f73b8ac237d5a88eb90a64c5616c",
+      "words": 4177920
+    },
+    {
+      "index": 14001,
+      "wire": "cb3ab7fc6fef4013974e6955442e0392bc01fef36bac8a5bec372bebfa0314bc",
+      "output": "536cec7ea451fe0c1ca2dcb5e4627ac75797822ef0b88094bb947a84541bbdfe",
+      "words": 4177920
+    },
+    {
+      "index": 86079,
+      "wire": "e1053e88f613b6543deb5c396ddd2d7cfae804aeccda51366448393e78f224d9",
+      "output": "090a44b4bbf8f9818eba1dd920121f27d7cbd8c63bae78649d3c0cfba5d5bca9",
+      "words": 4177920
+    }
+  ],
+  "unstructured": [
+    {
+      "seed": 2032807,
+      "wire": "6bddf31eaa8bdbb36e9af36d8136548887ecd86f1350557171fdc460b66cc432",
+      "output": "534e7c7e0f34ee96c7251f86b5fadae41b3a30e15e639f2d0f3f759e6ce00422",
+      "words": 4177920,
+      "zeros": 131897
+    },
+    {
+      "seed": 2032811,
+      "wire": "f940a86aab9652a85a7a078982fb1c3e0b23f0cba119013e1eb5a63d661c1674",
+      "output": "d806fcc9f4fb1157471c4410d277310e9445758d65278f5b180ce371c5e3853c",
+      "words": 4177920,
+      "zeros": 131579
+    },
+    {
+      "seed": 2032823,
+      "wire": "b990bbb0edcea46ee3018ee4adc3af9674fc2a66fbf543b6d5b0d3cd1f74f317",
+      "output": "0c06ebbeb2baa1dae757a6d71cf6dde6d3f5dbaa6cc447d1516af4d35d7bff87",
+      "words": 4177920,
+      "zeros": 132456
+    },
+    {
+      "seed": 2032829,
+      "wire": "85366bb8414beb5b617f886eb2d99cd86391969659cb7cb62c938aca28c52167",
+      "output": "b95a74ca1e9bff76fb1f2d71fbaad6b334698ded49209c131918e6adb32be505",
+      "words": 4177920,
+      "zeros": 131588
+    }
+  ]
+}
