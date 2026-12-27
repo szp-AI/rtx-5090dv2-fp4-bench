@@ -2,6 +2,8 @@
 from pathlib import Path
 import json,gzip,random,hashlib,sys,re
 ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT))
+import intervals
 SEEDS=(7157083,8179425,3819463,5697269)
 TAGS=['upstream','r26p4','r26v4','r29ahead','r29both','r32packet','r32map']
 BASE=TAGS[0]
@@ -22,7 +24,8 @@ def integrity():
         check(sha(ROOT/name)==value,'hash '+name)
         names.add(name)
     check({'audit_full.py','test_audit.py','full_trial.py','full.py','reference_full.py',
-           'dense_fresh.py','hot02.json.gz','hot01.json.gz','compiled_local.json','verify_cpu.py'}<=names,'manifest')
+           'dense_fresh.py','hot02.json.gz','hot01.json.gz','compiled_local.json','verify_cpu.py',
+           'intervals.py','aligned_trial.py'}<=names,'manifest')
 def checked_images(doc):
     manifest=load(ROOT/'compiled_local.json')
     check(doc['aliases']==manifest['aliases']=={'u6v':'upstream','u6v_check':'upstream_check'},'alias')
@@ -155,7 +158,8 @@ def replay(doc):
     for w in runs:
         stats.append(window(w,table,t0))
         t0=w['stop_ns']
-    check(doc['samples'][-1][0]>t0/1e6,'monitor duration')
+    coverage=intervals.inspect(doc)
+    endpoints=intervals.diagnostics(doc,TAGS,MAC)
     discarded(load(ROOT/'hot01.json.gz'),doc)
     screen={k:combine([r for r in stats[:28] if r['tag']==k]) for k in TAGS}
     steady=stats[29::2]
@@ -165,7 +169,7 @@ def replay(doc):
         digest_lanes=len(diag)*SIZE,steady_launches=sum(x['launches'] for x in steady),
         steady_selected=sum(x['selected'] for x in steady),all_window_launches=sum(x['launches'] for x in stats),
         all_window_selected=sum(x['selected'] for x in stats),rechecks=len(doc['rechecks']),
-        sample_count=len(doc['samples']))
+        sample_count=len(doc['samples']),observation=coverage,endpoints=endpoints)
 if __name__=='__main__':
     if len(sys.argv)==1:integrity()
     path=ROOT/'hot02.json.gz' if len(sys.argv)==1 else Path(sys.argv[1])
