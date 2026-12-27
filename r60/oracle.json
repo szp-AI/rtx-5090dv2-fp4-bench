@@ -1,0 +1,72 @@
+{
+  "device_run": false,
+  "ownership": [
+    {
+      "blocks": 8160,
+      "copies_per_word": 1,
+      "order": "0132",
+      "warps": 4,
+      "words": 16711680
+    },
+    {
+      "blocks": 4080,
+      "copies_per_word": 1,
+      "order": "0321",
+      "warps": 8,
+      "words": 16711680
+    },
+    {
+      "blocks": 2040,
+      "copies_per_word": 1,
+      "order": "0321",
+      "warps": 16,
+      "words": 16711680
+    }
+  ],
+  "runs": [
+    {
+      "errors": 0,
+      "input_sha256": [
+        "acea8da4ece133b0a4498c060d42b3b7367702448113ea691177691c3b2057ba",
+        "b3a6e5f3e15c974732fbbbdae46004842f426277b6c13981fdf12e54c9c1370a"
+      ],
+      "output_sha256": "fe4074b51792e0361f02e85d840d5b7fb66aff8edbf842e4746d6ceb7f37b9f0",
+      "rounds": 1,
+      "words": 16711680
+    },
+    {
+      "errors": 0,
+      "input_sha256": [
+        "709159e3c2b90e963486d379ae61661f738c22b917be247b2df7320e1d9d9e2a",
+        "cca14bd8985e4224e90be42ac10ff47f8b844bd0465bf7152002fe45d4e8c80f"
+      ],
+      "output_sha256": "96fead65df7a80dc4205215d4960fb299fb47ccc6c7f989230249007a6e2a340",
+      "rounds": 8192,
+      "words": 16711680
+    },
+    {
+      "errors": 0,
+      "input_sha256": [
+        "bd36f895fa86cb45f7df105975a3f4b49cf85215b9a8aebf264d25e0f618af74",
+        "282b63ac0c24f4ec074e2d446ec663f2ad912110afa08454be6714a1f70402f3"
+      ],
+      "output_sha256": "e964e74198288dce56d14142ced3e7dd2b1a1d0763de5b87982be980fdda5d46",
+      "rounds": 8192,
+      "words": 16711680
+    }
+  ],
+  "seeds": [
+    "15001983198954508152",
+    "13436571568955392419",
+    "16265082316276512490",
+    "9528015065248114599",
+    "14711566528028041268",
+    "18087537890235781784",
+    "17163282656749307536",
+    "17898875449757334658",
+    "16517228360954478835",
+    "17172929832496058905",
+    "16717144718054243851",
+    "18340218968779252597"
+  ]
+}

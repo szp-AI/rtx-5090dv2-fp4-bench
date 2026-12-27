@@ -1,0 +1,85 @@
+{
+  "device_run": false,
+  "ownership": [
+    {
+      "blocks": 2040,
+      "copies_per_word": 1,
+      "order": "0132",
+      "warps": 4,
+      "words": 4177920
+    },
+    {
+      "blocks": 1020,
+      "copies_per_word": 1,
+      "order": "0321",
+      "warps": 8,
+      "words": 4177920
+    },
+    {
+      "blocks": 510,
+      "copies_per_word": 1,
+      "order": "0321",
+      "warps": 16,
+      "words": 4177920
+    }
+  ],
+  "samples": [
+    {
+      "errors": 0,
+      "input_sha256": [
+        "0d636e30887b757329165e0a8e824aed096afa6a2252b27aecb0cb8ddecf8376",
+        "16247bed56b29e1405c5f1a27ade85c63ac7f4110a641030c8237f214f8e7d1b"
+      ],
+      "output_sha256": "ea1198924da6a284c21da43b7d75b752ad19b766ccd45b3051448771dd02259f",
+      "rounds": 1,
+      "words": 4177920
+    },
+    {
+      "errors": 0,
+      "input_sha256": [
+        "844718bcea24286dd3ceea3259aa768e8324f871c4d25cec2c745c1ef97b0958",
+        "5cced6763c5b189f5d05aebe3fc2de3776a3f84ed0120daa7c573613a76ac346"
+      ],
+      "output_sha256": "0c010feced2aaa4af507341d0fbf19b990114bf04fa6397aeeabbb7d6244a6c8",
+      "rounds": 32768,
+      "words": 4177920
+    },
+    {
+      "errors": 0,
+      "input_sha256": [
+        "35f038d9dd982d5b45c2cb4bd03d396648c1b1224174c169ff4d2182d1d2cb42",
+        "209977c9a058b2d20f7b54047d156df4cc7f0b55718b90299949d09b88460c3b"
+      ],
+      "output_sha256": "e89b59c9f36bf1f57c49f1d76e9e9deafd3a82e5dc04adecbb8bef6719e7e8e6",
+      "rounds": 32768,
+      "words": 4177920
+    },
+    {
+      "errors": 0,
+      "input_sha256": [
+        "e376d260b48fffa52f392e23b7624071b15aa61df8e7c59a07818b7a7f840c97",
+        "2acb15994c698e73d303aff4a54d60b80b01c97ae4a9fecbb7d53f5a9f40d286"
+      ],
+      "output_sha256": "2847e9155e712fea15d4d09c2777a9c7e8d5b7e208e27e8a0c4f9785be215655",
+      "rounds": 32768,
+      "words": 4177920
+    },
+    {
+      "errors": 0,
+      "input_sha256": [
+        "f4bdb772d7acf29d47c120ff77a1fb46c7ab36a89e0d47f21fed3c6c614ede5d",
+        "9850e6969757403a28e1f8887446a44df264d120d1435e8c36535b2fb85e5b39"
+      ],
+      "output_sha256": "d31b693f143efd5b90aa88925243b8cd286cbfcb338c7998f43b2f8efd6456da",
+      "rounds": 32768,
+      "words": 4177920
+    }
+  ],
+  "seeds": [
+    "15146781892609336542",
+    "11697317304706226193",
+    "12460671737216687443",
+    "17711632367813396496",
+    "12364642624237023213"
+  ]
+}
