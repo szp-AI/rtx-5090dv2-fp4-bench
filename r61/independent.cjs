@@ -1,0 +1,136 @@
+// Rebuild the schedule and independently apply strict integer comparisons.
+'use strict';
+const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
+const zlib=require('node:zlib'),crypto=require('node:crypto');
+const read=k=>fs.readFileSync(path.join(__dirname,k));
+const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+const head=read('host.json'),plan=JSON.parse(head),{seeds,samples}=plan.inputs;
+assert.equal(sha(head),'acccc7ec4e0138df66bd15c7cb79af348130e6718c49d2d26a4e075f40afbd96');
+assert.equal(plan.device_run,false);assert.equal(plan.inputs.device_run,false);
+assert.equal(seeds.length,9);assert.equal(new Set(seeds).size,9);
+assert(seeds.every(s=>typeof s==='string'&&BigInt(s)>=2n**63n&&BigInt(s)<2n**64n));
+assert.equal(new Set(samples.map(x=>x.output_sha256)).size,9);
+const words=510*128*64,ops=BigInt(words)*2n*128n*2n*32768n;
+assert.equal(words,4177920);assert.equal(ops,70093866270720n);
+samples.forEach((r,i)=>{
+  assert.equal(r.words,words);assert.equal(r.errors,0);
+  assert.equal(r.rounds,i===0?1:32768);
+});
+const arms=Object.keys(plan.arms).sort(),keys=['q0'],repeat='q0_repeat';
+for(const w of [4,8,16])for(const u of [32,64,128]){
+  const tag='c'+w+'x'+u;keys.push(tag);
+  const x=plan.arms[tag];
+  assert.deepEqual(x.case,[w,u,w===4?'0132':'0321']);
+  assert.equal(x.grid*x.nt,32*16*510);assert.equal(x.nt,32*w);
+  assert.equal(x.reg,40);assert.equal(x.blocks*x.nt,1536);
+  assert.equal(x.grid,x.blocks*170);
+}
+assert.equal(plan.arms.q0.source,sha(read('q0.cu')));
+assert.deepEqual(arms,keys.sort());
+assert.equal(new Set(arms.map(t=>plan.arms[t].image)).size,10);
+const sorted=(a,k)=>a.slice().sort((s,t)=>sha(k(s)).localeCompare(sha(k(t)),'en'));
+const exp=[];
+arms.forEach(t=>exp.push(['layout',0,0,t,1]));
+arms.slice().reverse().forEach(t=>exp.push(['warm',1,0,t,1]));
+function pair(phase,n,ts){
+  for(let side=0;side<=1;side++)
+    for(const t of (side?[...ts].reverse():ts))exp.push([phase,n,side,t,4]);
+}
+for(const i of [1,2])pair('screen',i,sorted([...arms,repeat],t=>seeds[i]+'|'+t));
+const hp=sorted([3,4,5,6,7,8],i=>seeds[i]);
+const trio=['pick','q0',repeat];
+let j=0;
+for(const a of trio)for(const b of trio)for(const c of trio)
+  if(new Set([a,b,c]).size===3)pair('holdout',hp[j++],[a,b,c]);
+assert.deepEqual(plan.schedule,exp);
+const launches=exp.reduce((v,x)=>v+x[4],0);
+assert.equal(launches,340);assert.equal(words*launches,1420492800);
+function near(actual,v){
+  assert(Number.isFinite(actual)&&Math.abs(actual-v)<=Math.max(1,Math.abs(v))*1e-13);
+}
+function replay(d){
+  assert(d.complete===true&&d.seen===true&&d.final_check===true&&d.after_release===true);
+  assert.equal(d.input_contract,sha(head));
+  for(const file of ['protocol.py','preflight.py','observer.py','device.py'])
+    assert.equal(d.code[file],sha(read(file)));
+  assert.equal(d.rows.length,exp.length);
+  const a={};
+  for(const [i,x] of d.rows.entries()){
+    const [mode,index,side,t,count]=exp[i];
+    if(mode==='screen'&&t!=='q0'&&t!==repeat){
+      const v=(a[t]??=[0,0]);v[side]+=x.wall_ns
+    }
+    assert.deepEqual([x.phase,x.index,x.side,x.tag,x.count],[mode,index,side,t==='pick'?d.winner:t,count]);
+    assert.equal(x.words,count*words);assert.equal(x.errors,0);assert.equal(x.boundaries,true);
+    assert.equal(x.end_ns-x.begin_ns,x.wall_ns);
+    assert(x.include_start<=(x.begin_ns)&&x.end_ns<x.checked_ns);
+    assert(i===0||d.rows[i-1].checked_ns<=x.include_start);
+    assert([x.wall_ns,x.event_ns].every(n=>Number.isSafeInteger(n)&&n>0));
+    assert(x.wall_ns<1400000000&&x.event_ns<1200000000);
+  }
+  const worst=t=>Math.max(...a[t]),combined=t=>a[t][0]+a[t][1];
+  const picked=Object.keys(a).sort((i,j)=>worst(i)-worst(j)||combined(i)-combined(j)||(i<j?-1:i>j?1:0))[0];
+  assert.equal(d.winner,picked);
+  const q=d.summary,held=[],initial=[],ratios=[];
+  assert.equal(q.selected,picked);assert.equal(q.qualification,false);
+  assert.equal(q.launches,340);assert.equal(q.words,1420492800);
+  for(const phase of ['screen','holdout'])for(const timer of ['wall_ns','event_ns']){
+    const tests=q.scores[phase][timer];assert.equal(tests.length,3);
+    for(const [i,side] of [0,1,null].entries()){
+      const z=tests[i];assert.equal(z.side,side);
+      const T={},C={};
+      for(const row of d.rows)if(row.phase===phase&&(side===null||row.side===side)){
+        const k=row.tag;
+        T[k]=(T[k]||0n)+BigInt(row[timer]);C[k]=(C[k]||0n)+BigInt(row.count);
+      }
+      const fields=Object.keys(T).sort();
+      assert.deepEqual(fields,phase==='screen'?[...arms,repeat].sort():[picked,'q0',repeat].sort());
+      assert.deepEqual(Object.keys(z.rate).sort(),fields);
+      const n=BigInt((phase==='screen'?8:24)*(side===null?2:1));
+      const absolute=t=>n*ops*100n>231178n*1000n*T[t];
+      const faster=(t,ref)=>25000n*T[ref]>25561n*T[t];
+      const signals=[];
+      for(const t of fields){
+        assert.equal(C[t],n);
+        near(z.rate[t],Number(ops*n)/Number(1000n*T[t]));
+        if(t!==repeat&&t!=='q0'&&(absolute(t)||faster(t,'q0')))signals.push(t);
+      }
+      assert.deepEqual(z.signals,signals);
+      assert.equal(z.over_baseline,faster(picked,'q0'));
+      assert.equal(z.over_both,faster(picked,'q0')&&faster(picked,repeat));
+      assert.equal(z.over_absolute,absolute(picked));
+      assert.equal(z.over_fine,n*ops*10000n>23117824n*1000n*T[picked]);
+      assert.equal(z.reaches_target,n*ops>=3352n*1000n*T[picked]);
+      near(z.picked_ratio,Number(T.q0)/Number(T[picked]));
+      near(z.repeat_ratio,Number(T.q0)/Number(T[repeat]));
+      if(phase==='screen')initial.push(signals.length>0);
+      else if(side!==null){held.push(z);ratios.push(Math.abs(z.repeat_ratio-1))}
+    }
+  }
+  assert.equal(q.heldout_signal,held.some(x=>x.signals.length>0));
+  assert.equal(q.both_directions,held.every(x=>x.signals.length>0));
+  assert.equal(q.target_all,held.every(x=>x.reaches_target));
+  assert.equal(q.screen_signal,initial.some(Boolean));
+  near(q.A_A_max_ratio_deviation,Math.max(...ratios));
+  const m=d.samples;
+  assert(m.length>=15&&m[12].sample_ns<d.rows[0].include_start);
+  assert(m.at(-2).start_ns>d.rows.at(-1).checked_ns&&d.end_ns>m.at(-1).sample_ns);
+  for(const [i,s] of m.entries()){
+    assert.equal(s.limit,400);assert.equal(s.enforced,400);
+    assert(s.external<35&&s.compute<0.5&&s.C<63&&(s.flags&232)===0);
+    if(i<12)assert(s.C<60&&s.util<25&&s.W<170);
+    if(i>=4)assert(m.slice(i-4,i+1).some(y=>y.external<15));
+    assert(s.start_ns<=s.e0_ns&&s.e0_ns<=s.e1_ns&&s.e1_ns<=s.sample_ns);
+    if(i)assert(m[i-1].sample_ns<s.start_ns&&s.delta_mJ>=m[i-1].delta_mJ);
+  }
+  return {selected:picked,both:q.both_directions,target_all:q.target_all,qualification:false}
+}
+if(require.main===module){
+  if(process.argv.length===2)console.log('Plan only. 10 images, 100 batches, 340 launches, 1420492800 output words.');
+  else{
+    assert.equal(process.argv.length,3);
+    const outcome=replay(JSON.parse(zlib.gunzipSync(fs.readFileSync(process.argv[2]))));
+    console.log(JSON.stringify(outcome))
+  }
+}
+module.exports={replay};
