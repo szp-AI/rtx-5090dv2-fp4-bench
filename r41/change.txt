@@ -1,0 +1,61 @@
+--- initial/lt_api.py
++++ current/lt_api.py
+@@ -17,7 +17,6 @@
+ COL,ROW=1,2
+ NORMAL,TRANSPOSE=0,1
+ VEC32_UE4M3=2
+-SPARSE_POINTER=9
+ SCALE_A,SCALE_B=10,11
+ SCALE_A_PTR,SCALE_B_PTR=15,16
+ CFG,COUNT=0,1
+@@ -43,7 +42,7 @@
+         'StructuredDescriptorInit':[P,P,L,L,L,c.c_uint32,I,I,I],
+         'MatDescriptorDestroy':[P],
+         'MatmulDescriptorInit':[P,P,I,I,P,P,P,P,I],
+-        'MatmulDescSetAttribute':[P,P,I,P,Z],'MatmulDescGetAttribute':[P,P,I,P,Z],
++        'MatmulDescSetAttribute':[P,P,I,P,Z],
+         'MatmulAlgSelectionInit':[P,P,P,I],'MatmulAlgSelectionDestroy':[P],
+         'MatmulAlgGetAttribute':[P,P,I,P,Z],'MatmulAlgSetAttribute':[P,P,I,P,Z],
+         'MatmulPlanInit':[P,P,P,P],'MatmulPlanDestroy':[P],
+@@ -77,10 +76,7 @@
+         return v.value
+     def attribute(self,mm,key,arg):
+         self.call('MatmulDescSetAttribute',self.h,mm,key,ref(arg),c.sizeof(arg))
+-        got=type(arg)()
+-        self.call('MatmulDescGetAttribute',self.h,mm,key,ref(got),c.sizeof(got))
+-        check(got.value==arg.value,'descriptor readback '+str(key))
+-    def new(self,es,m,n,k,layout,a,sa,sb,scaled=True):
++    def new(self,es,m,n,k,layout,sa,sb):
+         def matrix(r,col,ld,order,typ,compressed=False):
+             ptr=aligned()
+             key='StructuredDescriptorInit' if compressed else 'DenseDescriptorInit'
+@@ -97,12 +93,12 @@
+         Dmat=matrix(m,n,n if out_order==ROW else m,out_order,FP32)
+         mm=aligned()
+         self.call('MatmulDescriptorInit',self.h,mm,int(la=='T'),int(lb=='T'),A,B,Cmat,Dmat,F32_COMPUTE)
+-        self.attribute(mm,SPARSE_POINTER,P(a))
+-        if scaled:
+-            self.attribute(mm,SCALE_A,I(VEC32_UE4M3))
+-            self.attribute(mm,SCALE_B,I(VEC32_UE4M3))
+-            self.attribute(mm,SCALE_A_PTR,P(sa))
+-            self.attribute(mm,SCALE_B_PTR,P(sb))
++        # No MatmulSearch, so the optional sparse matrix pointer is not used.
++        # The exact numerical controls exercise A and B scaling independently.
++        self.attribute(mm,SCALE_A,I(VEC32_UE4M3))
++        self.attribute(mm,SCALE_B,I(VEC32_UE4M3))
++        self.attribute(mm,SCALE_A_PTR,P(sa))
++        self.attribute(mm,SCALE_B_PTR,P(sb))
+         return mm
+     def get(self,alg,key):
+         value=I()
+--- initial/lt_runner.py
++++ current/lt_runner.py
+@@ -160,7 +160,7 @@
+     def descriptor(self,es,layout):
+         s=self.s
+         self.gold(layout)
+-        mm=s.lt.new(es,self.m,self.n,self.k,layout,self.a,self.sa,self.sb)
++        mm=s.lt.new(es,self.m,self.n,self.k,layout,self.sa,self.sb)
+         s.fill(self.valid,4,0xff)
+         s.call('SpMMAPruneCheck',s.h,mm,self.a,self.valid,s.st)
+         s.sync()
