@@ -44,7 +44,7 @@ class Monitor:
         need(self.dll.nvmlDeviceGetHandleByIndex_v2(0,c.byref(self.h))==0,'monitor')
         self.poll=eng.reader(es);self.old=set();self.external=None
         self.t0=clock();self.last=None
-        doc.update(samples=[],rechecks=[],seen=False,final_check=False,after_release=False)
+        doc.update(samples=[],checkpoints=[],rechecks=[],seen=False,final_check=False,after_release=False)
     def clients(self,kind):
         clients=(Client*512)();n=c.c_uint(512)
         f=getattr(self.dll,'nvmlDeviceGet'+kind+'RunningProcesses_v3')
@@ -71,7 +71,9 @@ class Monitor:
         return z
     def guard(self,force=False):
         a=clock()-self.t0
-        if not force and self.last is not None and a-self.last<205_000_000:return
+        if not force and self.last is not None and a-self.last<205_000_000:
+            self.doc['checkpoints'].append([a,-1])
+            return
         mixed=self.census()
         values=self.poll()
         bad,total,work=classify(values,self.old)
@@ -99,6 +101,7 @@ class Monitor:
         need(not samples or (a>samples[-1]['sample_ns'] and z['delta_mJ']>=samples[-1]['delta_mJ']),'order')
         samples.append(z)
         need(len(samples)<5 or min(s['external'] for s in samples[-5:])<15,'persistent external load')
+        self.doc['checkpoints'].append([a,len(samples)-1])
         self.last=a
         return z
     def ready(self):

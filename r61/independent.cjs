@@ -123,7 +123,52 @@ function replay(d){
     assert(s.start_ns<=s.e0_ns&&s.e0_ns<=s.e1_ns&&s.e1_ns<=s.sample_ns);
     if(i)assert(m[i-1].sample_ns<s.start_ns&&s.delta_mJ>=m[i-1].delta_mJ);
   }
-  return {selected:picked,both:q.both_directions,target_all:q.target_all,qualification:false}
+  // Replay every guard, including the no-read decisions. The trial has 12
+  // idle checks, one post-upload, 2 per batch and 2 final forced checks.
+  assert.equal(d.checkpoints.length,215);
+  const active={layout:0,warm:0,screen:0,holdout:0};
+  let cur=0,prev=0;
+  for(const [i,point] of d.checkpoints.entries()){
+    assert.equal(point.length,2);
+    const [start,id]=point;
+    assert(Number.isSafeInteger(start)&&start>=prev);
+    const live=i>=13&&i<213;
+    const take=!live||(start-m[cur-1].start_ns>=205000000);
+    assert.equal(id,take?cur:-1);
+    if(take)assert.equal(start,m[cur].start_ns);
+    prev=take?m[cur++].sample_ns:start;
+    if(live){
+      const batch=d.rows[Math.floor((i-13)/2)];
+      if(i%2===1)assert(batch.include_start<=start&&prev<=batch.begin_ns);
+      else assert(batch.end_ns<=start&&prev<=batch.checked_ns);
+      if(take)active[batch.phase]++;
+    }
+  }
+  assert.equal(cur,m.length);assert(active.screen>0&&active.holdout>0);
+  assert(m[11].start_ns>=11900000000);
+  for(let k=1;k<12;k++)assert(m[k].start_ns-m[k-1].sample_ns>=990000000);
+  let lastCheck=0;
+  for(const [id,delay,missing] of d.rechecks){
+    assert(id>lastCheck&&id<m.length&&missing>0&&delay>=88000000&&delay<350000000);
+    assert(m[id].e0_ns>=m[id].start_ns+delay);lastCheck=id
+  }
+  const positions={};
+  for(const side of [0,1])for(let position=1;position<=3;position++){
+    const compare={};
+    const h=d.rows.filter(x=>x.phase==='holdout'&&x.side===side).filter((x,i)=>i%3===position-1);
+    assert.equal(new Set(h.map(x=>x.index)).size,6);
+    for(const timer of ['wall_ns','event_ns']){
+      const at=t=>{
+        const list=h.filter(r=>r.tag===t);
+        assert.equal(list.length,2);return list[0][timer]+list[1][timer]
+      };
+      const base=at('q0'),copy=at(repeat),test=at(picked);
+      compare[timer]={picked_ratio:base/test,repeat_ratio:base/copy,above_both:test<Math.min(base,copy),
+        relative_line:BigInt(test)*25561n<BigInt(base)*25000n};
+    }
+    positions[side+'-'+position]=compare;
+  }
+  return {selected:picked,both:q.both_directions,target_all:q.target_all,qualification:false,positions,active}
 }
 if(require.main===module){
   if(process.argv.length===2)console.log('Plan only. 10 images, 100 batches, 340 launches, 1420492800 output words.');

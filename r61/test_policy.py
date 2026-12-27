@@ -18,17 +18,28 @@ class Script:
             wall_ns=elapsed,event_ns=elapsed-100)
 def synthetic(plan,ns):
     m=[]
-    for i in range(1,36):
-        t=i*10**9
-        m.append(dict(start_ns=t,e0_ns=t,e1_ns=t+100,sample_ns=t+500,C=49,W=70 if i<13 else 399,
-            util=0 if i<13 else 100,clock=2800,flags=0,limit=400,enforced=400,external=0,compute=0,
-            new_mixed=0,delta_mJ=(i-1)*399000))
+    cp=[]
+    def checkpoint(t,force=False):
+        if not force and t-m[-1]['start_ns']<205_000_000:
+            cp.append([t,-1]);return
+        cp.append([t,len(m)])
+        idle=len(m)<12
+        m.append(dict(start_ns=t,e0_ns=t,e1_ns=t+100,sample_ns=t+500,C=49,W=70 if idle else 399,
+            util=0 if idle else 100,clock=2800,flags=0,limit=400,enforced=400,external=0,compute=0,
+            new_mixed=0,delta_mJ=(t-10**9)*399//10**6))
+    for i in range(1,14):checkpoint(i*10**9,True)
     doc=dict(complete=True,seen=True,final_check=True,after_release=True,end_ns=36*10**9,rechecks=[],
         device_capacity={k:x['blocks'] for k,x in plan['arms'].items()},rows=[],samples=m,
         input_contract=p.RECEIPT,code={k:p.sha((root/k).read_bytes()) for k in
         ['protocol.py','preflight.py','observer.py','device.py']})
     with contextlib.redirect_stdout(io.StringIO()):
         dv.protocol(plan,Script(ns),doc)
+    for row in doc['rows']:
+        checkpoint(row['include_start']+5_000)
+        checkpoint(row['end_ns']+10_000)
+    checkpoint(34*10**9,True)
+    checkpoint(35*10**9,True)
+    doc['checkpoints']=cp
     return doc
 def invalid(fn,*args):
     try:fn(*args)
@@ -68,10 +79,34 @@ def damaged(plan,doc):
     d=copy.deepcopy(doc);del d['samples'][-3:]
     n+=invalid(r.validate,plan,d)
     d=copy.deepcopy(doc)
-    t=d['samples'][21]
-    t['start_ns']-=91_000_000;d['rechecks']=[[21,90_000_000,1]]
+    t=d['samples'][-1]
+    for field in ['e0_ns','e1_ns','sample_ns']:t[field]+=91_000_000
+    d['rechecks']=[[len(d['samples'])-1,90_000_000,1]]
     need(r.validate(plan,d)['coverage']['rechecks']==1,'valid recheck')
+    d=copy.deepcopy(doc)
+    d['samples']=d['samples'][:13]+d['samples'][-2:]
+    n+=invalid(r.validate,plan,d)
+    for i in range(len(doc['checkpoints'])):
+        change('checkpoints',i,[-1,-1])
+        change('checkpoints',i,0,doc['checkpoints'][i][0]+2_000_000)
+        change('checkpoints',i,1,-2)
+    for i in range(len(doc['samples'])):
+        d=copy.deepcopy(doc)
+        del d['samples'][i]
+        n+=invalid(r.validate,plan,d)
     return n
+def position_artifact(plan):
+    # Artificially favour only the sixth slot of eleven-way screening.
+    def bias(mode,i,side,t):
+        if mode!='screen':return 31_000_000
+        row=[s[3] for s in plan['schedule'] if s[:3]==[mode,i,side]]
+        return 30_000_000 if row.index(t)==5 else 31_000_000
+    test=synthetic(plan,bias)
+    result=r.validate(plan,test)
+    q=result['result']
+    need(q['selected']=='c8x128' and q['screen_signal'] and not q['heldout_signal'],'position test')
+    need(all(z['picked_ratio']==31/30 and z['repeat_ratio']==1 for z in q['scores']['screen']['wall_ns']),'sixth slot')
+    need(all(z['picked_ratio']==z['repeat_ratio']==1 for v in result['positions'].values() for z in v.values()),'no advantage')
 def engines():
     bad=0xc0000bba
     old={'copy'}
@@ -84,6 +119,35 @@ def engines():
            ({**first,'gfx':(bad+1,0)},old),({'copy':(0,-1)},old),({'copy':(1,math.nan)},old),
            ({'copy':(0,35)},old),({'compute':(0,.5)},old)]
     return sum(invalid(ob.classify,a,b) for a,b in cases)
+def live_decisions():
+    # Exercise the actual Monitor.guard boundary without loading a driver.
+    m=object.__new__(ob.Monitor)
+    m.t0=0;m.old=set();m.last=None;m.doc=dict(samples=[],rechecks=[],checkpoints=[])
+    m.census=lambda:0
+    m.power=lambda:dict(W=75,limit=400,enforced=400,C=50,util=0,clock=2800,flags=0)
+    m.value=lambda name,kind:700
+    ordinary={'copy':(0,.1)}
+    extra={**ordinary,'render':(0xc0000bba,0)}
+    calls=iter([ordinary,ordinary,extra,ordinary,ordinary])
+    m.poll=lambda:next(calls)
+    t=[1_000_000_000]
+    def now():
+        t[0]+=100
+        return t[0]
+    def wait(s):t[0]+=round(s*10**9)
+    patch=unittest.mock.patch
+    with patch.object(ob,'clock',now),patch.object(ob,'sleep',wait):
+        m.guard(True);a=m.last
+        t[0]=a+205_000_000-101
+        m.guard()
+        t[0]=a+205_000_000-100
+        m.guard()
+        t[0]=m.last+205_000_000
+        m.guard()
+        m.guard(True)
+    need([x[1] for x in m.doc['checkpoints']]==[0,-1,1,2,3] and
+         m.doc['checkpoints'][2][0]-a==205_000_000 and len(m.doc['samples'])==4 and
+         m.doc['rechecks']==[[2,90_000_100,1]],'actual guard threshold')
 def faults(plan):
     seq=[]
     class Watch:
@@ -129,7 +193,7 @@ def main():
     # A single extraordinary side cannot overrule a poor opposite direction.
     t=synthetic(plan,lambda a,b,s,t:(24_000_000,32_000_000)[s] if t==best else 31_000_000)
     need(r.validate(plan,t)['result']['selected']!=best,'minimax')
-    faults(plan)
+    faults(plan);position_artifact(plan);live_decisions()
     print(json.dumps(dict(mock_only=True,device_run=False,rejected=corrupt,engine_refusals=engines(),
-        decisions=8,guards_on_failure=2,abi=True)))
+        decisions=8,guards_on_failure=2,checkpoint_count=215,seat_control=True,abi=True)))
 if __name__=='__main__':main()

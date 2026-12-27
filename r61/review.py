@@ -18,6 +18,50 @@ def frozen():
         need(q['errors']==0 and q['rounds']==(p.FULL if i else 1) and q['words']==p.WORDS,'host output')
     need(len({t[1] for t in doc['schedule'] if t[0]=='holdout'})==6,'holdout')
     return doc
+def checkpoints(d,rows):
+    cp=d['checkpoints'];m=d['samples']
+    need(len(cp)==13+2*len(rows)+2,'checkpoint count')
+    stamp=-1;prior=-1;cursor=0
+    by_phase={k:0 for k in ['layout','warm','screen','holdout']}
+    for i,(a,idx) in enumerate(cp):
+        need(type(a) is type(idx) is int and a>=prior,'checkpoint time')
+        forced=i<13 or i>=13+2*len(rows)
+        due=forced or a-stamp>=205_000_000
+        need(idx==(cursor if due else -1),'checkpoint decision')
+        exit_ns=a
+        if due:
+            need(cursor<len(m) and m[cursor]['start_ns']==a,'missing sample')
+            exit_ns=m[cursor]['sample_ns']
+            cursor+=1
+            stamp=a
+        if not forced:
+            batch,post=divmod(i-13,2)
+            r=rows[batch]
+            left,right=(r['end_ns'],r['checked_ns']) if post else (r['include_start'],r['begin_ns'])
+            need(left<=a<=exit_ns<=right,'checkpoint position')
+            by_phase[r['phase']]+=int(due)
+        prior=exit_ns
+    need(cursor==len(m) and by_phase['screen'] and by_phase['holdout'],'active coverage')
+    return by_phase
+def positions(rows,pick):
+    expected={pick,'q0','q0_repeat'}
+    subset=[x for x in rows if x['phase']=='holdout']
+    groups={}
+    for side in [0,1]:
+        target=[v for v in subset if v['side']==side]
+        for t in range(3):
+            chunk=target[t::3]
+            need(len(chunk)==len({v['index'] for v in chunk})==6,'placement')
+            parts={k:[v for v in chunk if v['tag']==k] for k in expected}
+            need(all(len(v)==2 for v in parts.values()),'balance')
+            record={}
+            for clock in p.TIMERS:
+                rates={k:p.speed(v,clock) for k,v in parts.items()}
+                z=rates[pick];q=rates['q0'];dup=rates['q0_repeat']
+                record[clock]=dict(picked_ratio=float(z/q),repeat_ratio=float(dup/q),
+                    above_both=z>max(q,dup),relative_line=z>q*p.Fraction(25561,25000))
+            groups[str(side)+'-'+str(t+1)]=record
+    return groups
 def meter(d,rows):
     m=d['samples']
     need(len(m)>=15 and d['final_check'] is d['after_release'] is d['seen'] is True,'monitor coverage')
@@ -45,13 +89,14 @@ def meter(d,rows):
     j=min(j for j,x in enumerate(m) if x['start_ns']>=stop)
     a,b=m[i],m[j]
     w=(b['delta_mJ']-a['delta_mJ'])*2_000_000/(b['e1_ns']+b['e0_ns']-a['e1_ns']-a['e0_ns'])
-    return dict(samples=len(m),max_gap_ns=max(y['start_ns']-x['start_ns'] for x,y in zip(m,m[1:])),
+    readings=checkpoints(d,rows)
+    return dict(samples=len(m),checkpoints=len(d['checkpoints']),active=readings,max_gap_ns=max(y['start_ns']-x['start_ns'] for x,y in zip(m,m[1:])),
                 above_threshold=sum(r['W']>400 for r in m),peak_software=max(r['W'] for r in m),
                 peak_temp=max(r['C'] for r in m),max_compute=max(r['compute'] for r in m),
                 max_external=max(r['external'] for r in m),max_new_mixed=max(r['new_mixed'] for r in m),rechecks=len(d['rechecks']),
                 bracket=[i,j],bracket_W=w,power_certified=False)
 def validate(plan,doc):
-    need(set(doc)==set('complete input_contract rows code device_capacity samples rechecks seen final_check after_release winner end_ns summary'.split()),'record columns')
+    need(set(doc)==set('complete input_contract rows code device_capacity samples checkpoints rechecks seen final_check after_release winner end_ns summary'.split()),'record columns')
     need(doc['complete'] is True and 'exception_type' not in doc and doc['input_contract']==p.RECEIPT,'status')
     need(doc['code']=={k:sha((root/k).read_bytes()) for k in ['protocol.py','preflight.py','observer.py','device.py']},'executables')
     arms=plan['arms'];rows=doc['rows'];caps=doc['device_capacity']
@@ -78,7 +123,7 @@ def validate(plan,doc):
     need(doc['summary']==z and z['words']==1420492800 and z['launches']==340,'totals')
     timing={k:dict(launches=n,timed_ns=t,batch_ns=b,
         clock_TOPS=n*p.OPS/(1000*t),including_checks_TOPS=n*p.OPS/(1000*b)) for k,(n,t,b) in times.items()}
-    return dict(result=z,timing=timing,coverage=meter(doc,rows),
+    return dict(result=z,timing=timing,coverage=meter(doc,rows),positions=positions(rows,pick),
             resident={k:v*arms[k]['nt']//32 for k,v in caps.items()})
 if __name__=='__main__':
     plan=frozen()
