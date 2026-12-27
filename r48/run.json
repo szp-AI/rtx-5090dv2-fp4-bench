@@ -1,0 +1,23 @@
+{
+  "context": "00eea9deec52b5ea4a66b44bfc3169c7f367ddbcf59c28db45872b4971dd3d70",
+  "due_ns": 1800000000000,
+  "elapsed_ns": 1800020956200,
+  "evidence": {
+    "columns": "ee865356bbb39c9da3f1b447d4d1cea8aec1cd7fb2db1f140d078aaa364a6e83",
+    "finals": "455721065f74a05b97717ea3b31933ef24511658d2a957343bd799dd107bd162",
+    "receipts": "354770b6fd97d988d723a0871ee9215abb03ce71d3f75f21a6c2cce43016119d"
+  },
+  "exits": {
+    "alive": 0,
+    "checked_ns": 1800020956200,
+    "closed_ns": 1800020953200,
+    "drained_ns": 1800020708200,
+    "requested_ns": 1800020731700,
+    "workers": 7
+  },
+  "manifest": "203ce0fc272e8e6a0c151e474b7b9dfb4615efc5035d41ee920fa1122dfcc88d",
+  "margin_ns": 2912709,
+  "postfinish_ns": 20956200,
+  "process_ns": 3685859375000,
+  "verified": 86080
+}
