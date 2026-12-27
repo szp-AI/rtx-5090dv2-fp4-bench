@@ -1,0 +1,20 @@
+[
+  {
+    "n": 246,
+    "unique": 244,
+    "exact": [],
+    "mentions_tensor": 5
+  },
+  {
+    "n": 205,
+    "unique": 205,
+    "exact": [],
+    "mentions_tensor": 1
+  },
+  {
+    "n": 367,
+    "unique": 367,
+    "exact": [],
+    "mentions_tensor": 3
+  }
+]
