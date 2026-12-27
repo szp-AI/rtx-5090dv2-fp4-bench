@@ -1,0 +1,26 @@
+{
+  "context": "3a0a0ad36999204ff3737f178c21322959b91e630e393f0fd200cdfda25e7b41",
+  "elapsed_ns": 1798176048500,
+  "endpoints": {
+    "alive": 0,
+    "checked_ns": 1798176048500,
+    "closed_ns": 1798176042400,
+    "drained_ns": 1798175853100,
+    "elapsed_definition": "all six worker exits checked before serialization",
+    "policy": "fanout",
+    "requested_ns": 1798175874700,
+    "workers": 6
+  },
+  "evidence": {
+    "columns": "e6c5e18e49df517c97b2f2352f06e773e59c864bfb11127cf3da15b4167da181",
+    "finals": "535c07597e6b763e752e09496028a4a6c0df4b2ecf15911d5a19b1cfdbed230e",
+    "receipts": "ce1707655dd0951dbc3e6804d664af2439cf84e66c02b227e9fe2aeca39eebff"
+  },
+  "file": "complete",
+  "last_ns": 1798175826300,
+  "late": 267,
+  "lock": "865a4114b16e1443b6bd891a865e4e50a35a75001b77541a787248ecff3a00fc",
+  "over": 259,
+  "process_ns": 3774765625000,
+  "source": "fab8e1b365bf0d785b137e15ff80d35ae8f42cd4d4a657da0833d0e6e57e701a"
+}

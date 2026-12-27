@@ -1,0 +1,10 @@
+{
+  "context": "3a0a0ad36999204ff3737f178c21322959b91e630e393f0fd200cdfda25e7b41",
+  "elapsed_ns": 920175383100,
+  "manifest": "865a4114b16e1443b6bd891a865e4e50a35a75001b77541a787248ecff3a00fc",
+  "plan": "ba0035f8073247562997a3ed30b3013240b78885b8a02fa9108ce1ad2a997861",
+  "precommitted_local_only": true,
+  "size": 5853440,
+  "unique_inputs": 86080,
+  "unique_outputs": 86080
+}

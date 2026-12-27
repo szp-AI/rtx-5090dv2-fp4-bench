@@ -1,0 +1,21 @@
+{
+  "device_pass": null,
+  "external_reviewer": false,
+  "framing_source": "f1146da6103b4c4afc4b8a5003c54c608706f97ea20e3fe1273aa3715eafed17",
+  "group": 16,
+  "host_source": "c5bede4370c45e90ae1189a574153ed7ad7069eb44a7dd57dc71b43271f40e1b",
+  "id": "04d038b807080a715767ed3b25bb178fd7617c72f9dab4061d9dab6c32df784e",
+  "input_bytes": 12552120,
+  "mode": "raw complete shot readers",
+  "model_delay_ns": 12000000,
+  "native_binary": "1b4214aca1e79f047a7e7725a399f0b9aed6df1ea831e1b24766d1bedd6a54f0",
+  "native_source": "dc976d13db1e333ba7ba6e00bd2673f94f360c93a80032ce00aca626dcc1207c",
+  "nonce": 32252669,
+  "period_ns": 20889600,
+  "preseal_source": "a7cd325883e4430f7af54fcd38fabe5bd6171ec7add08548f6d13e7e164314ef",
+  "scope": "synthetic-host-replay/1",
+  "seed": 1240129985,
+  "shots": 86080,
+  "wire": "R36 sparse FP4 three-plane panels then LE descriptors",
+  "words": 4177920
+}
