@@ -44,6 +44,9 @@ class Replay(unittest.TestCase):
             self.assertGreater(r['steady']['upstream'][metric],r['steady']['r29both'][metric])
     def test_clock_wrapper(self):
         z=Stamp();rows=[]
+        # A no-work simulated callback may take less than a real clock tick.
+        # Exercise acceptance on a fixed sequence, never add time to a real sample.
+        z.now=iter(range(0,2000000,10000)).__next__
         def simulated(force):
             if not force:return None
             rows.append([0,{}])
@@ -73,6 +76,26 @@ class Replay(unittest.TestCase):
             if key=='overlap':trace['spans'][-1][0]=trace['spans'][-2][0]
             trace['receipt']=t.trace_hash(c,trace)
             with self.assertRaises(ValueError):t.inspect(c)
+    def test_guard_rejects_no_forward_progress(self):
+        for pair in ([100,100],[100,99]):
+            z=Stamp();rows=[]
+            z.now=iter(pair).__next__
+            def simulated(force):
+                rows.append([0,{}])
+                return {}
+            with self.assertRaisesRegex(ValueError,'guard capture'):
+                z.call(rows,simulated,True)
+            self.assertFalse(z.trace['spans'])
+    def test_guard_rejects_missing_and_duplicate_samples(self):
+        for n,value in [(0,{}),(1,None),(2,{})]:
+            z=Stamp();rows=[]
+            z.now=iter([100,200]).__next__
+            def simulated(force):
+                rows.extend([[0,{}] for _ in range(n)])
+                return value
+            with self.assertRaises(ValueError):
+                z.call(rows,simulated,True)
+            self.assertFalse(z.trace['spans'])
 def mutation(path,value):
     def test(self):
         doc=copy.deepcopy(GOOD);p=doc
