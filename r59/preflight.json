@@ -1,0 +1,46 @@
+[
+  {
+    "check": {
+      "compiled": 17,
+      "device_run": false,
+      "elapsed_measurement": false,
+      "host_configs": [
+        "HOST T 2424",
+        "HOST R 2472",
+        "HOST M 2472",
+        "HOST B 2472",
+        "HOST X 2472",
+        "HOST S 2472",
+        "HOST D 2472"
+      ],
+      "input_bytes_same": true,
+      "source_files": 38
+    },
+    "files": 55,
+    "helper": "c25cfdaef50dd9ab09154fc9fdb043c949699497debcaf1807f7c08c99c9c6f9",
+    "list_sha256": "731fc3684f88da104a0f771268ac240cd4ccebd5f82a79de92b27d8ab176a23a",
+    "source": "d8bec627d1a8b796e13dce4bda5fe8e45094c4005df1f56372c2ee5550f2b52e"
+  },
+  {
+    "check": {
+      "compiled": 17,
+      "device_run": false,
+      "elapsed_measurement": false,
+      "host_configs": [
+        "HOST T 2424",
+        "HOST R 2472",
+        "HOST M 2472",
+        "HOST B 2472",
+        "HOST X 2472",
+        "HOST S 2472",
+        "HOST D 2472"
+      ],
+      "input_bytes_same": true,
+      "source_files": 38
+    },
+    "files": 55,
+    "helper": "c25cfdaef50dd9ab09154fc9fdb043c949699497debcaf1807f7c08c99c9c6f9",
+    "list_sha256": "731fc3684f88da104a0f771268ac240cd4ccebd5f82a79de92b27d8ab176a23a",
+    "source": "c25cfdaef50dd9ab09154fc9fdb043c949699497debcaf1807f7c08c99c9c6f9"
+  }
+]
