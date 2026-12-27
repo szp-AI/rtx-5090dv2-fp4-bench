@@ -19,7 +19,9 @@ python -I -B r59/test_prepare.py
 node --permission --allow-fs-read=. r59/independent.cjs
 ```
 
-Python 的默认辅助文件是仓库根目录的原件，可用 `--helper FILE` 指定另一份原件。只有显式使用 `--stage NEW_DIR` 才会写入新目录，父目录须存在。禁止使用现有目录。将两个 Python 命令的文件名前缀换成实际存放目录即可使用同结构的离线包。
+三个入口默认读取与 `r59` 目录同级的 `k780_pm_bounded.py`。公开仓库中它位于仓库根目录。离线包中它位于 `release` 内，执行命令时为三个脚本的路径加上 `release/` 前缀即可。只有显式使用 `--stage NEW_DIR` 才会写入新目录，父目录须存在。禁止使用现有目录。
+
+此前版本的默认路径误指向上一级目录。使用旧版本或自备原件时，可给两个 Python 命令各追加 `--helper ./k780_pm_bounded.py`，给 Node 命令追加 `./k780_pm_bounded.py`。这些参数以当前工作目录为准。三个入口仍严格核对文件摘要。
 
 ## 本地可选的完整主机预检
 

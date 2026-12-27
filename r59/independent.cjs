@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const base=path.resolve(__dirname,'..'),read=k=>fs.readFileSync(path.join(base,k));
 const sha=data=>crypto.createHash('sha256').update(data).digest('hex');
-const name='k780_pm_bounded.py',src=process.argv[2]?fs.readFileSync(process.argv[2]):read('../'+name);
+const name='k780_pm_bounded.py',src=process.argv[2]?fs.readFileSync(process.argv[2]):read(name);
 const lf=Buffer.from(src.toString('latin1').replaceAll('\r\n','\n'),'latin1');
 const crlf=Buffer.from(lf.toString('latin1').replaceAll('\n','\r\n'),'latin1');
 assert(src.equals(lf)||src.equals(crlf));

@@ -98,7 +98,7 @@ def host(target,compiler,profiler,prepared):
         input_bytes_same=True,device_run=False,elapsed_measurement=False)
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--helper',type=Path,default=root.parent/helper)
+    p.add_argument('--helper',type=Path,default=root/helper)
     p.add_argument('--stage',type=Path,help='new directory, created only if requested')
     p.add_argument('--host',nargs=2,type=Path,metavar=('NVRTC_DIRECTORY','CUPTI_AND_INPUTS'))
     args=p.parse_args()

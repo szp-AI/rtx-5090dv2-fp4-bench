@@ -11,7 +11,7 @@ def main():
     here=Path(__file__).resolve().parent
     m=runpy.run_path(str(here/'prepare_host.py'))
     p=argparse.ArgumentParser()
-    p.add_argument('--helper',type=Path,default=here.parent.parent/m['helper'])
+    p.add_argument('--helper',type=Path,default=here.parent/m['helper'])
     a=p.parse_args()
     src=a.helper.read_bytes()
     f=m['prepare_bytes']
