@@ -36,6 +36,8 @@ function read(file, compressed = false) {
   });
 }
 function normalize(part, relative, epoch, closed) {
+  need(Array.isArray(part.reports) && Array.isArray(relative ? part.outcomes : part.events),
+       'session columns');
   const offset = relative ? epoch : 0;
   const convert = t => {
     need(nat(t) && nat(t+offset), 'invalid second');
@@ -45,7 +47,8 @@ function normalize(part, relative, epoch, closed) {
   const stop = convert(relative ? part.last : part.z);
   need(start <= stop, 'session duration');
   if (relative) {
-    need(part.jobs.length && Boolean(part.version) === Boolean(part.reports.length), 'job coverage');
+    need(Array.isArray(part.jobs) && part.jobs.length &&
+         Boolean(part.version) === Boolean(part.reports.length), 'job coverage');
     let last = start;
     for (const job of part.jobs) {
       const time = convert(job);
@@ -94,13 +97,28 @@ function normalize(part, relative, epoch, closed) {
     reports.push([time,r[2],r[3]]);
   }
   need(reports.length || !events.length, 'reportless events');
+  if (!relative && (part.latency_ms !== undefined || part.reasons !== undefined)) {
+    const errors = events.filter(e => e[1] === 'ERROR').length;
+    need(Array.isArray(part.reasons) && part.reasons.length === errors &&
+         Array.isArray(part.latency_ms) && part.latency_ms.length === events.length-errors,
+         'detail length');
+  }
   return {start, stop, closed, events, reports, source:part};
 }
 function projection(parts, relative, epoch, left, right) {
   need(Array.isArray(parts) && parts.length, 'missing sessions');
+  // Validate every process, including any reportless suffix. A successor
+  // still establishes closure even when it contributes no coverage.
   const all = parts.map((p,i) => normalize(p,relative,epoch,i+1 < parts.length));
   for (let i=1; i<all.length; i++) need(all[i-1].stop <= all[i].start, 'session overlap');
-  const first = all[0].reports[0][0], end = all.at(-1).reports.at(-1)[0];
+  need(all[0].reports.length, 'missing initial report');
+  let final = all.length - 1;
+  while (!all[final].reports.length) {
+    const suffix = all[final--];
+    need(suffix.start > right && (!relative || suffix.source.version === null),
+         'invalid reportless suffix');
+  }
+  const first = all[0].reports[0][0], end = all[final].reports.at(-1)[0];
   need(first <= left && end >= right, 'incomplete fixed day');
   return {first, end, selected:all.filter(s => s.start <= right && s.stop > left)};
 }
@@ -121,9 +139,21 @@ function common(a,b,right) {
   const len = Math.min(r.length,s.length);
   need(a.start === b.start && Boolean(r.length) === Boolean(s.length), 'session pairing');
   if (a.closed && b.closed) {
-    need(a.stop === b.stop && r.length === s.length, 'closed session changed');
+    need(a.stop === b.stop && r.length === s.length && same(a.events,b.events),
+         'closed session changed');
   } else {
     need(Math.min(a.stop,b.stop) >= right, 'truncated session');
+    if (a.closed !== b.closed) {
+      const [open, closed] = a.closed ? [b,a] : [a,b];
+      need(open.stop <= closed.stop && open.reports.length <= closed.reports.length &&
+           same(open.events,closed.events.slice(0,open.events.length)), 'not an open prefix');
+      // An additional line in the final stamped second can be appended
+      // later. A line in an earlier second cannot follow this snapshot.
+      for (const key of ['reports','events']) {
+        const next = closed[key][open[key].length];
+        need(!next || next[0] >= open.stop, 'earlier line after snapshot');
+      }
+    }
   }
   for (let i=0; i<len; i++) {
     need(same(r[i],s[i]), 'different common reports');
@@ -138,10 +168,8 @@ function common(a,b,right) {
   need(same(prefix, b.events.filter(before)), 'event disagreement');
   const {latency_ms, reasons} = b.source;
   if (latency_ms !== undefined || reasons !== undefined) {
-    const n = b.events.filter(e => e[1] === 'ERROR').length;
-    need(Array.isArray(reasons) && reasons.length === n &&
-         Array.isArray(latency_ms) && latency_ms.length === b.events.length-n, 'detail length');
-    const commonRows = a.source.outcomes.slice(0,prefix.length);
+    const commonCount = a.closed || b.closed ? Math.min(a.events.length,b.events.length) : prefix.length;
+    const commonRows = a.source.outcomes.slice(0,commonCount);
     const time = commonRows.filter(e => names.get(e[1]) !== 'ERROR').map(e => e[2]);
     const why = commonRows.filter(e => names.get(e[1]) === 'ERROR')
                           .map(e => e[1] === 'closed' ? 'closed' : 'other');
@@ -168,8 +196,10 @@ function audit(doc,epoch,series,clock,left) {
   const owners = new Map(), shared = new Set();
   for (const [i,p] of a.selected.entries()) {
     const q = b.selected[i], report = common(p,q,right);
-    const closed = p.closed && q.closed;
-    if (!closed) need(report && report[0] >= right, 'missing common day endpoint');
+    if (!p.closed || !q.closed) need(report && report[0] >= right, 'missing common day endpoint');
+    // A restart tail is known only when both snapshots include the
+    // final report of a process already closed in at least one projection.
+    const finalAtRestart = (p.closed || q.closed) && p.reports.length === q.reports.length;
     const clip = t => Math.max(0,Math.min(DAY,t-left));
     state.fill(1,clip(p.start),clip(p.stop));
     for (let j=1; j<p.reports.length; j++) {
@@ -188,7 +218,7 @@ function audit(doc,epoch,series,clock,left) {
       owners.set(time,i);
       if (ordinal <= report[1]) h.supported++;
       else {
-        if (closed) beforeRestart++;
+        if (finalAtRestart) beforeRestart++;
         if (time === report[0]) sameTick++;
       }
     }

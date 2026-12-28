@@ -80,6 +80,30 @@ def reachable_seconds(steps, labels):
     return True
 
 
+def check_snapshot_order(v, epoch, w, ended_v, ended_w):
+    """One closed copy bounds every still-open observation of the same process."""
+    if not (ended_v or ended_w):
+        return None
+    a, b = v["last"]+epoch, w["z"]
+    u = [(t+epoch, NAMES[k]) for t, k, *_ in v["outcomes"]]
+    z = [tuple(e) for e in w["events"]]
+    nr, ns = len(v["reports"]), len(w["reports"])
+
+    def prefix(partial, complete, count, full, offset, stamp, end):
+        need(stamp <= end and count <= len(full) and partial == complete[:len(partial)],
+             "observation exceeds closed process")
+        if count < len(full):
+            need(full[count][0]+offset >= stamp, "missing earlier report")
+        if len(partial) < len(complete):
+            need(complete[len(partial)][0] >= stamp, "missing earlier outcome")
+
+    if ended_v:
+        prefix(z, u, ns, v["reports"], epoch, b, a)
+    if ended_w:
+        prefix(u, z, nr, w["reports"], 0, a, b)
+    return min(len(u), len(z))
+
+
 def paired(doc, epoch, series, left, right):
     # Preserve the original indices. A successor after the window still
     # identifies a closed process but cannot support that process's receipts.
@@ -92,13 +116,15 @@ def paired(doc, epoch, series, left, right):
     reports_seen = restart_tail = same_tick = 0
     last_report = None
     for (i, v), (j, w) in zip(p, q, strict=True):
-        closed = i+1 < len(parts) and j+1 < len(series)
+        ended_v, ended_w = i+1 < len(parts), j+1 < len(series)
+        closed = ended_v and ended_w
         need(v["first"]+epoch == w["a"], "session start")
         if closed:
             need(v["last"]+epoch == w["z"] and len(v["reports"]) == len(w["reports"]),
                  "truncated closed process")
         else:
             need(min(v["last"]+epoch, w["z"]) >= right, "truncated session")
+        common_events = check_snapshot_order(v, epoch, w, ended_v, ended_w)
         need(bool(v["reports"]) == bool(w["reports"]), "report presence")
         reports = v["reports"][:len(w["reports"])]
         for r, s in zip(reports, w["reports"]):
@@ -121,11 +147,9 @@ def paired(doc, epoch, series, left, right):
         # Richer projections also preserve the ordered latency and error
         # columns. Match them only over the common part of the event stream.
         if "latency_ms" in w or "reasons" in w:
-            n_errors = sum(k == "ERROR" for _, k in w["events"])
-            need(len(w["reasons"]) == n_errors and
-                 len(w["latency_ms"]) == len(w["events"])-n_errors, "detail length")
             times, reasons = iter(w["latency_ms"]), iter(w["reasons"])
-            for _, k, ms, _ in v["outcomes"][:len(x)]:
+            count = len(x) if common_events is None else common_events
+            for _, k, ms, _ in v["outcomes"][:count]:
                 if k in ("closed", "error"):
                     need(next(reasons) == ("closed" if k == "closed" else "other"), "error kind")
                 else:
@@ -149,7 +173,10 @@ def paired(doc, epoch, series, left, right):
         backed.extend(hits[:n])
         stamps.update(set(t for t in hits if left < t <= right))
         tail = [t for t in hits[n:] if left < t <= right]
-        restart_tail += len(tail) if closed else 0
+        # Only count a restart tail when the common report is the last
+        # report of a known closed process. Never borrow a successor's count.
+        final_seen = (ended_v or ended_w) and len(v["reports"]) == len(w["reports"])
+        restart_tail += len(tail) if final_seen else 0
         same_tick += sum(t == last_report for t in tail)
     return dict(all_hits=all_hits, backed=backed, labels=labels, last_report=last_report,
                 sessions=len(p), common_reports=reports_seen, restart_tail=restart_tail,
@@ -162,6 +189,12 @@ def validate_series(series):
         a, z = w["a"], w["z"]
         need(type(a) is type(z) is int and prev <= a <= z, "session order")
         prev = z
+        need(type(w["events"]) is type(w["reports"]) is list, "session columns")
+        if "latency_ms" in w or "reasons" in w:
+            n_errors = sum(k == "ERROR" for _, k in w["events"])
+            need(type(w.get("reasons")) is type(w.get("latency_ms")) is list and
+                 len(w["reasons"]) == n_errors and
+                 len(w["latency_ms"]) == len(w["events"])-n_errors, "detail length")
         groups = {"accepted": [], "invalid": []}
         last = a
         for t, k in w["events"]:
@@ -213,13 +246,18 @@ def compare(doc, epoch, series, steps, left, length, review):
     if "binding" in doc:
         need(type(doc["binding"]["epoch"]) is int and doc["binding"]["epoch"] == epoch,
              "epoch disagreement")
-    log = review.Log(doc)
     right = left+length
+    log = rt.covered_log(doc, right-epoch, review)
     validate_series(series)
     for part in doc["parts"]:
         rt.joint_prefix(part["outcomes"], part["reports"], "ok")
+    need(series and series[0]["reports"], "missing initial report")
     origin = series[0]["reports"][0][0]
-    stop = series[-1]["reports"][-1][0]
+    for w in reversed(series):
+        if w["reports"]:
+            stop = w["reports"][-1][0]
+            break
+        need(w["a"] > right and not w["events"], "unreported final process overlaps scope")
     coverage = min(stop, epoch+log.right)
     need(max(origin, epoch+log.left) <= left and coverage >= right, "incomplete fixed interval")
     skew = clock_model(steps, origin, stop, left, right)

@@ -49,6 +49,28 @@ def joint_prefix(events, reports, accepted):
         prior = (a, b)
 
 
+def covered_log(doc, right, review):
+    """Only a strictly post-window reportless suffix can be left out of Log.
+
+    Validate every segment first. Keep the original doc for restart accounting.
+    Log needs endpoint reports and uses the final one for coverage.
+    """
+    parts = doc["parts"]
+    need(all(type(part[k]) is list for part in parts for k in ("reports", "jobs", "outcomes")),
+         "session columns")
+    review.validate(doc)
+    need(parts[0]["reports"], "missing initial report")
+    n = len(parts)
+    for part in reversed(parts):
+        if part["reports"]:
+            break
+        need(type(part["first"]) is type(part["last"]) is int and part["first"] > right
+             and not part["outcomes"] and part["version"] is None,
+             "unreported final process overlaps scope or carries data")
+        n -= 1
+    return review.Log(dict(doc, parts=parts[:n]))
+
+
 def audit(doc, left, review):
     """Preserve (left, left + 86400] and reconcile each session separately."""
     need(type(left) is int and left >= 0, "fixed left endpoint")
@@ -56,14 +78,14 @@ def audit(doc, left, review):
     need((review.WORK, review.DAY, review.GOAL, review.TARGET) ==
          (2**53, 86400, 400, 3837), "unexpected rate convention")
     parts = doc["parts"]
-    need(parts and parts[0]["reports"] and parts[-1]["reports"], "missing endpoint reports")
+    need(parts and parts[0]["reports"], "missing initial report")
     for part in parts:
         need(all(type(part[k]) is int for k in ("first", "last")), "session bounds")
         for row in part["reports"]:
             need(len(row) == 10 and all(type(n) is int and n >= 0 for n in row[2:4]),
                  "integer counters required")
-    log = review.Log(doc)  # Scope, job assignment, counter bounds, cadence and order.
     right = left + review.DAY
+    log = covered_log(doc, right, review)
     need(log.left <= left and right <= log.right, "incomplete day")
     raw = log.interval(left, right, True)
     supported = tail = before_restart = same_tick = 0
