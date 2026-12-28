@@ -1,0 +1,303 @@
+{
+  "device_run": false,
+  "loops": {
+    "0ca3f88d1148cadfad1d89d88c495c889f2432f59fb3c9a3ccbd8b435e685cb9": [
+      "thi16u16",
+      "thi4u16",
+      "thi8u16"
+    ],
+    "148c132cb0ced03ca7131cd85abca8c8a438d738e32701a5a3a0703764b88661": [
+      "tvz16u64",
+      "tvz4u64",
+      "tvz8u64"
+    ],
+    "2488bdc1a2bbd23722eef3c91f1314a0cce2a1883bcdb89cd9d47e70b8fbfc12": [
+      "tsg16u64",
+      "tsg4u64",
+      "tsg8u64"
+    ],
+    "275beff4c6a6f679b5ebd94dff19bd5081936baf0d6756ae5c37272e728ee6bc": [
+      "tvi16u64",
+      "tvi4u64",
+      "tvi8u64"
+    ],
+    "2d34db22a5a968a6d86f4f109352389b13fc0a70e3e7c0b401295f99df1c9145": [
+      "p16t0132u8",
+      "p16t0321u8",
+      "p4t0132u8",
+      "p4t0321u8",
+      "p8t0132u8",
+      "p8t0321u8"
+    ],
+    "361546e459019d822b327441ff117a217afd826cd6ce157bece965c50db69e7b": [
+      "p16a0132u16",
+      "p16a0321u16",
+      "p4a0132u16",
+      "p4a0321u16",
+      "p8a0132u16",
+      "p8a0321u16"
+    ],
+    "464630116b8e582fd0c7da0641792ad20903a91630358643765e86f51a21c415": [
+      "tvg16u64",
+      "tvg4u64",
+      "tvg8u64"
+    ],
+    "4cb721ebfd9ce376246aa24c4d39edeec47349917878bb3d92c326eea702b2ed": [
+      "tvi16u16",
+      "tvi4u16",
+      "tvi8u16"
+    ],
+    "4e4024ac61e140d6afdf29c9b9ce8625c8c11ae1e785b6b802783ad6f3326436": [
+      "p16t0132u4",
+      "p16t0321u4",
+      "p4t0132u4",
+      "p4t0321u4",
+      "p8t0132u4",
+      "p8t0321u4"
+    ],
+    "6aea828e7794645ff59008b1bb4001cf33697d16bb27e2ab783663ba7a9aa160": [
+      "thi16u64",
+      "thi4u64",
+      "thi8u64"
+    ],
+    "72118cd0049954583608ae9139c739e03129a6b710d0582e967273c9b8895cf5": [
+      "p16a0132u4",
+      "p16a0321u4",
+      "p4a0132u4",
+      "p4a0321u4",
+      "p8a0132u4",
+      "p8a0321u4"
+    ],
+    "73cab0ef36e81e49d34a6d68440823b59aeb6e4cc8963da67ecc24511c8873ab": [
+      "tsg16u32",
+      "tsg4u32",
+      "tsg8u32"
+    ],
+    "7eab92d9f24522126fc2671c8edb73e714a37d57d7d7a1695c9119ff874d60bf": [
+      "tsg16u16",
+      "tsg4u16",
+      "tsg8u16"
+    ],
+    "8eb9f136ceab65fa9d8e69a25dbc3da82ad3cc1d73d810a322ecc1a9c577afe9": [
+      "p16t0132u16",
+      "p16t0321u16",
+      "p4t0132u16",
+      "p4t0321u16",
+      "p8t0132u16",
+      "p8t0321u16",
+      "tsz16u16",
+      "tsz4u16",
+      "tsz8u16"
+    ],
+    "94289639b6e1bc9268bc25119eb77aad4fcd896a3f82efe98a303a3e066fe5ce": [
+      "thi16u32",
+      "thi4u32",
+      "thi8u32"
+    ],
+    "970d330c1fb95ee7b31ba57559b6fe53cf2cd9041dfedda4563d3b45805de306": [
+      "tvg16u16",
+      "tvg4u16",
+      "tvg8u16"
+    ],
+    "97b2d3df36a5fbe195dbb305ee7e9d49e4a91c4bf16495237c4e57afc6e3d5ec": [
+      "tsi16u64",
+      "tsi4u64",
+      "tsi8u64"
+    ],
+    "9cc97885a6306adcc4172e4ccdd7c88e577572ea95496e2207f2909594f4f9dd": [
+      "tvz16u32",
+      "tvz4u32",
+      "tvz8u32"
+    ],
+    "a6288dbfe08e484d96a95e24afeffa8b6f8547479630b3c67375f984f95df7fc": [
+      "thz16u64",
+      "thz4u64",
+      "thz8u64"
+    ],
+    "a892ab0184c7aecba53dbf95cc7043052d9595b331d200401bf2648fba904dcb": [
+      "thg16u16",
+      "thg4u16",
+      "thg8u16"
+    ],
+    "b6e5ae7db3a4dccad861a83af1fb2a60d7da2c28c5a10f5bb75c3d272657faea": [
+      "p16a0132u8",
+      "p16a0321u8",
+      "p4a0132u8",
+      "p4a0321u8",
+      "p8a0132u8",
+      "p8a0321u8"
+    ],
+    "b817620ae7f803f1d7faa25c66aa1f21a8195ea772098b7a5d66c601c5091b8f": [
+      "p16a0132u32",
+      "p16a0321u32",
+      "p4a0132u32",
+      "p4a0321u32",
+      "p8a0132u32",
+      "p8a0321u32"
+    ],
+    "bb86cc4f1f1815fed8ffec036a520fb7935f113af87a2e7f9328dd06302acd26": [
+      "tvi16u32",
+      "tvi4u32",
+      "tvi8u32"
+    ],
+    "beb913b8c8311edb6c5cde639d4c9284825153338f86b20b6b63029b8caad8ec": [
+      "tsi16u16",
+      "tsi4u16",
+      "tsi8u16"
+    ],
+    "c62e9167bc26d43147be696642916ec2ede818575dfd26fafda0b6c6ea0df1a5": [
+      "tsz16u64",
+      "tsz4u64",
+      "tsz8u64"
+    ],
+    "c9bb020bf91f6c1d8309a8e077a78913f7f32927f4f9aa2540ccd08916797539": [
+      "thg16u32",
+      "thg4u32",
+      "thg8u32"
+    ],
+    "cbf439c31abb74be86e0a0ca01517f04e07f2b6980b0abaa66a2a8ca001d21bb": [
+      "p16t0132u32",
+      "p16t0321u32",
+      "p4t0132u32",
+      "p4t0321u32",
+      "p8t0132u32",
+      "p8t0321u32",
+      "tsz16u32",
+      "tsz4u32",
+      "tsz8u32"
+    ],
+    "cdd59bf7063bb043d208149ace1a22a5d91e69dbd599c4d73c0604f91301f861": [
+      "tvz16u16",
+      "tvz4u16",
+      "tvz8u16"
+    ],
+    "ce35454c444628683a5246f21ef7db6d8f1e1bde1ea3f3d1ff6f0681c2dc7bfb": [
+      "thz16u32",
+      "thz4u32",
+      "thz8u32"
+    ],
+    "de568ccc80e1fc6d82e0ad8f0197da7314fed31973d63d6cac784ee864c2aaa7": [
+      "thz16u16",
+      "thz4u16",
+      "thz8u16"
+    ],
+    "f1100f64a738848ba0007cb906b057c1c5f734b0c9cc425634b104197c0391d1": [
+      "tvg16u32",
+      "tvg4u32",
+      "tvg8u32"
+    ],
+    "f3669b6dd64fa792e697209595a9f1efef8fcc7f550ad6d82855717a096938db": [
+      "thg16u64",
+      "thg4u64",
+      "thg8u64"
+    ],
+    "fda568f2f468d85ef15f917d67b783e30581e18e21d29e26dda58770f3021668": [
+      "tsi16u32",
+      "tsi4u32",
+      "tsi8u32"
+    ]
+  },
+  "path": {
+    "changed_high": 8,
+    "changed_low": 12,
+    "changed_per_pair": 12,
+    "formal": 6,
+    "formal_omma_per_warp": 786432,
+    "formal_visited": 558,
+    "layout_omma_per_warp": 24,
+    "layout_visited": 173,
+    "layouts": 12,
+    "pairs": 6,
+    "slots": 600
+  },
+  "records_sha256": "7f1af735ddf6dba2f65607c0a798692d1496e12e47cb485a25067c5e36a34913",
+  "selected": [
+    "p16a0132u32",
+    "p16a0321u32",
+    "p16t0132u32",
+    "p16t0321u32",
+    "p4a0132u32",
+    "p4a0321u32",
+    "p4t0132u32",
+    "p4t0321u32",
+    "p8a0132u32",
+    "p8a0321u32",
+    "p8t0132u32",
+    "p8t0321u32",
+    "thg16u64",
+    "thg4u64",
+    "thg8u64",
+    "thi16u64",
+    "thi4u64",
+    "thi8u64",
+    "thz16u64",
+    "thz4u64",
+    "thz8u64",
+    "tsg16u64",
+    "tsg4u64",
+    "tsg8u64",
+    "tsi16u64",
+    "tsi4u64",
+    "tsi8u64",
+    "tsz16u64",
+    "tsz4u64",
+    "tsz8u64",
+    "tvg16u64",
+    "tvg4u64",
+    "tvg8u64",
+    "tvi16u64",
+    "tvi4u64",
+    "tvi8u64",
+    "tvz16u64",
+    "tvz4u64",
+    "tvz8u64"
+  ],
+  "stats": {
+    "full": {
+      "joint": {
+        "context": 120,
+        "labels": 129,
+        "loop": 33,
+        "matrix": 33,
+        "text": 120
+      },
+      "r62": {
+        "context": 39,
+        "labels": 48,
+        "loop": 8,
+        "matrix": 8,
+        "text": 39
+      },
+      "twelve": {
+        "context": 81,
+        "labels": 81,
+        "loop": 27,
+        "matrix": 27,
+        "text": 81
+      }
+    },
+    "selected": {
+      "joint": {
+        "context": 39,
+        "labels": 39,
+        "loop": 11,
+        "matrix": 11,
+        "text": 39
+      },
+      "r62": {
+        "context": 12,
+        "labels": 12,
+        "loop": 2,
+        "matrix": 2,
+        "text": 12
+      },
+      "twelve": {
+        "context": 27,
+        "labels": 27,
+        "loop": 9,
+        "matrix": 9,
+        "text": 27
+      }
+    }
+  }
+}

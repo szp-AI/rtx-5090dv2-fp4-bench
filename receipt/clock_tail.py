@@ -131,6 +131,13 @@ def paired(doc, epoch, series, left, right):
                 else:
                     actual = next(times)
                     need(type(ms) is type(actual) and ms == actual, "event latency")
+        # The first/last stamped lines may carry neither a job nor an
+        # outcome. A later snapshot can have a different final stamp.
+        # Only common boundaries in the diagnostic interval are used.
+        if left < w["a"] <= right:
+            labels.add(w["a"])
+        if v["last"]+epoch == w["z"] and left < w["z"] <= right:
+            labels.add(w["z"])
         # Jobs are in the relative projection only. Include their labels
         # in the conditional diagnostic, never in the receipt numerator.
         labels.update(t+epoch for t in v["jobs"] if left < t+epoch <= right)
