@@ -1,0 +1,82 @@
+{
+  "device_result": null,
+  "layout": 4177920,
+  "mixed_scale_words": 8355840,
+  "probes": [
+    {
+      "golden": "a0d6773193939eb5f6a9b70da9936e9ca9d34cd2e1eaa38e82e561fe990efe0c",
+      "index": 0,
+      "meta": "6ac0ea5faf71740a7189775c055f876368a815c301f9650229c12b0852621b4c",
+      "raw": "672eec23207af1496111fd2bb145246415b71f7a41fec049c8fa8a0d223839d0",
+      "rounds": 1,
+      "wrong_scale_detected": 867932
+    },
+    {
+      "golden": "c1b2d96a368120f4438419fb657c16b76f2893cd71b4399e6b492396f2ecd74a",
+      "index": 1,
+      "meta": "ebf8afb6d92b25b1943f28d06091fb586896a74cd4a9910d8e7f41e5327d56a3",
+      "raw": "6a27a0e80e3db67f8c59cdb9e40271a80af1e2d99038ed202cf2cb414b50a05e",
+      "rounds": 32768,
+      "wrong_scale_detected": 1349102
+    }
+  ],
+  "r61": [
+    {
+      "index": 0,
+      "output": "91242fc6ee85df89e08499e7171824a938ae79ee0b96d62d72405f08e117c403",
+      "scale_differences": 0,
+      "words": 4177920
+    },
+    {
+      "index": 1,
+      "output": "5dfa205dba01efabb6dbf9224d48a264ae6e49f3cef97e4c42cb39dc6bbcdf44",
+      "scale_differences": 0,
+      "words": 4177920
+    },
+    {
+      "index": 2,
+      "output": "58fcd447124d2d7d4221d7c9cfacfafab3dd6f8fb28187b564a5d947468016b3",
+      "scale_differences": 0,
+      "words": 4177920
+    },
+    {
+      "index": 3,
+      "output": "b3fbfe5d146e51905740b2edb3d0f85b3cf8a8ee6ae259cc25a4d509fa4ddb1d",
+      "scale_differences": 0,
+      "words": 4177920
+    },
+    {
+      "index": 4,
+      "output": "1af15a606c473c58e1485bec731a16811959584513aab905396cf2d87e519974",
+      "scale_differences": 0,
+      "words": 4177920
+    },
+    {
+      "index": 5,
+      "output": "b037a6c163f8fb2918a15cceaec5a69eeaa60c53679840785111fdb9b2806910",
+      "scale_differences": 0,
+      "words": 4177920
+    },
+    {
+      "index": 6,
+      "output": "a3b2e0471c94e18de858459028000f3190791956c0b0d53064b3b25f26e6e6c6",
+      "scale_differences": 0,
+      "words": 4177920
+    },
+    {
+      "index": 7,
+      "output": "5f2a213b4d74435adb68362feaac76df7635b3af56029dcd7dd03c86928215b6",
+      "scale_differences": 0,
+      "words": 4177920
+    },
+    {
+      "index": 8,
+      "output": "edee4a577a11da4e6b9dfd49e5fdb4a131cf6bf565875cc2cb8d579dc727ed55",
+      "scale_differences": 0,
+      "words": 4177920
+    }
+  ],
+  "source": "CPU only",
+  "words": 37601280,
+  "wrong_scale_detected": 2217034
+}

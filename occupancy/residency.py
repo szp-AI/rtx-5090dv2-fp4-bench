@@ -9,6 +9,7 @@ import argparse
 import ctypes as ct
 import gzip
 import json
+import math
 import sys
 
 NAME = 'c8x64'
@@ -98,6 +99,8 @@ def one(work, entry):
     phase, index, side, pair, rot, pos, n = entry
     old = work.cu
     calls = []
+    stamps = []
+    elapsed = []
 
     def forward(name, *args):
         if name == 'cuLaunchKernel':
@@ -105,27 +108,37 @@ def one(work, entry):
                     and args[1:8] == (1020, 1, 1, 256, 1, 1, 0), 'unexpected ABI')
             args = (*args[:7], n * 1024, *args[8:])
             calls.append(args[7])
-        return old(name, *args)
+            stamps.append(clock())
+        rc = old(name, *args)
+        if name == 'cuStreamSynchronize' and calls:
+            stamps.append(clock())
+        if name == 'cuEventElapsedTime':
+            elapsed.append(ct.cast(args[0], ct.POINTER(ct.c_float))[0])
+        return rc
 
     work.cu = forward
     try:
         row = work.run(phase, index, side, NAME, 1)
     finally:
         work.cu = old
-    require(calls == [n * 1024], 'launch count')
-    row.update(pair=pair, rotation=rot, position=pos, shared_bytes=calls[0])
+    require(calls == [n * 1024] and len(stamps) == 2 and len(elapsed) == 1,
+            'launch, sync or event count')
+    row.update(pair=pair, rotation=rot, position=pos, shared_bytes=calls[0],
+               inner_ns=stamps[1]-stamps[0], raw_event_ms=elapsed[0])
     return row
 
 
-def score(rows):
+def check_rows(rows):
     plan = list(schedule())
     audit(plan)
     require(len(rows) == len(plan), 'truncated')
     last = 0
     for r, (phase, index, side, pair, rot, pos, n) in zip(rows, plan):
         keys = 'index side pair rotation position shared_bytes count words errors include_start begin_ns end_ns checked_ns event_ns wall_ns'.split()
-        require(set(r) == set(keys + ['tag', 'phase', 'boundaries']) and
-                all(type(r[k]) is int for k in keys), 'row format')
+        require(set(r) == set(keys + ['tag', 'phase', 'boundaries', 'inner_ns', 'raw_event_ms'])
+                and all(type(r[k]) is int for k in keys + ['inner_ns'])
+                and type(r['raw_event_ms']) is float and math.isfinite(r['raw_event_ms']),
+                'row format')
         require((r['phase'], r['tag'], *(r[k] for k in keys[:9])) ==
                 (phase, NAME, index, side, pair, rot, pos, n * 1024, 1, WORDS, 0)
                 and r['boundaries'] is True, 'row mismatch')
@@ -134,18 +147,56 @@ def score(rows):
                 and r['wall_ns'] == r['end_ns'] - r['begin_ns'] < 1_400_000_000,
                 'time order')
         last = r['checked_ns']
+
+
+def assess(rows, samples, bracket):
+    """Return no rate at all if a complete trace needs manual timing review."""
+    check_rows(rows)
+    issues = []
+    lo, hi = bracket
+    require(0 <= lo < hi < len(samples), 'energy bracket')
+    if samples[hi]['delta_mJ'] <= samples[lo]['delta_mJ']:
+        issues.append(dict(reason='no_energy_delta', bracket=bracket))
+    if not any(s['W'] > 0 for s in samples[lo+1:hi]):
+        issues.append(dict(reason='no_interior_power', bracket=bracket))
+    for i, r in enumerate(rows):
+        host, event = r['wall_ns'], r['event_ns']
+        raw = r['raw_event_ms']
+        if not (0 < raw < 1200 and raw == ct.c_float(raw).value
+                and round(raw * 1_000_000) == event):
+            issues.append(dict(reason='event_ms_ns', row=i))
+        if not 0 < r['inner_ns'] <= host:
+            issues.append(dict(reason='host_envelope', row=i))
+        if r['phase'] == 'layout':
+            continue
+        # Coarse diagnostic only. Never use a short batch for qualification.
+        if min(host, event) < 1_000_000:
+            issues.append(dict(reason='check_full_length_units', row=i))
+        if event * 100 > host * 105 + 10_000_000 or host > event * 2:
+            issues.append(dict(reason='clock_envelope', row=i))
     out = []
     for index, side, pair in product((3, 4), range(2), range(2)):
         group = [r for r in rows if (r['phase'], r['index'], r['side'], r['pair'])
                  == ('score', index, side, pair)]
+        sums = []
         for key in ('wall_ns', 'event_ns'):
             totals = [sum(r[key] for r in group if r['shared_bytes'] == 1024*n)
                       for n in PAIRS[pair]]
+            sums.append(totals)
             out.append(dict(index=index, side=side, pair=pair, timer=key,
-                            KiB=list(PAIRS[pair]), ns=totals, launches_each=32,
-                            TOPS=[32 * OPS / (1000 * t) for t in totals],
-                            rate_first_over_second=totals[1] / totals[0]))
-    return out
+                            KiB=list(PAIRS[pair]), ns=totals, launches_each=32))
+        (a, b), (c, d) = sums
+        if (a-b)*(c-d) < 0 and 100*abs(a*d-b*c) >= min(a*d, b*c):
+            issues.append(dict(reason='opposed_clock_ratios', index=index, side=side, pair=pair))
+        elif 10*abs(a*d-b*c) >= min(a*d, b*c):
+            issues.append(dict(reason='divergent_clock_ratios', index=index, side=side, pair=pair))
+    if not issues:
+        for item in out:
+            a, b = item['ns']
+            item.update(TOPS=[32 * OPS / (1000 * t) for t in (a, b)],
+                        rate_first_over_second=b/a)
+    return dict(status='INCONCLUSIVE' if issues else 'SCREEN_ONLY',
+                evaluable=not issues, issues=issues, timing=out, qualification=False)
 
 
 def header(plan):
@@ -161,9 +212,12 @@ def verify(plan, doc):
             and doc['device_capacity'] == {NAME: 6} and doc['capacity_blocks'] == CAP
             and all(doc[k] == v for k, v in header(plan).items())
             and doc['qualification'] is False, 'incomplete or changed')
-    summary = score(doc['rows'])
+    check_rows(doc['rows'])
     coverage = review.meter(doc, doc['rows'], first=6, required=('score',))
-    return dict(timing=summary, coverage=coverage, qualification=False)
+    result = dict(**assess(doc['rows'], doc['samples'], coverage['bracket']), coverage=coverage)
+    if 'assessment' in doc:
+        require(result == doc['assessment'], 'saved assessment differs from replay')
+    return result
 
 
 def acquire(target, plan, images, data):
@@ -194,7 +248,9 @@ def acquire(target, plan, images, data):
             finally:
                 doc['end_ns'] = clock() - watch.t0
         doc['complete'] = True
-        return verify(plan, doc)
+        result = verify(plan, doc)
+        doc['assessment'] = result
+        return result
     except BaseException as e:
         doc.update(complete=False, exception_type=type(e).__name__)
         raise
