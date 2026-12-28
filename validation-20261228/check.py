@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,json,sys
 base=Path(__file__).resolve().parent
 sys.path.insert(0,str(base))
-import snapshot,k780_compile as k
+import snapshot,k780_compile as k,prl_dist
 from snapshot import need
 def verify():
     q=json.loads((base/'snapshot.json').read_bytes())
@@ -44,4 +44,7 @@ def manifest():
     return len(entries)
 if __name__=='__main__':
     print('Verified files',manifest())
+    history=prl_dist.validate(json.loads((base/'prl_history.json').read_bytes()))
+    need({k:(v['windows'],v['maximum'],v['goal_hits']) for k,v in history.items()}==
+       {'pooled':(477466,2760,0),'2.22.7':(175437,2760,0),'2.23.0':(215528,2717,0)},'history')
     print(json.dumps(verify(),indent=2))

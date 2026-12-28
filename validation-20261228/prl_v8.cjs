@@ -1,0 +1,133 @@
+'use strict';
+// Independent whole-second scan and counter reconciliation. Offline only.
+const fs = require('node:fs'), gz = require('node:zlib'), assert = require('node:assert/strict');
+const bytes = p => p.endsWith('.gz') ? gz.gunzipSync(fs.readFileSync(p)) : fs.readFileSync(p);
+const json = p => JSON.parse(bytes(p));
+const unit = 1n<<53n, D=86400, goal=400000000000000n*BigInt(D);
+const need = Number((goal+unit-1n)/unit);
+const near = (a,b) => assert(Number.isFinite(a)&&Math.abs(a-b)<1e-8);
+const rate = (a,s) => Number(BigInt(a)*unit)/s/1e12;
+function replay(data,report){
+  assert.equal(need,3837); assert.equal(report.day_minimum,need);
+  assert.equal(data.unit,Number(unit)); assert.equal(data.schema,'peakminer-numeric-1');
+  const parts=data.parts, L=parts[0].reports[0][0], R=parts.at(-1).reports.at(-1)[0];
+  assert.equal(report.first,L); assert.equal(report.last,R);
+  assert.equal(report.sessions,parts.length);
+  assert(R>=L+D && R<60*D);
+  const A=new Int32Array(R+1), B=new Int32Array(R+1), C=new Int32Array(R+1);
+  let last=0, checks=0;
+  for(const p of parts){
+    assert(p.first>=last && p.last>=p.first);
+    last=p.last; assert(p.jobs.length);
+    if(!p.reports.length)assert(!p.outcomes.length);
+    const ok=[], invalid=[];
+    let t0=p.first;
+    for(const [t,k,lat] of p.outcomes){
+      assert(t>=t0 && t<=p.last); t0=t;
+      if(k==='ok'){assert(Number.isInteger(lat)&&lat>=0);ok.push(t); if(t<=R)A[t]++}
+      else if(k==='invalid'){invalid.push(t);if(t<=R)C[t]++}
+      else if(k==='stale'){if(t<=R)B[t]++}
+      else assert(['closed','error'].includes(k));
+    }
+    let prior;
+    for(const row of p.reports){
+      assert(row.length===10 && row[0]>=p.first && row[0]<=p.last);
+      if(prior)assert(row[0]>prior[0] && row[0]-prior[0]<=70);
+      prior=row;
+      for(const [v,n] of [[ok,row[2]],[invalid,row[3]]]){
+        assert(n>=0 && n<=v.length && (n===0||v[n-1]<=row[0]) && (n===v.length||v[n]>=row[0]));
+      }
+      checks++;
+    }
+  }
+  for(let t=1;t<=R;t++){A[t]+=A[t-1];B[t]+=B[t-1];C[t]+=C[t-1]}
+  const verify = x=>{
+    const l=x.left,r=x.right;
+    assert(l>=L && r<=R && r>l);
+    assert.equal(x.seconds,r-l); assert.equal(A[r]-A[l],x.accepted);
+    assert.equal(B[r]-B[l],x.stale); assert.equal(C[r]-C[l],x.invalid);
+    near(x.accepted_th,rate(x.accepted,r-l));
+    near(x.including_all_th,rate(x.accepted+x.stale+x.invalid,r-l));
+    let cover=0,area=0;
+    for(const p of parts){
+      let prior;
+      for(const q of p.reports){
+        if(prior && q[1]!==null){
+          let dt=Math.max(0,Math.min(r,q[0])-Math.max(l,prior[0]));
+          cover+=dt;area+=dt*q[1];
+        }
+        prior=q;
+      }
+    }
+    assert.equal(cover,x.meter_seconds);assert.equal(area,x.area_tenths);
+    if(cover)near(x.display_th,area/(10*cover));
+  };
+  for(const x of [report.fixed,report.all_history,report.latest,...report.hourly,...report.disjoint])verify(x);
+  assert.equal(report.fixed_complete,report.fixed.seconds===D);
+  assert.equal(report.fixed.verified_local_day,report.fixed_complete&&report.fixed.accepted>=need);
+  const bins={};
+  for(const [key,g] of Object.entries(report.series)){
+    const ps=parts.filter(p=>key==='pooled'||p.version===key);
+    const l=ps[0].reports[0][0], r=ps.at(-1).reports.at(-1)[0];
+    let hi=-1, lo=1e9, pass=0, end=-1;
+    const v=[];
+    for(let t=l+D;t<=r;t++){
+      const n=A[t]-A[t-D];v.push(n);
+      if(n>hi){hi=n;end=t}
+      lo=Math.min(lo,n); pass+=Number(BigInt(n)*unit>=goal);
+    }
+    v.sort((x,y)=>x-y);
+    const record={span_s:r-l,windows:v.length,maximum:hi,minimum:lo,median:v[Math.floor((v.length-1)/2)],best_end:end,pass_count:pass};
+    for(const [k,n] of Object.entries(record))assert.equal(n,g.distribution[k]);
+    near(g.distribution.maximum_th,rate(hi,D));
+    assert.equal(g.peak.right,end);assert.equal(g.peak.left,end-D);
+    verify(g.peak);verify(g.whole);
+    bins[key]=[v.length,hi,pass];
+  }
+  return {hardware_reports:checks,groups:bins,receipts:report.fixed.accepted};
+}
+const csv = name => bytes(name).toString('ascii').trimEnd().split(/\r?\n/).slice(1).map(l=>l.split(','));
+function pairs(data, report, start, trace, power){
+  const seq=csv(trace).filter(r=>r[4]==='1'), p=data.parts.at(-1);
+  const ok=p.outcomes.filter(r=>r[1]==='ok').map(q=>BigInt(q[0])+start);
+  let misses=0,exc=0,pre=0,post=0;
+  for(const r of seq){
+    let a=BigInt(r[3])/1000000000n, b=(BigInt(r[3])+BigInt(r[2])-BigInt(r[1]))/1000000000n;
+    let n=Number(r[6]);
+    misses+=Number(ok[n-1]!==BigInt(r[20]));
+    while(pre<ok.length&&ok[pre]<a)pre++;
+    while(post<ok.length&&ok[post]<=b)post++;
+    exc+=Number(n<pre||n>post);
+  }
+  assert.equal(misses,report.match.last_share_differences);
+  assert.equal(exc,report.match.counter_outside_request_second);
+  const a=seq[0],b=seq.at(-1);
+  assert.equal(report.valid,seq.length);
+  const ns=BigInt(b[1])-BigInt(a[1]), n=BigInt(b[6])-BigInt(a[6]);
+  assert.equal(report.accepted_delta,Number(n));assert.equal(report.monotonic_ns,Number(ns));
+  near(report.effective_th,Number(n*unit)/Number(ns)/1e3);
+  const q=report.power_pair;
+  near(q.mean_power_W,q.energy_mJ*2e6/q.duration_ns_x2);
+  if(power){
+    const rows=csv(power);
+    let matched=0;
+    for(let k=0;k+q.region_samples<=rows.length;k++){
+      const r=rows[k],s=rows[k+q.region_samples-1];
+      if(+s[4]-r[4]===q.energy_mJ && +s[1]+(+s[2])-r[1]-r[2]===q.duration_ns_x2){
+        let z=rows.slice(k,k+q.region_samples);
+        assert.equal(z.filter(t=>+t[5]!==400000||+t[6]!==400000).length,q.limit_deviations);
+        assert.equal(z.filter(t=>+t[14]&232).length,q.other_flags_232);
+        matched++;
+      }
+    }
+    assert(matched>0);
+  }
+  return {trace:seq.length,misses,exc};
+}
+if(require.main===module){
+  const [src,summary,epoch,api,overlap,power]=process.argv.slice(2);
+  const d=json(src);
+  console.log(replay(d,json(summary)));
+  if(api)console.log(pairs(d,json(overlap),BigInt(epoch),api,power));
+}
+module.exports={replay,pairs};
