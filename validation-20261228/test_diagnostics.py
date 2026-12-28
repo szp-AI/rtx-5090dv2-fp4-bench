@@ -64,7 +64,7 @@ class Diagnostics(unittest.TestCase):
         for u in a['cases'].values():
             self.assertEqual((u['fill'],u['valid'],u['median_clock']),(1.,8,2700.))
             self.assertEqual(u['envelope_tops'],u['equalized_tops'])
-        for k,x in [('digest',''),('tag','-'),('begin',True),('errors',True),('event',0),('index',None)]:
+        for k,x in [('digest',''),('tag','-'),('begin',True),('errors',True),('event',0),('event',45_000_000),('index',None)]:
             z=copy.deepcopy(d);z['rows'][7][k]=x
             self.assertRaises(ValueError,w.verify,z,t)
         z=copy.deepcopy(d);z['samples'][13]['limit']=401

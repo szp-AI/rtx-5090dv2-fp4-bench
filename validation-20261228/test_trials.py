@@ -64,7 +64,7 @@ class Trials(unittest.TestCase):
         self.assertEqual((r['launches'],r['words']),(968,968*WORDS))
         self.assertTrue(r['picks']['eight'].startswith('p'))
         self.assertIn('_e',r['picks']['scale'])
-        for key,val in [('side',8),('words',1),('count',0),('errors',1),('event_ns',True),('tag','x')]:
+        for key,val in [('side',8),('words',1),('count',0),('errors',1),('event_ns',True),('event_ns',140_000_000),('tag','x')]:
             b=copy.deepcopy(d);b['rows'][-3][key]=val
             self.assertRaises(ValueError,f.result,b,'screen')
     def test_second(self):
@@ -86,7 +86,7 @@ class Trials(unittest.TestCase):
         for key,val in [('guards',False),('stopped',False),('selected',0),('lanes',1),('count',False),('physical','bad')]:
             b=copy.deepcopy(d);b['checks'][3][key]=val
             self.assertRaises(ValueError,k.checked,b,p)
-        for key,val in [('wall_ns',0),('selected',0),('event_ns',1_000_000_000),('side',None)]:
+        for key,val in [('wall_ns',0),('selected',0),('event_ns',1_000_000_000),('event_ns',105_000_000),('side',None)]:
             b=copy.deepcopy(d);b['extra'][4][key]=val
             self.assertRaises(ValueError,k.checked,b,p)
         d['samples'][12]['limit']=410

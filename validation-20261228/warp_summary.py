@@ -74,6 +74,7 @@ def verify(doc,trace):
         a,b,t,z,e=(r[k] for k in ['start','begin','end','checked','event'])
         need(all(number(v) for v in (a,b,t,z,e)) and 0<e<NS and
              last<=a<=cp[13+2*i][0]<=cp[13+2*i][1]<=b<t<=cp[14+2*i][0]<=cp[14+2*i][1]<=z,'timing')
+        need(least_ps(e)<=(t-b+1_000_000)*1000,'event outside synchronization')
         last=z
         arm=arms[tag];cap=doc['capacity'][tag]*arm['nt']//32
         need(number(cap) and 0<cap<=48,'capacity')

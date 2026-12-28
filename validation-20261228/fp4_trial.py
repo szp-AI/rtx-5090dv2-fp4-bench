@@ -72,6 +72,7 @@ def result(d,phase,pick=None):
         a,b,c,e=(row[t] for t in ('include_start','begin_ns','end_ns','checked_ns'))
         need(last<=a<=cp[13+2*j][0]<=cp[13+2*j][1]<=b<c<=cp[14+2*j][0]<=cp[14+2*j][1]<=e,'brackets')
         need(0<row['wall_ns']==c-b<1_400_000_000 and 0<row['event_ns']<1_200_000_000,'times')
+        need(least_ps(row['event_ns'])<=(c-b+1_000_000)*1000,'event outside synchronized batch')
         last=e
         if s[0] in ('screen','paired'):groups.append(row)
     need(last<cp[-2][0],'end checks')

@@ -9,7 +9,7 @@ from copy import deepcopy
 import sys,argparse,json
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
-from stream_protocol import need,read,save,sha,encode,number,NS
+from stream_protocol import need,read,save,sha,encode,number,NS,least_ps
 import k780_compile as build,matched,stream_meter
 from stream_device import fixed,wait_idle,R61
 STATIC=read(root/'k780_build.json')
@@ -83,6 +83,7 @@ def check_rows(records,metadata,other=None):
         need(all(number(rec[k]) for k in ('count','begin','end','wall_ns','event_ns','selected')),'timing types')
         need(rec['count']==4 and rec['selected']==metadata[s['index']]['selections']*4,'checked groups')
         need(0<rec['event_ns']<800_000_000 and 0<rec['end']-rec['begin']==rec['wall_ns']<NS,'batch duration')
+        need(least_ps(rec['event_ns'])<=(rec['wall_ns']+1_000_000)*1000,'event outside batch')
         w,c,hz,u,flags,limit=rec['pre']
         need(all(type(x) in (int,float) and 0<=x<1e16 for x in rec['pre']) and 0<=w<2000 and c<63 and number(flags)
              and not flags&232 and limit==400 and u<=100,'host health')
