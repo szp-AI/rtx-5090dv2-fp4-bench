@@ -1,0 +1,48 @@
+{
+  "cpu_only": true,
+  "ctas": 170,
+  "fixture_sha256": "2f3426f72b3e7d267891273d90d601f8a6c4c1050de98086b92c5b3c9a9941e7",
+  "negatives_rejected": [
+    "wrong_group",
+    "duplicate_fragment",
+    "lane_order",
+    "reversed_B_words",
+    "swapped_panel_prefix",
+    "strip_owner",
+    "strip_output_sites",
+    "strip_dp_sites_same_warp_counts"
+  ],
+  "outputs": 2785280,
+  "records": [
+    {
+      "output_sha256": {
+        "1": "86708029bd6e1fb254d9fd90fd113cab53a53207e62bca44ad4e3ef529ee2e3d",
+        "8192": "68f0cdacedeb9b23ef240ca088b944aac3bbbf176853f521df8ba8512e84ff75"
+      },
+      "seed": 748731,
+      "t_sha256": "c1f3c28e3523ec71a9665528de2131f8e2a853c96fa877f069308bc93577bad0"
+    },
+    {
+      "output_sha256": {
+        "1": "6b4ed90267751a2eadc9e187efcf35b8d8f09a8141cc915a6be2381c11db3e25",
+        "8192": "2d1ea7ba6864c68e5b63fb6e1efd7fbf10b1f6a4836d9c1681c53993add96d12"
+      },
+      "seed": 297208,
+      "t_sha256": "59f6a55bd6570e6e541f225c315eca690336c3b0ee50653d6ca939b5b4486724"
+    }
+  ],
+  "routes": [
+    "imma_equal",
+    "mixed_8",
+    "imma_8",
+    "mixed_9",
+    "imma_9",
+    "mixed_10",
+    "imma_10",
+    "v0",
+    "u8",
+    "u9",
+    "u10"
+  ],
+  "threads": 512
+}
