@@ -1,0 +1,783 @@
+{
+  "device_run": false,
+  "qualification": null,
+  "normalized_routes_sha256": "ef56313e2e671f7dc7842492b12158ce81c908bc7c1ff6d03bf05a7c6f1f5a8b",
+  "equal_384_position_sequences": {
+    "slot": [
+      [
+        "rot1",
+        "rot2",
+        "rot4",
+        "rot5",
+        "rot6",
+        "cols",
+        "part1",
+        "part2",
+        "near1",
+        "near2"
+      ]
+    ],
+    "distance": [
+      [
+        "rot1",
+        "rot2",
+        "rot4",
+        "rot5",
+        "rot6",
+        "cols",
+        "part1",
+        "near1",
+        "near2"
+      ],
+      [
+        "part2"
+      ]
+    ],
+    "panel": [
+      [
+        "rot1",
+        "rot2",
+        "rot4",
+        "rot5",
+        "rot6",
+        "cols"
+      ],
+      [
+        "part1"
+      ],
+      [
+        "part2"
+      ],
+      [
+        "near1"
+      ],
+      [
+        "near2"
+      ]
+    ],
+    "row": [
+      [
+        "rot1",
+        "rot2",
+        "cols"
+      ],
+      [
+        "rot4",
+        "rot5",
+        "rot6"
+      ],
+      [
+        "part1"
+      ],
+      [
+        "part2"
+      ],
+      [
+        "near1"
+      ],
+      [
+        "near2"
+      ]
+    ],
+    "column": [
+      [
+        "rot1",
+        "rot5"
+      ],
+      [
+        "rot2",
+        "rot6"
+      ],
+      [
+        "rot4",
+        "cols"
+      ],
+      [
+        "part1"
+      ],
+      [
+        "part2"
+      ],
+      [
+        "near1"
+      ],
+      [
+        "near2"
+      ]
+    ],
+    "scale_hint": [
+      [
+        "rot1",
+        "rot2",
+        "rot4",
+        "rot5",
+        "rot6",
+        "cols"
+      ],
+      [
+        "part1"
+      ],
+      [
+        "part2"
+      ],
+      [
+        "near1"
+      ],
+      [
+        "near2"
+      ]
+    ],
+    "cd": [
+      [
+        "rot1"
+      ],
+      [
+        "rot2",
+        "rot5"
+      ],
+      [
+        "rot4"
+      ],
+      [
+        "rot6"
+      ],
+      [
+        "cols"
+      ],
+      [
+        "part1"
+      ],
+      [
+        "part2"
+      ],
+      [
+        "near1"
+      ],
+      [
+        "near2"
+      ]
+    ],
+    "move": [
+      [
+        "rot1",
+        "rot2",
+        "rot4",
+        "rot5",
+        "rot6",
+        "cols",
+        "part1",
+        "near1",
+        "near2"
+      ],
+      [
+        "part2"
+      ]
+    ]
+  },
+  "variants": {
+    "rot1": {
+      "source": "1568e9a063cd9b33100006c101d6162c097459b7fd76e4287d77411a47303b72",
+      "image": "ab48481a8775c9e743a45269a90ea53ad88d23214a013d20a3fec45e062ab12f",
+      "text": "d2b690503834c19517af11db33955af80c7682efc0371f1fbcd0b9d529900f7d",
+      "loop": "042e9c067055ba45826720cbd965250cce3821ac91dcbe514de57e1a2408936e",
+      "reg": 214,
+      "mma": 384,
+      "slots": 392,
+      "renamed": 45,
+      "distinct_d": 31,
+      "chains": 24,
+      "scale_reuse_flags": 18,
+      "B_reuse_flags": 0,
+      "adjacent_same_A_B_meta_sa_sb": [
+        0,
+        0,
+        0,
+        19,
+        19
+      ],
+      "fragment_short_count_max": [
+        [
+          4,
+          13,
+          301
+        ],
+        [
+          12,
+          13,
+          300
+        ],
+        [
+          20,
+          13,
+          300
+        ]
+      ],
+      "max_other": 66,
+      "flagged_same_next": 18,
+      "panels": [
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 301
+        },
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 300
+        },
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 300
+        }
+      ],
+      "gap_range": [
+        3,
+        301
+      ],
+      "gap_histogram_sha256": "4bf601010dc19428e0b892c2022352a72e21ec4f7e93856948af9334d0b69bd4"
+    },
+    "rot2": {
+      "source": "5cabd55f040487217a6ebd2fe1d6084aa28c472440bef0ef31d047e7ec73d359",
+      "image": "fb3141fae20f2153e39d62667814a93fb32f0129cea145b4fbb09d890e06dae4",
+      "text": "734305afad8f9bdb329a2409e2d68f7f4e023d3879890d7e1865fdf5cf8922e0",
+      "loop": "f57dd4355c6194926bdf65d7672996de7219fcc654688b933493b0442ea8d98c",
+      "reg": 214,
+      "mma": 384,
+      "slots": 392,
+      "renamed": 45,
+      "distinct_d": 31,
+      "chains": 24,
+      "scale_reuse_flags": 18,
+      "B_reuse_flags": 14,
+      "adjacent_same_A_B_meta_sa_sb": [
+        0,
+        14,
+        0,
+        19,
+        19
+      ],
+      "fragment_short_count_max": [
+        [
+          4,
+          13,
+          301
+        ],
+        [
+          12,
+          13,
+          300
+        ],
+        [
+          20,
+          13,
+          300
+        ]
+      ],
+      "max_other": 66,
+      "flagged_same_next": 18,
+      "panels": [
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 301
+        },
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 300
+        },
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 300
+        }
+      ],
+      "gap_range": [
+        3,
+        301
+      ],
+      "gap_histogram_sha256": "4bf601010dc19428e0b892c2022352a72e21ec4f7e93856948af9334d0b69bd4"
+    },
+    "rot4": {
+      "source": "175c42415e4c8bda2e516d85e62be1a6efe0d89db6567b7625065f7ff1542edd",
+      "image": "779781062a575b0ed9e6d313d793293781b83124bb672a0371e44e30dd954d46",
+      "text": "ae11ae38bafac4eaabd33acc08bd786f18d8baeeff7643ab8c4455473638fbf6",
+      "loop": "53e9039060cdaccd7e59908f0956fe3ea9b797c258cc11492b0bd109cc75a88e",
+      "reg": 214,
+      "mma": 384,
+      "slots": 392,
+      "renamed": 45,
+      "distinct_d": 31,
+      "chains": 24,
+      "scale_reuse_flags": 18,
+      "B_reuse_flags": 2,
+      "adjacent_same_A_B_meta_sa_sb": [
+        0,
+        3,
+        0,
+        19,
+        19
+      ],
+      "fragment_short_count_max": [
+        [
+          0,
+          13,
+          301
+        ],
+        [
+          8,
+          13,
+          300
+        ],
+        [
+          16,
+          13,
+          300
+        ]
+      ],
+      "max_other": 66,
+      "flagged_same_next": 18,
+      "panels": [
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 301
+        },
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 300
+        },
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 300
+        }
+      ],
+      "gap_range": [
+        3,
+        301
+      ],
+      "gap_histogram_sha256": "4bf601010dc19428e0b892c2022352a72e21ec4f7e93856948af9334d0b69bd4"
+    },
+    "rot5": {
+      "source": "c08f2c631b82fe9f6252f065886969a0e6894cdcb2836990e6fdffaaec7bd9da",
+      "image": "297738970e49490b02b79e2503f5b25f5fdc8a26f7a5e4c78bd72c628e689644",
+      "text": "e79c15298afc9efe9931b1d0c71715dfab65ba4153b7e4f4d1c10b69c31e804b",
+      "loop": "c6d8cf4c849295215611cc5df7dda3f4f1d72da052337264f025b068c96e5b33",
+      "reg": 214,
+      "mma": 384,
+      "slots": 392,
+      "renamed": 45,
+      "distinct_d": 31,
+      "chains": 24,
+      "scale_reuse_flags": 18,
+      "B_reuse_flags": 0,
+      "adjacent_same_A_B_meta_sa_sb": [
+        0,
+        0,
+        0,
+        19,
+        19
+      ],
+      "fragment_short_count_max": [
+        [
+          0,
+          13,
+          301
+        ],
+        [
+          8,
+          13,
+          300
+        ],
+        [
+          16,
+          13,
+          300
+        ]
+      ],
+      "max_other": 66,
+      "flagged_same_next": 18,
+      "panels": [
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 301
+        },
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 300
+        },
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 300
+        }
+      ],
+      "gap_range": [
+        3,
+        301
+      ],
+      "gap_histogram_sha256": "4bf601010dc19428e0b892c2022352a72e21ec4f7e93856948af9334d0b69bd4"
+    },
+    "rot6": {
+      "source": "a58b042ae5c57785beae0beb7b931fe0a9aac49c2bb540cd70fc64164058af92",
+      "image": "0aa980c0528975441c61144f28ac671c1fd20fb5cdbed34116b231784a7685ae",
+      "text": "1cc03cf39bf423d1a791ce5bd1cdcc9ebc94a3bddbbed4a048dee86477ff0ee5",
+      "loop": "18efee8eea1e141d75563533d7c04919d51a26280fead7111470e2b0d9d26d8f",
+      "reg": 214,
+      "mma": 384,
+      "slots": 392,
+      "renamed": 45,
+      "distinct_d": 31,
+      "chains": 24,
+      "scale_reuse_flags": 18,
+      "B_reuse_flags": 14,
+      "adjacent_same_A_B_meta_sa_sb": [
+        0,
+        14,
+        0,
+        19,
+        19
+      ],
+      "fragment_short_count_max": [
+        [
+          0,
+          13,
+          301
+        ],
+        [
+          8,
+          13,
+          300
+        ],
+        [
+          16,
+          13,
+          300
+        ]
+      ],
+      "max_other": 66,
+      "flagged_same_next": 18,
+      "panels": [
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 301
+        },
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 300
+        },
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 300
+        }
+      ],
+      "gap_range": [
+        3,
+        301
+      ],
+      "gap_histogram_sha256": "4bf601010dc19428e0b892c2022352a72e21ec4f7e93856948af9334d0b69bd4"
+    },
+    "cols": {
+      "source": "ba7ce253b24b6dcf99fbc3671000947bf865f092cca5438222161dfef302467a",
+      "image": "7c03a7ef1ff6f70ef8ded49058d4645f813e6f3dc15bd9f7cad55245e227ab11",
+      "text": "6efdeb3602aa7542552dd1faf25ab3661452a36bc65e95040c08db369d2fd7cf",
+      "loop": "490a842c463663b43b58dd4050890fd461ffbaf6c372e7e14ad3a16608bb3297",
+      "reg": 214,
+      "mma": 384,
+      "slots": 392,
+      "renamed": 45,
+      "distinct_d": 31,
+      "chains": 24,
+      "scale_reuse_flags": 18,
+      "B_reuse_flags": 2,
+      "adjacent_same_A_B_meta_sa_sb": [
+        0,
+        3,
+        0,
+        19,
+        19
+      ],
+      "fragment_short_count_max": [
+        [
+          4,
+          13,
+          301
+        ],
+        [
+          12,
+          13,
+          300
+        ],
+        [
+          20,
+          13,
+          300
+        ]
+      ],
+      "max_other": 66,
+      "flagged_same_next": 18,
+      "panels": [
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 301
+        },
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 300
+        },
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 300
+        }
+      ],
+      "gap_range": [
+        3,
+        301
+      ],
+      "gap_histogram_sha256": "4bf601010dc19428e0b892c2022352a72e21ec4f7e93856948af9334d0b69bd4"
+    },
+    "part1": {
+      "source": "aff7a17d46069f696ea291211400574e31ede025d6424faf98ec439a59177142",
+      "image": "3b8a665fdf1043d52a9518117ad339d344eee56fdc476670a61b051cd5d048ee",
+      "text": "5d2f87d87ea3f0065ac56b3fc3369239715f5b96b19a3a3c22aa325bd47054ff",
+      "loop": "03ac9455e92129f371ebe6450cd0813e636bf37abb8aaae3b27b29d5285d6d0d",
+      "reg": 214,
+      "mma": 384,
+      "slots": 392,
+      "renamed": 45,
+      "distinct_d": 31,
+      "chains": 24,
+      "scale_reuse_flags": 32,
+      "B_reuse_flags": 0,
+      "adjacent_same_A_B_meta_sa_sb": [
+        16,
+        0,
+        16,
+        32,
+        32
+      ],
+      "fragment_short_count_max": [
+        [
+          4,
+          13,
+          300
+        ],
+        [
+          12,
+          13,
+          300
+        ],
+        [
+          20,
+          13,
+          301
+        ]
+      ],
+      "max_other": 66,
+      "flagged_same_next": 32,
+      "panels": [
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 300
+        },
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 300
+        },
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 301
+        }
+      ],
+      "gap_range": [
+        3,
+        301
+      ],
+      "gap_histogram_sha256": "4bf601010dc19428e0b892c2022352a72e21ec4f7e93856948af9334d0b69bd4"
+    },
+    "part2": {
+      "source": "718e0df00ba090c2e00f302137a1050d7cd8fe7df5d8a0b4c9cc996473ebd3f3",
+      "image": "a87bf444e7aed93cd8887ec8cb805e52451a7a43f4561d6a148df5aad88e4885",
+      "text": "27a999aec1641f01234f506c6cb21557cb21b1c28d2300d0279bc12d76184ef8",
+      "loop": "67fa59ddc934b4320728d29f7df0becaacbadd1ae1edd04dc437e08f3053d2a9",
+      "reg": 214,
+      "mma": 384,
+      "slots": 392,
+      "renamed": 36,
+      "distinct_d": 31,
+      "chains": 24,
+      "scale_reuse_flags": 33,
+      "B_reuse_flags": 0,
+      "adjacent_same_A_B_meta_sa_sb": [
+        32,
+        0,
+        32,
+        33,
+        33
+      ],
+      "fragment_short_count_max": [],
+      "max_other": 36,
+      "flagged_same_next": 33,
+      "panels": [
+        {
+          "short_edges": 0,
+          "affected_chains": 0,
+          "longest": 36
+        },
+        {
+          "short_edges": 0,
+          "affected_chains": 0,
+          "longest": 36
+        },
+        {
+          "short_edges": 0,
+          "affected_chains": 0,
+          "longest": 35
+        }
+      ],
+      "gap_range": [
+        12,
+        36
+      ],
+      "gap_histogram_sha256": "77c48f51dd12f00cf013c67201015aa48975cf37b3a60be9fdff733eee36aeee"
+    },
+    "near1": {
+      "source": "dfc38ac8b804ced4c18153f05a88117bae27919361fb06a3cd21441fbbef704b",
+      "image": "b4ad5b80b744fb4d45a62470148c3f62be1be3d38528aaf29563c39d4da636b3",
+      "text": "f0cdb56d31e413228017c07c8cb81898c90734a454bc09a5bd3c1e4253bdd564",
+      "loop": "2a86232db93c928fe5207c20ba6d0a540fe18fd7957947c1cc3e0f7975f8d38d",
+      "reg": 214,
+      "mma": 384,
+      "slots": 392,
+      "renamed": 45,
+      "distinct_d": 31,
+      "chains": 24,
+      "scale_reuse_flags": 20,
+      "B_reuse_flags": 2,
+      "adjacent_same_A_B_meta_sa_sb": [
+        0,
+        3,
+        0,
+        21,
+        21
+      ],
+      "fragment_short_count_max": [
+        [
+          4,
+          13,
+          301
+        ],
+        [
+          12,
+          13,
+          300
+        ],
+        [
+          20,
+          13,
+          300
+        ]
+      ],
+      "max_other": 66,
+      "flagged_same_next": 20,
+      "panels": [
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 301
+        },
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 300
+        },
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 300
+        }
+      ],
+      "gap_range": [
+        3,
+        301
+      ],
+      "gap_histogram_sha256": "4bf601010dc19428e0b892c2022352a72e21ec4f7e93856948af9334d0b69bd4"
+    },
+    "near2": {
+      "source": "2577330de362ec3c1305e05623207a774b3cb1953355be2a2ae07df9d881485a",
+      "image": "7576a4632d2a5ab6f5a0f48d90f279a6a079c08de9c202160b5cbe556fada515",
+      "text": "35fab423a6a831af4827a7bbe4779f485a1d9d24e413f29f27e0fe272b7084ce",
+      "loop": "3495df0f0a7b298f3bfc361ebab0c4abed573d136699fbcb0d5abdc7edb26f33",
+      "reg": 214,
+      "mma": 384,
+      "slots": 392,
+      "renamed": 45,
+      "distinct_d": 31,
+      "chains": 24,
+      "scale_reuse_flags": 19,
+      "B_reuse_flags": 2,
+      "adjacent_same_A_B_meta_sa_sb": [
+        16,
+        3,
+        16,
+        21,
+        21
+      ],
+      "fragment_short_count_max": [
+        [
+          4,
+          13,
+          301
+        ],
+        [
+          12,
+          13,
+          300
+        ],
+        [
+          20,
+          13,
+          300
+        ]
+      ],
+      "max_other": 66,
+      "flagged_same_next": 19,
+      "panels": [
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 301
+        },
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 300
+        },
+        {
+          "short_edges": 13,
+          "affected_chains": 1,
+          "longest": 300
+        }
+      ],
+      "gap_range": [
+        3,
+        301
+      ],
+      "gap_histogram_sha256": "4bf601010dc19428e0b892c2022352a72e21ec4f7e93856948af9334d0b69bd4"
+    }
+  }
+}

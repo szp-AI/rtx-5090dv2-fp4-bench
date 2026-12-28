@@ -1,0 +1,76 @@
+{
+  "device_run": false,
+  "qualification": null,
+  "arms": {
+    "q0": {
+      "image": "65bf366cb274aedc80b4b7b8f6f62bcff6f2bbea27cff1831dff7c6a8e651f30",
+      "grid": 510,
+      "nt": 128,
+      "reg": 134,
+      "expected": 3
+    },
+    "rot0": {
+      "image": "7c03a7ef1ff6f70ef8ded49058d4645f813e6f3dc15bd9f7cad55245e227ab11",
+      "source": "0637198d4dd48f3c45738133cfcb23af72989fbac2f710a82be7e305d43f3020",
+      "grid": 340,
+      "nt": 128,
+      "register_only_bound": 2,
+      "row_level": 0,
+      "column_level": 0
+    },
+    "rot4": {
+      "image": "779781062a575b0ed9e6d313d793293781b83124bb672a0371e44e30dd954d46",
+      "source": "175c42415e4c8bda2e516d85e62be1a6efe0d89db6567b7625065f7ff1542edd",
+      "grid": 340,
+      "nt": 128,
+      "register_only_bound": 2,
+      "row_level": 1,
+      "column_level": 0
+    },
+    "rot1": {
+      "image": "ab48481a8775c9e743a45269a90ea53ad88d23214a013d20a3fec45e062ab12f",
+      "source": "1568e9a063cd9b33100006c101d6162c097459b7fd76e4287d77411a47303b72",
+      "grid": 340,
+      "nt": 128,
+      "register_only_bound": 2,
+      "row_level": 0,
+      "column_level": 1
+    },
+    "rot5": {
+      "image": "297738970e49490b02b79e2503f5b25f5fdc8a26f7a5e4c78bd72c628e689644",
+      "source": "c08f2c631b82fe9f6252f065886969a0e6894cdcb2836990e6fdffaaec7bd9da",
+      "grid": 340,
+      "nt": 128,
+      "register_only_bound": 2,
+      "row_level": 1,
+      "column_level": 1
+    },
+    "rot2": {
+      "image": "fb3141fae20f2153e39d62667814a93fb32f0129cea145b4fbb09d890e06dae4",
+      "source": "5cabd55f040487217a6ebd2fe1d6084aa28c472440bef0ef31d047e7ec73d359",
+      "grid": 340,
+      "nt": 128,
+      "register_only_bound": 2,
+      "row_level": 0,
+      "column_level": 2
+    },
+    "rot6": {
+      "image": "0aa980c0528975441c61144f28ac671c1fd20fb5cdbed34116b231784a7685ae",
+      "source": "a58b042ae5c57785beae0beb7b931fe0a9aac49c2bb540cd70fc64164058af92",
+      "grid": 340,
+      "nt": 128,
+      "register_only_bound": 2,
+      "row_level": 1,
+      "column_level": 2
+    }
+  },
+  "inputs": {
+    "order25.json": "a5975f89ce32d72f69173d0c98ce2cd2369768421eb2ff9eb96f1ccdd23b1ccd",
+    "flow.json": "48f8c76d220f7e3b4eec402b4f4601f6f27f20ed67d992acbc603ff84e0edad4",
+    "design24.py": "b89785ce1690f38865ea3e8a56f2294efddd32c2b86ee7d1d212738aee1e258f"
+  },
+  "planned_launches": 1454,
+  "scored": 672,
+  "planned_main_per_arm_per_direction": 42,
+  "plan_sha256": "95de520c9f9edaaec738f53933a1cdd92a754fd04705d37e21ed5eb5c1088b78"
+}
