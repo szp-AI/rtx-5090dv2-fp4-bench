@@ -129,4 +129,4 @@ if(require.main===module){
   verify(x,y,a,b,report,BigInt(sec)*B);
   console.log('Verified',x.length,y.length,'readings',report.elapsed_day.mean_W,'W',report.all_limits_sampled_400);
 }
-module.exports={verify};
+module.exports={verify,load};

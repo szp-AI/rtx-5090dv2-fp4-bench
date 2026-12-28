@@ -25,6 +25,21 @@
 - UTC 日的起止时间都取前后真实采样点包围，由累计能量差和单调计时区间给出均值范围。另从第一个起点之后的确定读数开始，取恰好 86,400 单调秒再核对一次。实际结果需同时报告两种时间，不能把 UTC 校时增加的时间无条件当作额外的有效工作量。
 - 范围只表示这一组假设下的计时与采样误差，不能代替外接电表精度，也不包含整机电耗。原始功耗表、单调时间、UTC 时间与账户资料不公开。只在本机使用。
 
+## 86,400 秒内回执与板卡能耗的对应关系
+
+[配对程序](coincident_day.py)使用上述单调时钟区间的同一次起点能量读取。终点取严格早于、严格晚于 86,400 秒的相邻读取，边界两侧都检查时钟连续性。对日志里以整秒记录的 t，先假设事件发生在从 t 到下一秒的左闭右开区间。只把必然完全落在窗口里的回执计入下界。与窗口有可能相交的回执全部计入上界。另将每个日志区间前后各放宽 1 秒和 5 秒比较。若遇到端点附近时钟跳变或无法确认先后，程序停止计算。时钟假设只能检验误差敏感性，不能保证日志及时落盘或回执真实入账。
+
+每 TH 板卡焦耳数的下界用最小板卡能量除以最大接收工作量，上界反过来。以 400 W 平均功耗运行至 400 TH/s 时为 1 J/TH。能量计指向显卡，回执带有随机波动，无须再按费率扣减。上述数值与固定挖矿窗口分别列出，不用来替换它。
+
+```text
+python -I -B test_coincident_day.py
+python -I -B test_joint_files.py
+python -I -B coincident_day.py elapsed.json --from-traces filtered.json.gz EPOCH CAPTURE_A CAPTURE_B UNIX_SECOND_2 power-day.json
+node coincident_check.cjs filtered.json.gz EPOCH CAPTURE_A CAPTURE_B UNIX_SECOND_2 power-day.json elapsed.json
+```
+
+EPOCH 为本地日志相对时标的 Unix 秒原点。第二个测试在临时目录内验证模拟日志、两路含校时的功率记录及损坏的计数。Node 端以 BigInt 逐秒独立求和，需 Node.js 24 或兼容的较新版本。
+
 ## 离线检查
 
 ```text
