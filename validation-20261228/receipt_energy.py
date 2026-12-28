@@ -102,7 +102,9 @@ def export(log,meters,epoch,traces,anchor,complete):
             closure=merging(log,left,right,fail),meters=values)
     return out
 def build(src,epoch,api,banks,anchor,complete):
+    import fixed_time as schedule
     log=Log(read(src));traces=table(api,FIELDS)
+    schedule.require_plan(log.binding,epoch,anchor,schedule.ADDITIONAL)
     require(len(banks)==(2 if complete else 1),'sensors')
     m=[]
     for k,((power,method),step) in enumerate(zip(banks,STEPS)):

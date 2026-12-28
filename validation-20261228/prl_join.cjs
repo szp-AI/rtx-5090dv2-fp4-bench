@@ -38,15 +38,16 @@ function series(rows,w,m){
 function limits(data,l,h){
   const a=data[l],b=data[h],missing=Number(b[0]-a[0])-(h-l),samples=h-l+1;
   const energy_mJ=Number(b[4]-a[4]),duration_ns_x2=Number((b[1]-a[1])+(b[2]-a[2]));
-  let limit_deviations=0,software_power_flag=0,other_flags_232=0;
+  let limit_deviations=0,software_power_flag=0,other_flags_232=0,max_gap_ns=0;
   for(let j=l;j<=h;j++){
     let v=data[j];
+    if(j>l)max_gap_ns=Math.max(max_gap_ns,Number(v[2]-data[j-1][1]));
     if(v[5]!==400000n||v[6]!==400000n)limit_deviations++;
     if(v[14]&4n)software_power_flag++;
     if(v[14]&232n)other_flags_232++;
   }
   return {first:Number(a[0]),last:Number(b[0]),samples,missing,energy_mJ,duration_ns_x2,limit_deviations,
-    software_power_flag,other_flags_232,mean_power_W:duration_ns_x2?energy_mJ*2e6/duration_ns_x2:null};
+    max_gap_ns,software_power_flag,other_flags_232,mean_power_W:duration_ns_x2?energy_mJ*2e6/duration_ns_x2:null};
 }
 function replay(api,nv,origin){
   const as=rows=>rows.map(row=>row.map(x=>x===''||x===null?null:BigInt(x)));
@@ -89,9 +90,11 @@ function replay(api,nv,origin){
   const blocks=starts.map((x,i)=>limits(v,joins[x][1],joins[(starts[i+1]??joins.length)-1][1]));
   const first=Math.max(0,low-1),last=Math.min(v.length-1,high+1);
   const candidate_envelope=high>=0?limits(v,first,last):null;
-  const continuous_pairing=!!(blocks.length===1&&joins.length===a.length&&candidate_envelope&&!candidate_envelope.missing&&p[first]===p[last]);
-  const aligned_samples_at_400W=continuous_pairing&&whole.limit_deviations===0&&!whole.missing&&a[0][0]===0n&&v[0][0]===0n;
-  return {version:2,clock_cuts,api_cuts,excluded,utc_nonincreasing_all,whole,blocks,limit_deviations:whole.limit_deviations,
+  let api_gap_bound_ns=0;
+  for(let k=1;k<a.length;k++)api_gap_bound_ns=Math.max(api_gap_bound_ns,Number(a[k][2]-a[k-1][1]));
+  const continuous_pairing=!!(api_gap_bound_ns<1e10&&blocks.length===1&&joins.length===a.length&&candidate_envelope&&!candidate_envelope.missing&&candidate_envelope.max_gap_ns<2e9&&p[first]===p[last]);
+  const aligned_samples_at_400W=continuous_pairing&&whole.max_gap_ns<2e9&&whole.limit_deviations===0&&!whole.missing&&a[0][0]===0n&&v[0][0]===0n;
+  return {version:3,api_gap_bound_ns,clock_cuts,api_cuts,excluded,utc_nonincreasing_all,whole,blocks,limit_deviations:whole.limit_deviations,
       candidate_envelope,continuous_pairing,aligned_samples_at_400W,mean_power_W:continuous_pairing?blocks[0].mean_power_W:null,
       comparisons:joins.length,unmatched:a.length-joins.length,
       links_hash:digest(joins),api_hash:digest(a),sample_hash:digest(v)};

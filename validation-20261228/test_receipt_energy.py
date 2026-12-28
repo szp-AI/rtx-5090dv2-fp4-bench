@@ -64,18 +64,22 @@ def dual():
     with tempfile.TemporaryDirectory() as d:
         d=Path(d)
         buf=d/'hist.json.gz'
-        buf.write_bytes(gzip.compress(json.dumps(dict(parts=log.parts)).encode()))
+        import fixed_time as clocks
+        raw=dict(schema='peakminer-numeric-1',unit=WORK,parts=log.parts)
+        raw['binding']=clocks.bind(raw,12345,'00'*32)
+        buf.write_bytes(gzip.compress(json.dumps(raw).encode()))
         trace=d/'api.csv'
         with trace.open('w',newline='') as f:
-            a=csv.writer(f);a.writerow(r.FIELDS);a.writerows(api)
+            a=csv.writer(f);a.writerow(r.FIELDS)
+            for k in api:a.writerow([*k[:3],k[3]+12345*B,k[4]])
         power=d/'power.csv';meta=d/'method.json'
         with power.open('w',newline='') as f:
             w=csv.writer(f);w.writerow(r.NVML)
             for z,t in zip(meters[0][0],meters[0][1]):w.writerow(z[:15]+[t*B+1000000])
-        meta.write_text('{"utc_origin_ns":0}')
+        meta.write_text('{"utc_origin_ns":12345000000000}')
         out=d/'public.json';out.write_text(json.dumps(record))
         args=['node','--permission','--allow-fs-read='+str(d),'--allow-fs-read='+str(root),str(root/'receipt_v8.cjs'),
-            str(out),str(buf),'0',str(trace),str(power),str(meta),str(anchor),str(d)]
+            str(out),str(buf),'12345',str(trace),str(power),str(meta),str(anchor),str(d),'--synthetic']
         subprocess.run(args,check=True)
         record['periods']['second']['meters'][1]['windows'][0][4]+=1
         out.write_text(json.dumps(record))

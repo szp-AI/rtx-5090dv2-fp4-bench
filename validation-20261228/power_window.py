@@ -99,6 +99,7 @@ def calculate(x,y,a,b,start=None,duration=DAY):
     out=dict(version=1,calibration=align,rebasing=match,whole=full,hashes=list(map(digest_values,[x,y])))
     if start is None:return out
     require(type(start) is int and type(duration) is int and duration>0,'interval')
+    out['requested_anchor_ns']=str(start)
     end=start+duration*B
     l0,l1=endpoints(start,a,x);h0,h1=endpoints(end,b,y)
     require(l1<len(x)-1 and h0>0 and hi+y[0][2]<x[-1][1] and

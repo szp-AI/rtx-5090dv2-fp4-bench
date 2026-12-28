@@ -6,6 +6,8 @@ from collections import Counter
 from fractions import Fraction
 import math,bisect,gzip,json,sys
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import fixed_time as fixed
 DAY=86400
 WORK=2097152*2**32
 SCALE=10**12
@@ -37,7 +39,7 @@ def bounds(n,d):
         return rate((lo+hi)/2,d)
     return [invert(n-1,.975) if n else 0.,invert(n,.025)]
 def validate(d):
-    require(d['schema']=='peakminer-numeric-1' and d['unit']==WORK,'format')
+    require(d['schema']=='peakminer-numeric-1' and type(d['unit']) is int and d['unit']==WORK,'format')
     parts=d['parts'];prev=0
     for p in parts:
         a=p['first'];z=p['last']
@@ -47,6 +49,7 @@ def validate(d):
         for series in [p['jobs'],[r[0] for r in p['reports']],[r[0] for r in p['outcomes']]]:
             require(all(type(t)==int and a<=t<=z for t in series) and series==sorted(series),'time scope')
         require(all(0<b[0]-a[0]<=70 for a,b in zip(p['reports'],p['reports'][1:])),'report gap')
+        require(all(x[2]<=y[2] and x[3]<=y[3] for x,y in zip(p['reports'],p['reports'][1:])),'counter decrease')
         ok=[];bad=[]
         for t,k,lat,effort in p['outcomes']:
             require(k in ('ok','invalid','stale','closed','error'),'outcome')
@@ -57,7 +60,7 @@ def validate(d):
         for r in p['reports']:
             require(len(r)==10 and (r[1] is None or 0<=r[1]<50000),'meter scope')
             for h,v in ((r[2],ok),(r[3],bad)):
-                require(bisect.bisect_left(v,r[0])<=h<=bisect.bisect_right(v,r[0]),'cumulative counter')
+                require(type(h) is int and bisect.bisect_left(v,r[0])<=h<=bisect.bisect_right(v,r[0]),'cumulative counter')
     require(parts and parts[0]['first']==0,'start')
 def rolling(parts,L,R):
     # Each accepted share is present in every window ending during [t,t+DAY).
@@ -84,7 +87,15 @@ def rolling(parts,L,R):
 class Log:
     def __init__(self,source):
         validate(source)
+        self.binding=fixed.verify(source)
         self.parts=ps=source['parts']
+        self.tails=[]
+        self.supported=[]
+        for p in ps:
+            n=p['reports'][-1][2] if p['reports'] else 0
+            ok=[r for r in p['outcomes'] if r[1]=='ok']
+            self.tails.extend(v[0] for v in ok[n:])
+            self.supported.append(dict(p,outcomes=ok[:n]))
         self.events=[r for p in ps for r in p['outcomes']]
         self.receipts=[r[0] for r in self.events]
         self.left=ps[0]['reports'][0][0];self.right=ps[-1]['reports'][-1][0]
@@ -103,7 +114,10 @@ class Log:
                     base+=secs*b[1];cover+=secs;levels.append(b)
         s=R-L;ack=counts['ok'];outcomes=ack+counts['stale']+counts['invalid']
         require(0<=cover<=active<=s,'timeline')
+        tail=bisect.bisect_right(self.tails,R)-bisect.bisect_right(self.tails,L)
+        require(0<=tail<=ack,'unconfirmed')
         z=dict(left=L,right=R,seconds=s,versions=sorted(tags),sessions=segments,accepted=ack,
+               confirmed=ack-tail,unconfirmed=tail,confirmed_th=rate(ack-tail,s),
                stale=counts['stale'],invalid=counts['invalid'],errors=counts['closed']+counts['error'],
                closed=counts['closed'],accepted_th=rate(ack,s),including_all_th=rate(outcomes,s),
                area_tenths=base,meter_seconds=cover,session_gap_s=s-active,
@@ -114,15 +128,21 @@ class Log:
             z['jobs']=sum(bisect.bisect_right(p['jobs'],R)-bisect.bisect_right(p['jobs'],L) for p in self.parts)
             z['modeled_95_th']=bounds(ack,s)
             z['required_receipts']=(s*GOAL*SCALE+WORK-1)//WORK
-            z['verified_local_day']=s==DAY and ack>=TARGET
+            z['verified_local_day']=s==DAY and ack-tail>=TARGET
+            z['await_tail_confirmation']=s==DAY and ack>=TARGET and ack-tail<TARGET
         return z
     def audit(self,anchor):
         ps=self.parts;L=self.left;R=self.right
+        if self.binding:
+            fixed.require_plan(self.binding,self.binding['epoch'],*fixed.OFFSETS)
+            require(type(anchor) is int and anchor in fixed.OFFSETS,'undeclared day start')
         fixed_end=min(R,anchor+DAY)
         require(L<=anchor<fixed_end,'anchor')
         result=dict(first=L,last=R,day_minimum=TARGET,sessions=len(ps),all_history=self.interval(L,R,True),
                     fixed=self.interval(anchor,fixed_end,True),fixed_complete=fixed_end==anchor+DAY,
                     latest=self.interval(R-DAY,R,True),series={},disjoint=[],hourly=[])
+        if self.binding:
+            result.update(time_plan=fixed.plan_fields(),source_hash=self.binding['source_hash'])
         for name,group in [('pooled',ps)]+[(tag,[p for p in ps if p['version']==tag]) for tag in sorted(set(p['version'] for p in ps if p['version']))]:
             start=group[0]['reports'][0][0];end=group[-1]['reports'][-1][0]
             if end-start<DAY:continue
@@ -131,7 +151,10 @@ class Log:
             b=rolling(group,start,end)
             best=self.interval(b['best_end']-DAY,b['best_end'])
             require(best['accepted']==b['maximum'],'best reconstruction')
-            result['series'][name]=dict(distribution=b,peak=best,whole=self.interval(start,end,True))
+            confirmed=[p for p in self.supported if name=='pooled' or p['version']==name]
+            checked=rolling(confirmed,start,end)
+            require(checked['maximum']<=b['maximum'] and checked['pass_count']<=b['pass_count'],'supported')
+            result['series'][name]=dict(distribution=b,confirmed_distribution=checked,peak=best,whole=self.interval(start,end,True))
         for l in range(anchor,fixed_end,3600):result['hourly'].append(self.interval(l,min(l+3600,fixed_end)))
         for l in range(fixed_end-DAY,L-1,-DAY):result['disjoint'].append(self.interval(l,l+DAY))
         require(sum(x['accepted'] for x in result['hourly'])==result['fixed']['accepted'],'hour sum')

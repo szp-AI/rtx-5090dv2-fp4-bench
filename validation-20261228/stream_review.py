@@ -25,7 +25,13 @@ def validate(d,rows,raw,folders,verify_source=True):
     need((d['columns'],d['lanes'],d['rule'],d['fixture'],d['ring'],d['flight'])==(COLUMNS,LANES,RULE,MODE,RING,FLIGHT),'contract')
     if verify_source:
         need(set(d['sources'])=={'stream_protocol.py','stream_device.py','stream_run.py','fp4_registry.py','fp4_choices.py'},'source list')
-        for file,digest in d['sources'].items():need(sha((root/file).read_bytes())==digest,'source mismatch '+file)
+        for file,digest in d['sources'].items():
+            source=file
+            # V1 is only for one historical, immutable CPU-only rehearsal.
+            if file=='stream_protocol.py' and digest=='bb60b1f6ee5c6b8955e02e80b1dfa157ba25af164ebe75295c42ee00d6bbb006':
+                need(d['mode']=='host' and sha(encode(d))=='61efcc2285fb68ea70953e937ccae9c3194a669b6e4daa76fb44793218149369','obsolete protocol for device')
+                source='host_protocol_v1.txt'
+            need(sha((root/source).read_bytes())==digest,'source mismatch '+file)
     n=d['shots_saved']
     need(number(n) and n==len(rows) and sha(encode(rows))==d['times_sha256'] and sha(raw)==d['receipts_sha256'],'data binding')
     tag=d['contract']['tag'];image=d['contract']['image']

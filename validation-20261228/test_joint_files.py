@@ -29,16 +29,46 @@ def data(d):
     reports=[[j,2800,sum(v<=j for v in marks),0,56,50,400,14000,2800,900] for j in range(0,end+1,60)]
     doc=dict(schema='peakminer-numeric-1',unit=WORK,parts=[dict(first=0,last=end,version='synthetic',
         jobs=[1],reports=reports,outcomes=[[k,'ok',50,None] for k in marks])])
+    import fixed_time as plan
+    initial=n+1-plan.ADDITIONAL;delta=n-100-initial
+    session=doc['parts'][0];session['last']+=delta;session['jobs'][0]+=delta
+    for row in session['reports']+session['outcomes']:row[0]+=delta
+    doc['binding']=plan.bind(doc,initial,'33'*32)
     log=d/'test.json.gz';write_json(log,doc)
     day=p.evaluate(d/'left',d/'right',(n+1)*p.B)
     write_json(d/'energy.json',day)
-    q=c.build(log,n-100,d/'left',d/'right',n+1,day);r=c.verify(q)
+    def trial(offset,shift,demo=True):
+        return c.build(log,initial+offset,d/'left',d/'right',n+1+shift,day,demo=demo)
+    q=trial(0,0);r=c.verify(q,doc['binding']['plan'])
+    for off,move,test_mode in [(3,0,True),(3,3,True),(0,-1,True),(0,0,False)]:
+        try:trial(off,move,test_mode)
+        except ValueError:pass
+        else:raise AssertionError('shift accepted')
     require(q['jumps']==[1,0] and r['limit_checks'],'clock or energy')
     require(q['utc_accepted']>q['elapsed_accepted'][0][1],'UTC and monotonic are distinct')
     target=d/'public.json';write_json(target,q)
     args=['node','--permission','--allow-fs-read='+str(root),'--allow-fs-read='+str(d),str(root/'coincident_check.cjs'),
-          str(log),str(n-100),str(d/'left'),str(d/'right'),str(n+1),str(d/'energy.json'),str(target)]
+          str(log),str(initial),str(d/'left'),str(d/'right'),str(n+1),str(d/'energy.json'),str(target),'--synthetic']
     subprocess.run(args,check=True)
+    def reject(v):
+        probe=subprocess.run(v,capture_output=True)
+        require(probe.returncode and b'AssertionError' in probe.stderr,'expected Node rejection')
+    reject(args[:-1])
+    changed=args[:];changed[changed.index(str(initial))]=str(initial+3);reject(changed)
+    for field in ['unit','counter','origin']:
+        if field=='unit':doc['unit']=WORK+1
+        if field=='counter':session['reports'][-1][2]+=17
+        if field=='origin':doc['binding']['epoch']+=3
+        if field!='origin':doc['binding']=plan.bind(doc,initial,'33'*32)
+        write_json(log,doc)
+        try:trial(0,0)
+        except ValueError:pass
+        else:raise AssertionError('bad raw input')
+        reject(args)
+        doc['unit']=WORK
+        if field=='counter':session['reports'][-1][2]-=17
+        doc['binding']=plan.bind(doc,initial,'33'*32)
+        write_json(log,doc)
     q['elapsed_accepted'][0][0]-=1
     write_json(target,q)
     f=subprocess.run(args,capture_output=True)

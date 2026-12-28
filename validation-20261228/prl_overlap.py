@@ -41,6 +41,7 @@ def limits(nv):
     require(len(nv)>0,'no samples')
     a,b=nv[0],nv[-1];d=b[1]+b[2]-a[1]-a[2];energy=b[4]-a[4]
     return dict(first=a[0],last=b[0],samples=len(nv),missing=b[0]-a[0]+1-len(nv),
+        max_gap_ns=max((q[2]-p[1] for p,q in zip(nv,nv[1:])),default=0),
         limit_deviations=sum(v[5]!=400000 or v[6]!=400000 for v in nv),
         software_power_flag=sum(bool(v[14]&4) for v in nv),
         other_flags_232=sum(bool(v[14]&232) for v in nv),duration_ns_x2=d,
@@ -88,18 +89,19 @@ def align(api,nv,origin):
         seen=j
     blocks=[limits(nv[g[0]:g[-1]+1]) for g in groups]
     outer=limits(nv[max(0,all_lo-1):all_hi+2]) if all_hi>=0 else None
-    continuous=(len(blocks)==1 and len(links)==len(api) and not blocks[0]['missing']
-        and outer and not outer['missing'] and epoch[max(0,all_lo-1)]==epoch[min(len(nv)-1,all_hi+1)])
+    api_gap=max(y[2]-x[1] for x,y in zip(api,api[1:]))
+    continuous=(api_gap<10*B and len(blocks)==1 and len(links)==len(api) and not blocks[0]['missing']
+        and outer and not outer['missing'] and outer['max_gap_ns']<2*B and epoch[max(0,all_lo-1)]==epoch[min(len(nv)-1,all_hi+1)])
     valid=bool(continuous)
     active=blocks[0] if valid else None
     require(sum(reasons.values())+len(links)==len(api),'all requests accounted')
-    return dict(version=2,comparisons=len(links),unmatched=len(api)-len(links),excluded=reasons,
+    return dict(version=3,api_gap_bound_ns=api_gap,comparisons=len(links),unmatched=len(api)-len(links),excluded=reasons,
        sample_hash=digest_values(nv),api_hash=digest_values(api),links_hash=digest_values(links),
        utc_nonincreasing_all=sum(b<=a for a,b in zip(utc,utc[1:])),clock_cuts=cuts,api_cuts=breaks,
        max_skew_ms=max((abs(t)*1e-6 for _,_,t in links),default=None),
        mean_abs_skew_ms=sum(abs(t) for _,_,t in links)/len(links)/1e6 if links else None,
        whole=whole,candidate_envelope=outer,blocks=blocks,continuous_pairing=valid,
-       aligned_samples_at_400W=valid and not whole['missing'] and not whole['limit_deviations'] and nv[0][0]==api[0][0]==0,
+       aligned_samples_at_400W=valid and whole['max_gap_ns']<2*B and not whole['missing'] and not whole['limit_deviations'] and nv[0][0]==api[0][0]==0,
        limit_deviations=whole['limit_deviations'],mean_power_W=active['mean_power_W'] if active else None,
        sensor=dist([r[7]/1000 for r in nv]),temp=dist([r[10] for r in nv]),
        abs_diff={s:dist([abs(api[x][i]-nv[j][k]/div) for x,j,_ in links]) for s,i,k,div in
@@ -145,8 +147,11 @@ def pair(log,epoch,rows):
         response_ms=dist([v[18] for v in api]),age_s=dist(ages),match=verification)
     return metrics,api
 def evaluate(log,epoch,trace,power,method):
+    import fixed_time as schedule
+    token=schedule.require_plan(log.binding,epoch,*schedule.OFFSETS)
     raw=table(trace,FIELDS)
     r,api=pair(log,epoch,raw)
+    r.update(plan=schedule.plan_fields(token),source_hash=log.binding['source_hash'])
     content=Path(method).read_bytes();meta=json.loads(content)
     require(meta['step_ns']==B and type(meta['utc_origin_ns']) is int and meta['utc_origin_ns']>0
             and type(meta['duration']) is int and meta['duration']>0,'power timing')

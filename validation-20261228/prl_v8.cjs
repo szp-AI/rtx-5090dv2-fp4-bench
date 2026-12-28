@@ -3,11 +3,15 @@
 const fs = require('node:fs'), gz = require('node:zlib'), assert = require('node:assert/strict');
 const bytes = p => p.endsWith('.gz') ? gz.gunzipSync(fs.readFileSync(p)) : fs.readFileSync(p);
 const json = p => JSON.parse(bytes(p));
+const source=require('./prl_source.cjs');
 const unit = 1n<<53n, D=86400, goal=400000000000000n*BigInt(D);
 const need = Number((goal+unit-1n)/unit);
 const near = (a,b) => assert(Number.isFinite(a)&&Math.abs(a-b)<1e-8);
 const rate = (a,s) => Number(BigInt(a)*unit)/s/1e12;
 function replay(data,report){
+  const sealed=source.checked(data,data.binding.epoch);
+  assert.deepEqual(report.time_plan,sealed.plan);assert.equal(report.source_hash,sealed.hash);
+  assert([sealed.plan.fixed,sealed.plan.additional].includes(report.fixed.left));
   assert.equal(need,3837); assert.equal(report.day_minimum,need);
   assert.equal(data.unit,Number(unit)); assert.equal(data.schema,'peakminer-numeric-1');
   const parts=data.parts, L=parts[0].reports[0][0], R=parts.at(-1).reports.at(-1)[0];
@@ -40,11 +44,19 @@ function replay(data,report){
       checks++;
     }
   }
-  for(let t=1;t<=R;t++){A[t]+=A[t-1];B[t]+=B[t-1];C[t]+=C[t-1]}
+  const tails=new Int32Array(R+1);
+  for(const t of sealed.tail)if(t<=R)tails[t]++;
+  for(let t=1;t<=R;t++){A[t]+=A[t-1];B[t]+=B[t-1];C[t]+=C[t-1];tails[t]+=tails[t-1]}
   const verify = x=>{
     const l=x.left,r=x.right;
     assert(l>=L && r<=R && r>l);
     assert.equal(x.seconds,r-l); assert.equal(A[r]-A[l],x.accepted);
+    assert.equal(tails[r]-tails[l],x.unconfirmed);
+    assert.equal(x.accepted-x.unconfirmed,x.confirmed);near(x.confirmed_th,rate(x.confirmed,r-l));
+    if('verified_local_day' in x){
+      assert.equal(x.verified_local_day,r-l===D&&x.confirmed>=need);
+      assert.equal(x.await_tail_confirmation,r-l===D&&x.confirmed<need&&x.accepted>=need)
+    }
     assert.equal(B[r]-B[l],x.stale); assert.equal(C[r]-C[l],x.invalid);
     near(x.accepted_th,rate(x.accepted,r-l));
     near(x.including_all_th,rate(x.accepted+x.stale+x.invalid,r-l));
@@ -64,7 +76,7 @@ function replay(data,report){
   };
   for(const x of [report.fixed,report.all_history,report.latest,...report.hourly,...report.disjoint])verify(x);
   assert.equal(report.fixed_complete,report.fixed.seconds===D);
-  assert.equal(report.fixed.verified_local_day,report.fixed_complete&&report.fixed.accepted>=need);
+  assert.equal(report.fixed.verified_local_day,report.fixed_complete&&report.fixed.confirmed>=need);
   const bins={};
   for(const [key,g] of Object.entries(report.series)){
     const ps=parts.filter(p=>key==='pooled'||p.version===key);
@@ -80,6 +92,16 @@ function replay(data,report){
     const record={span_s:r-l,windows:v.length,maximum:hi,minimum:lo,median:v[Math.floor((v.length-1)/2)],best_end:end,pass_count:pass};
     for(const [k,n] of Object.entries(record))assert.equal(n,g.distribution[k]);
     near(g.distribution.maximum_th,rate(hi,D));
+    let arr=[],best=-1,first_end=0,wins=0;
+    for(let t=l+D;t<=r;t++){
+      const n=(A[t]-tails[t])-(A[t-D]-tails[t-D]);arr.push(n);
+      if(n>best){best=n;first_end=t}if(n>=need)wins++;
+    }
+    arr.sort((a,b)=>a-b);
+    const record2={windows:arr.length,minimum:arr[0],maximum:best,best_end:first_end,
+       median:arr[Math.floor((arr.length-1)/2)],pass_count:wins,span_s:r-l};
+    for(let [k,n] of Object.entries(record2))assert.equal(n,g.confirmed_distribution[k]);
+    near(g.confirmed_distribution.maximum_th,rate(best,D));
     assert.equal(g.peak.right,end);assert.equal(g.peak.left,end-D);
     verify(g.peak);verify(g.whole);
     bins[key]=[v.length,hi,pass];
@@ -88,10 +110,13 @@ function replay(data,report){
 }
 const csv = name => bytes(name).toString('ascii').trimEnd().split(/\r?\n/).slice(1).map(l=>l.split(','));
 function pairs(data, report, start, trace, power, method){
+  const sealed=source.checked(data,start);
+  assert.deepEqual(report.plan,sealed.plan);assert.equal(report.source_hash,sealed.hash);
   const seq=csv(trace).filter(r=>r[4]==='1'), p=data.parts.at(-1);
   const ok=p.outcomes.filter(r=>r[1]==='ok').map(q=>BigInt(q[0])+start);
   let misses=0,exc=0,pre=0,post=0;
   for(const r of seq){
+    assert.equal(BigInt(r[9]),unit);
     let a=BigInt(r[3])/1000000000n, b=(BigInt(r[3])+BigInt(r[2])-BigInt(r[1]))/1000000000n;
     let n=Number(r[6]);
     misses+=Number(ok[n-1]!==BigInt(r[20]));
@@ -112,7 +137,7 @@ function pairs(data, report, start, trace, power, method){
 }
 if(require.main===module){
   const [src,summary,epoch,api,overlap,power,method]=process.argv.slice(2);
-  const d=json(src);
+  const d=source.src(src);
   console.log(replay(d,json(summary)));
   if(api)console.log(pairs(d,json(overlap),BigInt(epoch),api,power,method));
 }

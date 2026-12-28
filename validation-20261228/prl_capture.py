@@ -66,12 +66,19 @@ def load(source,start,until):
             require(bisect.bisect_left(vec,t)<=h<=bisect.bisect_right(vec,t),'unmatched counter')
     return dict(first=first-start,last=prev-start,version=versions[0] if versions else None,
                 jobs=jobs,reports=reports,outcomes=receipts)
-def parse(folder,start,until):
+def parse(folder,start,until,pad=None):
     parts=[v for p in folder.glob('*pearlhash*') if p.is_file() and not p.is_symlink() and (v:=load(p,start,until))]
     parts.sort(key=lambda v:v['first'])
     require(parts and parts[0]['first']==0,'lower bound must match first timestamp')
     require(all(a['last']<=b['first'] for a,b in zip(parts,parts[1:])),'overlap')
-    return dict(schema='peakminer-numeric-1',unit=2**53,parts=parts)
+    z=dict(schema='peakminer-numeric-1',unit=2**53,parts=parts)
+    if pad is not None:
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent))
+        import fixed_time as fixed
+        z['binding']=fixed.bind(z,start,pad.read_bytes().hex())
+        fixed.require_plan(z['binding'],start,*fixed.OFFSETS)
+    return z
 def dump(d,path):
     raw=json.dumps(d,ensure_ascii=True,separators=(',',':'),allow_nan=False).encode('ascii')
     with path.open('xb') as f:f.write(gzip.compress(raw,compresslevel=6,mtime=0))
@@ -82,6 +89,7 @@ if __name__=='__main__':
     a.add_argument('start',type=stamp)
     a.add_argument('until',type=stamp)
     a.add_argument('out',type=Path)
+    a.add_argument('--seal',type=Path)
     p=a.parse_args()
-    d=parse(p.folder,p.start,p.until)
+    d=parse(p.folder,p.start,p.until,p.seal)
     print('sessions',len(d['parts']),'input bytes checksum after filtering',dump(d,p.out))

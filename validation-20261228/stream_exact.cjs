@@ -37,6 +37,63 @@ function frame(ctx,j,pairs){
   }
   return digest(out);
 }
+function schedule(r,elapsed){
+  // Traverse constraints in the opposite direction to the forward Python pass.
+  const lb=x=>{assert(exact(x)&&x>0&&x<1e9);const n=999n*BigInt(x)-2000000n;return n<0n?0n:n};
+  const min=(a,b)=>a<b?a:b;
+  let last=BigInt(elapsed+1000000)*1000n,upload=last,total=0n;
+  for(let j=r.length-1;j>=0;j--){
+    const [,start,,,received,,,up,kernel,read]=r[j];
+    last=min(last,BigInt(received+1000000)*1000n-lb(read))-lb(kernel);
+    upload=min(upload,last)-lb(up);
+    assert(upload>=BigInt(start)*1000n,'impossible single stream');
+    total+=BigInt(kernel);
+  }
+  assert(total*999n-BigInt(r.length)*2000000n<=BigInt(elapsed+1000000)*1000n);
+  return total
+}
+function gapBound(v,finish){
+  assert(v.length>=2&&exact(finish));
+  let max=finish-v.at(-1).start_ns;
+  assert(max>=0&&v.at(-1).sample_ns<=finish);
+  for(let j=0;j<v.length;j++){
+    let x=v[j],q=[x.start_ns,x.e0_ns,x.e1_ns,x.sample_ns,x.delta_mJ];
+    assert(q.every(exact)&&q[0]<=q[1]&&q[1]<=q[2]&&q[2]<=q[3]);
+    if(j){
+      const y=v[j-1];
+      assert(q[0]>y.sample_ns&&q[4]>=y.delta_mJ);
+      max=Math.max(max,q[3]-y.start_ns)
+    }
+  }
+  return max
+}
+function guard(d,r){
+  const tail=19+r.length,head=18;
+  const force=new Set([head,tail,tail+6,tail+7]);
+  let at=-1e9,read=0,end=0;
+  assert(exact(d.end_ns)&&d.end_ns>0&&d.end_ns<2200e9);
+  assert(exact(d.origin_ns)&&d.samples[0].delta_mJ===0);
+  d.checkpoints.forEach(([ts,index],i)=>{
+    assert(exact(ts)&&ts>=end&&ts<=d.end_ns);
+    const due=i<13||force.has(i)||ts-at>=205000000;
+    assert.equal(index,due?read:-1);
+    end=ts;
+    if(due){
+      const s=d.samples[read++];at=ts;assert.equal(s.start_ns,ts);end=s.sample_ns;
+      assert(exact(end)&&end>=ts&&end<=d.end_ns)
+    }
+    if(i>head&&i<tail){
+      const k=i-head-1;
+      assert(d.origin_ns+(k?r[k-1][3]:0)<=ts&&end<=d.origin_ns+r[k][0])
+    }
+  });
+  assert.equal(read,d.samples.length);
+  const from=d.checkpoints[head][1],to=d.checkpoints[tail][1];
+  const finish=d.origin_ns+d.elapsed_ns;
+  assert(d.samples[from].sample_ns<=d.origin_ns&&finish<=d.checkpoints[tail+1][0]);
+  assert(d.origin_ns+d.after_join_ns<=d.samples[to].start_ns);
+  return gapBound(d.samples.slice(from,to+1),finish)
+}
 function inspect(folder,inputs){
   const meta=z.gunzipSync(read(folder,'run.json.gz')),d=JSON.parse(meta),host=d.mode==='host';
   const rel=z.gunzipSync(read(folder,'times.json.gz')),r=JSON.parse(rel),done=read(folder,'receipts.bin');
@@ -44,6 +101,15 @@ function inspect(folder,inputs){
   assert.equal(d.format,'dv2-contiguous-1');assert.equal(d.complete,true);
   assert.equal(d.attempted_gpu,!host);assert(['host','pilot','duration'].includes(d.mode));
   assert.equal(d.contract.image,frozen.arms[d.contract.tag].image);
+  const old='bb60b1f6ee5c6b8955e02e80b1dfa157ba25af164ebe75295c42ee00d6bbb006';
+  assert.deepEqual(Object.keys(d.sources).sort(),['fp4_choices.py','fp4_registry.py','stream_device.py','stream_protocol.py','stream_run.py']);
+  for(let [name,id] of Object.entries(d.sources)){
+    if(name==='stream_protocol.py'&&id===old){
+      assert(host&&hex(meta)==='61efcc2285fb68ea70953e937ccae9c3194a669b6e4daa76fb44793218149369');
+      name='host_protocol_v1.txt'
+    }
+    assert.equal(hex(read(__dirname,name)),id)
+  }
   assert.equal(d.receipts_sha256,hex(done));assert.equal(d.times_sha256,hex(rel));
   assert.equal(r.length,d.shots_saved);assert.equal(done.length,r.length*104);
   assert(r.length>0&&r.length%16===0&&r.length<=inputs.length*L&&inputs.length===d.epochs.length);
@@ -103,6 +169,7 @@ function inspect(folder,inputs){
   const counted=host?0n:ops*BigInt(hits);
   assert.equal(BigInt(meta.toString().match(/"logical_ops":([0-9]+)/)[1]),counted);
   assert.equal(d.score.words,4177920*hits);assert.equal(d.score.shots,hits);
+  let bound=null;
   if(host){
     assert.equal(d.score.full_rate,null);assert.equal(d.score.event_rate,null);
   } else {
@@ -115,13 +182,16 @@ function inspect(folder,inputs){
       assert.equal(x.limit,400);assert.equal(x.enforced,400);assert(x.C<63&&x.compute<.5&&x.external<35&&!(x.flags&232));
     }
     assert(d.seen&&d.after_release&&d.final_check);
+    assert.equal(schedule(r,d.elapsed_ns),ev);
+    bound=guard(d,r);
     if(d.mode==='duration'){
       assert(elapsed>=minimum&&BigInt(r.at(-4)[4])>=minimum&&BigInt(r.at(-20)[4])<minimum);
       assert.deepEqual(d.score.minute_shots,mins);
     }
   }
   return {mode:d.mode,inputs:uniqueIn.size,verified_shots:hits,groups:hits/N,words:hits*4177920,elapsed_ns:d.elapsed_ns,
-    device_rate:host?null:d.score.full_rate,threshold:host?null:counted>=3352000n*elapsed};
+    device_rate:host?null:d.score.full_rate,max_gap_ns:bound,threshold:d.mode!=='duration'?null:counted>=3352000n*elapsed,
+    device_pass:d.mode!=='duration'?null:counted>=3352000n*elapsed&&bound<=1e9&&d.checkpoints[19+hits][1]-d.checkpoints[18][1]>1};
 }
 if(require.main===module)console.log(inspect(process.argv[2],process.argv.slice(3)));
-module.exports={inspect};
+module.exports={inspect,schedule,gapBound,guard};

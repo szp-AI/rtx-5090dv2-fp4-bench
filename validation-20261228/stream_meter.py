@@ -59,9 +59,14 @@ def region(doc,i,j):
     delta2=b['e0_ns']+b['e1_ns']-a['e0_ns']-a['e1_ns']
     energy=b['delta_mJ']-a['delta_mJ']
     need(energy>0 and delta2>0,'energy interval')
-    gaps=[y['start_ns']-x['start_ns'] for x,y in zip(block,block[1:])]
+    # The entry time alone is insufficient if a sample is delayed by a retry.
+    adjacent=list(zip(block,block[1:]))
+    gaps=dict(entry_gap_ns=max(y['start_ns']-x['start_ns'] for x,y in adjacent),
+              energy_gap_bound_ns=max(y['e1_ns']-x['e0_ns'] for x,y in adjacent),
+              power_gap_bound_ns=max(y['sample_ns']-x['e1_ns'] for x,y in adjacent),
+              sample_gap_bound_ns=max(y['sample_ns']-x['start_ns'] for x,y in adjacent))
     active=block[1:-1] or block
-    return dict(n=len(block),max_gap_ns=max(gaps),power_limit_W=400,
+    return dict(n=len(block),max_gap_ns=max(gaps.values()),**gaps,power_limit_W=400,
             energy_mJ=energy,elapsed_ns_x2=delta2,average_W=energy*2.e6/delta2,
             power_flag=sum(bool(v['flags']&4) for v in block),
             temp_C=stats([v['C'] for v in block]),reading_W=stats([v['W'] for v in active]),
@@ -84,4 +89,7 @@ def stream(doc,rows):
         prev=rows[k-1][3] if k else 0
         need(t0+prev<=x<=y<=t0+row[0],'guard position')
     i,j=[doc['checkpoints'][key][1] for key in (begin,end)]
-    return region(doc,i,j)
+    v=region(doc,i,j)
+    v['tail_gap_bound_ns']=t0+elapsed-doc['samples'][j]['start_ns']
+    v['max_gap_ns']=max(v['max_gap_ns'],v['tail_gap_bound_ns'])
+    return v

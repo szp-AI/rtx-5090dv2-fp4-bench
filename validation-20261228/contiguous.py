@@ -59,10 +59,13 @@ def check(d):
     if host:
         need(d['gpu'] is False and not d['minutes'] and not d['windows'] and d['power'] is None,'host mixup')
         return info
-    need(d['gpu'] is True and k>0,'device claimed')
+    need(d['gpu'] is True and k>0 and serial_possible(k,n,elapsed),'single compute stream')
     q=d['power']
     need(q['n']>=2 and q['power_limit_W']==400 and q['temp_C']['maximum']<63 and
          q['energy_mJ']>0 and q['max_gap_ns']>0 and q['elapsed_ns_x2']>0,'monitor')
+    bounds=[q[name] for name in ['entry_gap_ns','energy_gap_bound_ns','power_gap_bound_ns','sample_gap_bound_ns','tail_gap_bound_ns']]
+    need(all(number(v) for v in bounds) and max(bounds)==q['max_gap_ns'] and
+         bounds[3]>=max(bounds[:3]) and 2*(q['n']-1)*max(bounds)>=q['elapsed_ns_x2'],'monitor coverage')
     need(abs(q['average_W']-q['energy_mJ']*2.e6/q['elapsed_ns_x2'])<1e-8,'energy conversion')
     info.update(whole_tops=tops(n,elapsed),events_tops=tops(n,k),goal_shots=(GOAL*1000*elapsed+OPS-1)//OPS,
           avg_W=q['average_W'],peak_C=q['temp_C']['maximum'],rate_fraction=OPS*n/(elapsed*1000*GOAL))

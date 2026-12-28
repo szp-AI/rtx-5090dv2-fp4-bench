@@ -107,7 +107,11 @@ if(require.main===module){
         .filter(v=>v[4]==='0').map(v=>Number(BigInt(v[3])/B)-epoch);
     const meters=[getMeter(f,g,epoch)];
     if(more)meters.push(getMeter(path.join(more,'power.csv'),path.join(more,'method.json'),epoch));
-    const val=replay(JSON.parse(data(history)),failed,meters,Number(anchor),JSON.parse(data(out)));
+    const src=require('./prl_source.cjs'),input=src.src(history);
+    const fixture=process.argv[10]==='--synthetic';
+    src.checked(input,epoch,fixture);
+    if(!fixture)assert.equal(Number(anchor),src.plan.fixed);
+    const val=replay(input,failed,meters,Number(anchor),JSON.parse(data(out)));
     console.log('Receipt and board-energy replay',JSON.stringify(val))
 }
 module.exports={windowOf,replay};

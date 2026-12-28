@@ -93,9 +93,17 @@ def stats(q):
     a=sorted(q)
     return dict(n=len(a),minimum=a[0],p01=a[(len(a)-1)//100],median=median(a),
                 mean=sum(a)/len(a),p95=a[math.ceil(.95*len(a))-1],p99=a[math.ceil(.99*len(a))-1],maximum=a[-1])
+# Each event spans an asynchronous interval. Test a one-sided lower
+# duration with 1,000 ppm + 2 us per measurement and a fixed 1 ms
+# cross-clock allowance at a host boundary. These are audit tolerances.
+def least_ps(ns):
+    return max(0,ns*999-2_000_000)
+def serial_possible(total,shots,elapsed):
+    return all(number(v) for v in (total,shots,elapsed)) and total*999-2_000_000*shots<=1000*(elapsed+1_000_000)
 def rows_ok(data,mode,elapsed):
     need(data and len(data)%N==0 and number(elapsed) and elapsed and elapsed<=1900*NS,'length')
     prev_ready=prev_recv=prev_sig=0
+    compute=upload=event_sum=0
     for j,row in enumerate(data):
         need(len(row)==len(COLUMNS) and all(bound_integer(x,elapsed) for x in row),'timestamp')
         a,b,c,d,e,f,g,u,v,w=row
@@ -105,8 +113,17 @@ def rows_ok(data,mode,elapsed):
         if j>=FLIGHT:need(a>=data[j-FLIGHT][5],'queue depth')
         if j+FLIGHT<len(data):need(e<=data[j+FLIGHT][0],'retirement')
         if mode=='host':need(u==v==w==0,'no GPU timing')
-        else:need(0<u<NS and 0<v<NS and 0<w<NS and v<=e-b+1_000_000,'event span')
+        else:
+            need(0<u<NS and 0<v<NS and 0<w<NS and v<=e-b+1_000_000,'event span')
+            # A single upload and a single compute stream execute in order.
+            # The read spans from compute end to read completion. It can
+            # overlap *other* shots, so add it only at the current endpoint.
+            upload=max(b*1000,upload)+least_ps(u)
+            compute=max(compute,upload)+least_ps(v)
+            need(compute+least_ps(w)<=(e+1_000_000)*1000,'serial event path')
+            event_sum+=v
         prev_ready=d;prev_recv=e;prev_sig=g
+    need(serial_possible(event_sum,len(data),elapsed),'event sum exceeds wall interval')
     if mode=='duration':
         # Stop after the first complete group whose newest received record
         # at the submission boundary already covers the fixed exposure.

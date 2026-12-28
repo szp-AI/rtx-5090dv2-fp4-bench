@@ -7,6 +7,7 @@ import sys,json,bisect,argparse
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 import power_window as p
+import fixed_time as fixed
 from prl_review import require,read,Log,WORK,GOAL,DAY,SCALE,TARGET,rate
 from prl_overlap import table,NVML,B
 UNCERTAIN=(0,1,5)
@@ -48,9 +49,10 @@ def count_at(hits,left,right,grace):
             possible==amount((l0-d)//B,(r1+d)//B+1),'second rounding')
     require(0<=sure<=possible,'counting')
     return [sure,possible]
-def public_result(nv,edges,counts,utc_accepted):
+def public_result(nv,edges,counts,utc_accepted,token,supported,confirmed):
     a,b=edges
-    return dict(schema='prl-board-elapsed-1',seconds=DAY,work=WORK,goal=GOAL,
+    return dict(schema='prl-board-elapsed-2',seconds=DAY,work=WORK,goal=GOAL,plan=fixed.plan_fields(token),
+        elapsed_supported=supported,utc_confirmed=confirmed,
         utc_duration_ns=[b[0]-a[1],b[1]-a[0]],edge_width_ns=[q[1]-q[0] for q in edges],
         utc_accepted=utc_accepted,elapsed_accepted=counts,extra_second_errors=list(UNCERTAIN),
         energy_mJ=nv['elapsed_day']['energy_mJ'],utc_energy_mJ=nv['utc_window']['energy_mJ'],
@@ -62,8 +64,9 @@ def public_result(nv,edges,counts,utc_accepted):
         max_instant_mW=max(v['peak_instant_mW'] for v in nv['whole']),
         max_average_mW=max(v['peak_average_mW'] for v in nv['whole']),
         jumps=nv['calibration']['cuts'])
-def verify(v):
-    require(v['schema']=='prl-board-elapsed-1' and (v['seconds'],v['work'],v['goal'])==(DAY,WORK,GOAL),'unit')
+def verify(v,demo_id=None):
+    require(v['plan']==fixed.plan_fields(demo_id or fixed.TOKEN) and type(v['work']) is int,'interval plan')
+    require(v['schema']=='prl-board-elapsed-2' and (v['seconds'],v['work'],v['goal'])==(DAY,WORK,GOAL),'unit')
     require(v['extra_second_errors']==list(UNCERTAIN),'sensitivity grid')
     for k in ('utc_duration_ns','edge_width_ns','energy_mJ','utc_energy_mJ','utc_elapsed_ns','samples','missing',
               'deviations','worst_gap_ns','jumps'):
@@ -77,20 +80,25 @@ def verify(v):
     require(v['min_temp_C']<=v['peak_temp_C']<150 and max(v['max_instant_mW'],v['max_average_mW'])<2_000_000 and
        all(a>10 and b<=a and 0<c for a,b,c in zip(v['samples'],v['deviations'],v['worst_gap_ns'])),'measurements')
     elo,ehi=v['energy_mJ'];ulo,uhi=v['utc_energy_mJ'];dlo,dhi=v['utc_elapsed_ns']
+    require(type(v['utc_confirmed']) is int and 0<=v['utc_confirmed']<=v['utc_accepted'],'confirmed UTC')
     result=[];prev=None
-    for g,(n,m) in zip(UNCERTAIN,v['elapsed_accepted'],strict=True):
+    for g,(n,m),(a,b) in zip(UNCERTAIN,v['elapsed_accepted'],v['elapsed_supported'],strict=True):
         require(type(n) is type(m) is int and 0<=n<=m,'receipt bounds')
-        if prev:require(n<=prev[0]<=prev[1]<=m,'nested changes')
-        prev=n,m
+        require(type(a) is type(b) is int and 0<=a<=b<=m and a<=n and n-a<=m-b,'supported subset')
+        if prev:require(n<=prev[0]<=prev[1]<=m and a<=prev[2]<=prev[3]<=b and n-a<=prev[0]-prev[2]
+                         and m-b>=prev[1]-prev[3],'nested changes')
+        prev=n,m,a,b
         result.append(dict(seconds_uncertainty=g,acknowledgements=[n,m],accepted_th=[rate(n),rate(m)],
             board_joule_per_accepted_TH=[elo*10**9/(m*WORK) if m else None,ehi*10**9/(n*WORK) if n else None],
-            certain_at_goal=n>=TARGET,possible_at_goal=m>=TARGET,shortfall_at_best=max(0,TARGET-m)))
+            supported_count=[a,b],supported_th=[rate(a),rate(b)],
+            certain_at_goal=a>=TARGET,possible_at_goal=m>=TARGET,shortfall_at_best=max(0,TARGET-m)))
     return dict(elapsed_day=result,mean_W=[e/(DAY*1000) for e in (elo,ehi)],
            board_kWh=[e/3.6e9 for e in (elo,ehi)],reference_J_per_TH=400/GOAL,
            utc_window=dict(reported_th=rate(v['utc_accepted']),utc_mean_W=[ulo*1e6/dhi,uhi*1e6/dlo],
               elapsed_seconds=[dlo/B,dhi/B]),limit_checks=v['matched_limit_coverage'])
-def build(path,epoch,first,second,anchor,doc):
+def build(path,epoch,first,second,anchor,doc,demo=False):
     source=read(path);log=Log(source)
+    token=fixed.require_plan(log.binding,epoch,fixed.PRIMARY,anchor-epoch,demo)
     require(p.evaluate(first,second,anchor*B)==doc,'verified dual trace')
     x,y=[table(q/'power.csv',NVML) for q in [first,second]]
     a,b=[p.walls(rows,json.loads((q/'method.json').read_bytes())) for q,rows in zip([first,second],[x,y])]
@@ -98,8 +106,11 @@ def build(path,epoch,first,second,anchor,doc):
     require((epoch+log.left+max(UNCERTAIN)+1)*B<left[0] and right[1]<(epoch+log.right-max(UNCERTAIN)-1)*B,'both edges require coverage')
     hits=[t+epoch for t,k,*_ in log.events if k=='ok']
     counts=[count_at(hits,left,right,t) for t in UNCERTAIN]
-    raw=log.interval(anchor-epoch,anchor-epoch+DAY)['accepted']
-    v=public_result(doc,(left,right),counts,raw);verify(v)
+    approved=[t+epoch for part in log.supported for t,*_ in part['outcomes']]
+    guarded=[count_at(approved,left,right,t) for t in UNCERTAIN]
+    row=log.interval(anchor-epoch,anchor-epoch+DAY)
+    v=public_result(doc,(left,right),counts,row['accepted'],token,guarded,row['confirmed'])
+    verify(v,token if demo else None)
     return v
 if __name__=='__main__':
     a=argparse.ArgumentParser(description=__doc__)

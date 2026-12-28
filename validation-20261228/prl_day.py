@@ -6,13 +6,14 @@ from collections import Counter
 import sys,argparse,json,bisect,math
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
+import fixed_time as fixed
 from prl_review import require,read,Log,WORK,DAY,GOAL,SCALE,TARGET,rate,bounds,dist
-FIELDS='seconds accepted stale invalid closed errors session_gap_s unpaired_s meter_seconds area_tenths'.split()
+FIELDS='seconds accepted stale invalid closed errors session_gap_s unpaired_s meter_seconds area_tenths unconfirmed'.split()
 def numeric(r):return [r[k] for k in FIELDS]
 def get(row):
     require(len(row)==len(FIELDS) and all(type(x) is int and x>=0 for x in row),'row shape')
     d=dict(zip(FIELDS,row,strict=True))
-    require(d['seconds']>0 and d['session_gap_s']+d['unpaired_s']+d['meter_seconds']==d['seconds'] and
+    require(d['unconfirmed']<=d['accepted'] and d['seconds']>0 and d['session_gap_s']+d['unpaired_s']+d['meter_seconds']==d['seconds'] and
          bool(d['area_tenths'])==bool(d['meter_seconds']) and d['errors']>=d['closed'],'time grid or error classes')
     return d
 def decompose(row,model=False):
@@ -32,7 +33,10 @@ def decompose(row,model=False):
         measured_fraction=ack/GOAL,display_lift_pct=100*(GOAL/met-1),
         accepted_lift_pct=100*(GOAL/ack-1) if ack else None,
         modeled_95_th=bounds(d['accepted'],s) if model else None,components=pieces,
-        passed_day=(s==DAY and d['accepted']>=TARGET))
+        confirmed=d['accepted']-d['unconfirmed'],unconfirmed=d['unconfirmed'],
+        confirmed_th=rate(d['accepted']-d['unconfirmed'],s),
+        pending=(s==DAY and d['accepted']-d['unconfirmed']<TARGET<=d['accepted']),
+        passed_day=(s==DAY and d['accepted']-d['unconfirmed']>=TARGET))
 def equal_amount(n,d):
     # Smallest predicted arithmetic rate which, with a given fixed loss,
     # would deliver 400 units/s. Never applied to already accepted receipts.
@@ -61,8 +65,10 @@ def exposure(log,t0):
     # Preserve the 24 hourly accounting identities without a public chronology.
     return dict(outcomes=numeric(v),hours_unordered=sorted(hours),latency=v['accepted_latency_ms'],
                 sessions=v['sessions'],versions=v['versions'],jobs=v['jobs'])
-def build(log,primary,extra):
-    out=dict(schema='prl-complete-days-1',work=WORK,fields=FIELDS,
+def build(log,primary,extra,demo=False):
+    require(log.binding is not None,'private input seal required')
+    token=fixed.require_plan(log.binding,log.binding['epoch'],primary,extra,demo)
+    out=dict(schema='prl-complete-days-2',work=WORK,fields=FIELDS,plan=fixed.plan_fields(token),
        fixed=exposure(log,primary),overlap=exposure(log,extra),difference_s=extra-primary,
        leaving=numeric(log.interval(primary,extra)),entering=numeric(log.interval(primary+DAY,extra+DAY)))
     days=[]
@@ -71,9 +77,10 @@ def build(log,primary,extra):
     out['disjoint_unordered']=sorted(days)
     return out
 def summed(rows):return [sum(v) for v in zip(*rows,strict=True)]
-def verify(out):
-    require(out['schema']=='prl-complete-days-1' and out['work']==WORK and out['fields']==FIELDS and
-        type(out['difference_s']) is int and 0<out['difference_s']<DAY,'day definition')
+def verify(out,demo_id=None):
+    require(out['schema']=='prl-complete-days-2' and type(out['work']) is int and out['work']==WORK
+        and out['fields']==FIELDS and out.get('plan')==fixed.plan_fields(demo_id or fixed.TOKEN)
+        and type(out['difference_s']) is int and out['difference_s']==2355,'day definition')
     ans={}
     for key in ['fixed','overlap']:
         q=out[key];a=get(q['outcomes']);h=q['hours_unordered']
@@ -93,7 +100,7 @@ def verify(out):
     days=out['disjoint_unordered']
     require(out['fixed']['outcomes'] in days and days==sorted(days) and all(get(r)['seconds']==DAY for r in days),'disjoint')
     ans['disjoint']=decompose(summed(days))
-    ans['disjoint'].update(n=len(days),passed=sum(r[1]>=TARGET for r in days),best=rate(max(r[1] for r in days)))
+    ans['disjoint'].update(n=len(days),passed=sum(r[1]-r[-1]>=TARGET for r in days),best=rate(max(r[1] for r in days)))
     ans['planning']=dict(ideal=GOAL,assuming_2_percent_lost=equal_amount(2,100),poisson_95pct_day=sufficient(.95))
     return ans
 if __name__=='__main__':

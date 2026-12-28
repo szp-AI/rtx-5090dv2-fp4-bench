@@ -109,7 +109,8 @@ function verify(x,y,a,b,z,start){
   assert(lc>=32&&hc>=32&&e0<=e1);
   assert.deepEqual(z.rebasing,{energy_offset_lo_mJ:Number(e0),energy_offset_hi_mJ:Number(e1),
        lower_constraints:lc,upper_constraints:hc,width_mJ:Number(e1-e0)});
-  if(start==null)return;
+  if(start==null){assert.equal(z.requested_anchor_ns,undefined);return}
+  assert.equal(z.requested_anchor_ns,start.toString());
   const ll=endpoints(start,a,x),rr=endpoints(start+day,b,y),[l,h]=ll,[m,n]=rr;
   assert(x[h][2]<low+y[0][1]&&high+y[0][2]<x.at(-1)[1]&&x.at(-1)[2]<low+y[m][1]);
   assert.deepEqual(z.region,[block(x.slice(l)),block(y.slice(0,n+1))]);

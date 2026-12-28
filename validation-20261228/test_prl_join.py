@@ -49,6 +49,11 @@ def examples():
     yield a[1:],p
     a,p=fixture();a.pop(3)
     yield a,p
+    a,p=fixture(36);p=p[:31]+p[-1:];p[-1][0]=31
+    yield a,p
+    a,p=fixture(36);a.pop(3)
+    for j,v in enumerate(a):v[0]=j
+    yield a,p
     # All time changes affect both clocks unless deliberately perturbed.
     for seed in range(300):
         r=random.Random(seed)
@@ -117,6 +122,18 @@ class Join(unittest.TestCase):
                 self.assertEqual(x['comparisons'],len(a))
                 self.assertTrue(x['mean_power_W']>0)
             else:self.assertIsNone(x['mean_power_W'])
+    def test_real_gap(self):
+        a,p=fixture(36);p=p[:31]+p[-1:];p[-1][0]=31
+        z=run(a,p)
+        self.assertEqual(z['comparisons'],8)
+        self.assertGreaterEqual(z['whole']['max_gap_ns'],5*B)
+        self.assertFalse(z['continuous_pairing'])
+        self.assertFalse(z['aligned_samples_at_400W'])
+        a,p=fixture(36);a.pop(3)
+        for j,v in enumerate(a):v[0]=j
+        z=run(a,p)
+        self.assertGreater(z['api_gap_bound_ns'],10*B)
+        self.assertFalse(z['continuous_pairing'])
     def test_reject(self):
         for i,k,v in [(1,1,-2),(1,5,None),(2,4,0),(12,11,101),(12,0,1),(10,1,12*B)]:
             a,p=fixture();p[i][k]=v

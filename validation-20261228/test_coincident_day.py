@@ -37,14 +37,16 @@ class Test(unittest.TestCase):
                     self.assertTrue(n<=count<=m)
     def test_errors(self):
         for a,b,good,maybe in [(3836,3836,False,False),(3836,3837,False,True),(3837,3840,True,True)]:
-            v=c.public_result(self.doc,self.band,[[a-i,b+i] for i in range(3)],a)
-            d=c.verify(v);j=d['elapsed_day'][0]
+            mock=[[a-i,b+i] for i in range(3)]
+            v=c.public_result(self.doc,self.band,mock,a,'test',mock,a)
+            self.assertRaises(ValueError,c.verify,v)
+            d=c.verify(v,'test');j=d['elapsed_day'][0]
             self.assertEqual((j['certain_at_goal'],j['possible_at_goal']),(good,maybe))
             self.assertLess(j['board_joule_per_accepted_TH'][0],1.001)
             self.assertLessEqual(j['board_joule_per_accepted_TH'][0],j['board_joule_per_accepted_TH'][1])
             for key,val in [('matched_limit_coverage',False),('deviations',[1,0]),('missing',[0,2]),
                 ('seconds',86399),('work',2**54),('goal',399),('utc_duration_ns',[0,1]),
                 ('energy_mJ',[10,9]),('elapsed_accepted',[[3837,3838],[3838,3838],[3836,3840]])]:
-                self.assertRaises(ValueError,c.verify,dict(v,**{key:val}))
+                self.assertRaises(ValueError,c.verify,dict(v,**{key:val}),'test')
 if __name__=='__main__':unittest.main()
 
