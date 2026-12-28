@@ -37,11 +37,46 @@ function frame(ctx,j,pairs){
   }
   return digest(out);
 }
+// Backward latest-start calculation, independent of the Python earliest-finish pass.
+// Apply one millisecond plus one percent to a chain, not to every queued item.
+function serial(rows){
+  let start=null,upload=null;
+  for(let j=rows.length-1;j>=0;j--){
+    const row=rows[j];
+    const end=101n*BigInt(row[4])+100000000n-100n*BigInt(row[9]);
+    start=(start===null||end<start?end:start)-100n*BigInt(row[8]);
+    upload=(upload===null||start<upload?start:upload)-100n*BigInt(row[7]);
+    assert(upload>=101n*BigInt(row[1]),'serial timeline at row '+j);
+  }
+}
 function inspect(folder,inputs){
   const meta=z.gunzipSync(read(folder,'run.json.gz')),d=JSON.parse(meta),host=d.mode==='host';
   const rel=z.gunzipSync(read(folder,'times.json.gz')),r=JSON.parse(rel),done=read(folder,'receipts.bin');
-  const frozen=JSON.parse(read(__dirname,'stream_plan.json'));
-  assert.equal(d.format,'dv2-contiguous-1');assert.equal(d.complete,true);
+  const six=d.format==='dv2-six-1';
+  const manifest=read(__dirname,six?'../six/stream.json':'stream_plan.json');
+  assert.equal(hex(manifest),six?'0bb79700c12b4afc6b6adc2525ed96f198947fe25f64296bf332fbdeede53f58':'026b48198432649d820859fcbca4f4bd1d1a1bf397c47959773ce3c47bddd170');
+  const frozen=JSON.parse(manifest);
+  assert(six||d.format==='dv2-contiguous-1');assert.equal(d.complete,true);
+  assert(!('synthetic' in d)&&!('exception_type' in d));
+  if(six){
+    assert.equal(d.plan,hex(manifest));assert.deepEqual(d.sources,frozen.sources);
+    for(const [file,hash] of Object.entries(frozen.sources))assert.equal(hex(read(path.dirname(__dirname),file)),hash);
+    const base=read(__dirname,'stream_plan.json');
+    assert.equal(hex(base),frozen.sources['validation-20261228/stream_plan.json']);
+    assert.deepEqual(d.epochs.map(({plan,lock})=>({plan,lock})),JSON.parse(base).input_controls);
+    if(!host){
+      assert.match(d.screen_file,/^[0-9a-f]{64}$/);
+      if(d.mode==='duration')assert.match(d.pilot_artifact,/^[0-9a-f]{64}$/);
+      assert.deepEqual(d.controls,frozen.controls);assert.equal(d.capacity,4);
+      assert.equal(d.before.length,5);assert.equal(d.after.length,5);
+      for(const [j,row] of [...d.before,...d.after].entries()){
+        const v=frozen.controls.samples[j%9];
+        assert.deepEqual(row.slice(0,4),[j%9,v.rounds,v.input_sha256,v.output_sha256]);
+        assert(exact(row[4])&&row[4]>0&&row[4]<1e9);
+      }
+    }
+  }
+  if(six||d.mode==='duration')assert.equal(inputs.length,2);
   assert.equal(d.attempted_gpu,!host);assert(['host','pilot','duration'].includes(d.mode));
   assert.equal(d.contract.image,frozen.arms[d.contract.tag].image);
   assert.equal(d.receipts_sha256,hex(done));assert.equal(d.times_sha256,hex(rel));
@@ -57,7 +92,7 @@ function inspect(folder,inputs){
     const expected=read(q,'expected.bin'),plan=JSON.parse(p);
     assert.deepEqual(rec.plan,plan);assert.deepEqual(rec.lock,lock);
     assert.equal(hex(p),lock.plan);assert.equal(hex(expected),lock.manifest);
-    if(d.mode==='duration')assert.equal(frozen.main_manifests[e],lock.manifest);
+    if(six||d.mode==='duration')assert.equal(frozen.main_manifests[e],lock.manifest);
     const base=context(plan,false,null),act=context(plan,true,d);
     assert.equal(act.toString('hex'),rec.context);assert.equal(base.toString('hex'),lock.context);
     const packed=crypto.createHash('sha256');
@@ -106,6 +141,12 @@ function inspect(folder,inputs){
   if(host){
     assert.equal(d.score.full_rate,null);assert.equal(d.score.event_rate,null);
   } else {
+    serial(r);
+    if(six||d.mode==='duration'){
+      const a=d.checkpoints[18][1],b=d.checkpoints[19+hits][1];
+      assert(exact(a)&&exact(b)&&a<b&&b<d.samples.length);
+      assert(d.samples[b].delta_mJ>d.samples[a].delta_mJ&&d.samples.slice(a+1,b).some(s=>s.W>0));
+    }
     approx(d.score.full_rate,Number(counted)/Number(elapsed)/1000);
     approx(d.score.event_rate,Number(counted)/Number(ev)/1000);
     assert.equal(d.score.rate_threshold,counted>=3352000n*elapsed);
@@ -124,4 +165,4 @@ function inspect(folder,inputs){
     device_rate:host?null:d.score.full_rate,threshold:host?null:counted>=3352000n*elapsed};
 }
 if(require.main===module)console.log(inspect(process.argv[2],process.argv.slice(3)));
-module.exports={inspect};
+module.exports={inspect,serial};

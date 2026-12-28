@@ -8,6 +8,30 @@ root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 from stream_protocol import *
 import stream_meter
+BASE_PIN='026b48198432649d820859fcbca4f4bd1d1a1bf397c47959773ce3c47bddd170'
+SIX_PIN='0bb79700c12b4afc6b6adc2525ed96f198947fe25f64296bf332fbdeede53f58'
+def plan(six=False):
+    path=root.parent/'six'/'stream.json' if six else root/'stream_plan.json'
+    raw=path.read_bytes()
+    need(sha(raw)==(SIX_PIN if six else BASE_PIN),'unrecognized plan')
+    return json.loads(raw)
+
+def serial(rows):
+    # Upload and compute streams are individually serial. Each event triplet
+    # must fit from encoding to host receipt, with uploads preceding compute.
+    # Download is measured from compute completion, and its intervals may overlap.
+    up=kernel=0
+    for i,r in enumerate(rows):
+        up=max(up,101*r[1])+100*r[7]
+        kernel=max(kernel,up)+100*r[8]
+        need(kernel+100*r[9]<=101*r[4]+100_000_000,'serial timeline at row '+str(i))
+
+def power(d,n):
+    a,b=(d['checkpoints'][i][1] for i in (18,19+n))
+    p=d['samples']
+    need(0<=a<b<len(p) and p[b]['delta_mJ']>p[a]['delta_mJ'] and
+         any(s['W']>0 for s in p[a+1:b]),'no in-window power evidence')
+
 def inputs(d,order):
     c=d['controls']
     need(c['device_run'] is False and len(c['samples'])==len(set(c['seeds']))==len(c['seeds'])==9,'control data')
@@ -20,21 +44,33 @@ def inputs(d,order):
         need(hx==v['input_sha256'] and hy==v['output_sha256'] and v['words']==WORDS and
              type(v['errors']) is int and v['errors']==0 and number(elapsed) and 0<elapsed<NS,'control validation')
 def validate(d,rows,raw,folders,verify_source=True):
-    need(d['format']=='dv2-contiguous-1' and d['complete'] is True and 'exception_type' not in d,'incomplete')
+    six=d['format']=='dv2-six-1'
+    need((six or d['format']=='dv2-contiguous-1') and d['complete'] is True and
+         'exception_type' not in d and 'synthetic' not in d,'incomplete or synthetic')
+    pinned=plan(six)
     need(d['mode'] in ('host','pilot','duration') and (d['mode']!='host') is d['attempted_gpu'],'device flag')
     need((d['columns'],d['lanes'],d['rule'],d['fixture'],d['ring'],d['flight'])==(COLUMNS,LANES,RULE,MODE,RING,FLIGHT),'contract')
-    if verify_source:
+    if six:
+        need(d['plan']==SIX_PIN and d['sources']==pinned['sources'],'six source table')
+        for f,digest in pinned['sources'].items():
+            need(sha((root.parent/f).read_bytes())==digest,'six source mismatch '+f)
+        if d['mode']!='host':
+            need(encode(d['controls'])==encode(pinned['controls']) and d['capacity']==4,'six controls or capacity')
+            need(re.fullmatch('[a-f0-9]{64}',d['screen_file']),'screen reference')
+            if d['mode']=='duration':
+                need(re.fullmatch('[a-f0-9]{64}',d['pilot_artifact']),'pilot reference')
+        need(encode([{k:e[k] for k in ('plan','lock')} for e in d['epochs']])==
+             encode(plan()['input_controls']),'unrecognized input revision')
+    elif verify_source:
         need(set(d['sources'])=={'stream_protocol.py','stream_device.py','stream_run.py','fp4_registry.py','fp4_choices.py'},'source list')
         for file,digest in d['sources'].items():need(sha((root/file).read_bytes())==digest,'source mismatch '+file)
     n=d['shots_saved']
     need(number(n) and n==len(rows) and sha(encode(rows))==d['times_sha256'] and sha(raw)==d['receipts_sha256'],'data binding')
     tag=d['contract']['tag'];image=d['contract']['image']
     need(d['contract']==image_contract(tag,image),'contract image')
-    if (root/'stream_plan.json').is_file():
-        pinned=read(root/'stream_plan.json')
-        need(pinned['arms'][tag]['image']==image,'image absent from plan')
-        if d['mode']=='duration':
-            need([q['lock']['manifest'] for q in d['epochs']]==pinned['main_manifests'],'pre-committed manifests')
+    need(pinned['arms'][tag]['image']==image,'image absent from plan')
+    if six or d['mode']=='duration':
+        need([q['lock']['manifest'] for q in d['epochs']]==pinned['main_manifests'],'pre-committed manifests')
     info,leaves,roots=locks(folders,d['contract'],d['mode'])
     need(info==d['epochs'] and d['negative_controls']==13*len(info),'expected roots')
     need((len(info)==2 and n<=d['limit']==2*EPOCH) if d['mode']=='duration' else (n==d['limit']<=(EPOCH if d['mode']=='host' else 4096)),'shot count')
@@ -51,11 +87,17 @@ def validate(d,rows,raw,folders,verify_source=True):
     need(len(d['before'])==len(d['after'])==5,'guards')
     inputs(d,d['before']+d['after'])
     region=stream_meter.stream(d,rows)
+    serial(rows)
+    if d['mode']=='duration' or six:
+        power(d,len(rows))
     result.update(telemetry=region,capacity=d['capacity'],control_words=10*WORDS)
     if d['mode']=='duration':
         need(d['elapsed_ns']>=DURATION and region['n']>2,'duration')
         # Evidence of a limit setting at sampled times, not a hard external watt guarantee.
-        result['device_pass']=bool(threshold(n,d['elapsed_ns']) and region['max_gap_ns']<=NS)
+        if six:
+            result['needs_screen_and_pilot']=True
+        else:
+            result['device_pass']=bool(threshold(n,d['elapsed_ns']) and region['max_gap_ns']<=NS)
     return result
 def review(folder,locks,verify_source=True):
     data=read(folder/'run.json.gz')

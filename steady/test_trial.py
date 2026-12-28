@@ -1,6 +1,7 @@
 """Only synthetic records and clocks. Never invokes a device or compiler."""
 import argparse
 import copy
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -60,15 +61,71 @@ class Tests(unittest.TestCase):
             self.assertIsNone(z["mining_rate"])
 
     def test_positive_control(self):
-        d, p = simulate(gain=1_000_000)
-        z = t.audit(d, p)
-        self.assertGreater(z["comparisons"]["clocks"]["wall_ns"]["percent"], 1)
+        for direction in (1, -1):
+            d, p = simulate(gain=direction * 1_000_000)
+            z = t.audit(d, p)
+            self.assertFalse(z["clock_review"]["withheld"])
+            for timer in z["comparisons"]["clocks"].values():
+                self.assertGreater(direction * timer["percent"], .98)
+                self.assertEqual(set(timer["tmac_s"]), {"A", "D"})
+            self.assertIsNone(z["qualified"])
+
+    def assert_withheld(self, z):
+        self.assertTrue(z["clock_review"]["withheld"])
         self.assertIsNone(z["qualified"])
+        self.assertFalse(z["comparisons"]["qualification"])
+        for key in ("percent", "tmac_s", "passes", "positive_rotations"):
+            self.assertNotIn(key, json.dumps(z))
+
+    def test_event_outside_wall(self):
+        for bit in (0, 1):
+            d, p = simulate()
+            i, r = next((i, r) for i, r in enumerate(d["runs"][0])
+                        if r["wall_ns"] == 100_000_000 and r["bit"] == bit and r["position"] >= 0)
+            r["event_ns"] = 700_000_000
+            z = t.audit(d, p)
+            self.assert_withheld(z)
+            self.assertEqual(z["clock_review"]["event_outside_wall_batches"], [i])
+
+    def test_guard_band_includes_unscored_batches(self):
+        d, p = simulate()
+        row = d["runs"][1][0]
+        self.assertLess(row["position"], 0)
+        row["event_ns"] = row["wall_ns"] + max(1_000_000, (row["wall_ns"]+99)//100)
+        self.assertFalse(t.audit(d, p)["clock_review"]["withheld"])
+        row["event_ns"] += 1
+        z = t.audit(d, p)
+        self.assert_withheld(z)
+        self.assertEqual(z["clock_review"]["event_outside_wall_batches"], [160])
+
+    def test_reversed_clocks(self):
+        for direction in (1, -1):
+            d, p = simulate(gain=direction * 1_000_000)
+            for run in d["runs"]:
+                for row in run:
+                    if row["bit"] == (0 if direction == 1 else 1):
+                        row["event_ns"] -= 2_000_000
+            z = t.audit(d, p)
+            self.assert_withheld(z)
+            self.assertIn("pooled", z["clock_review"]["opposing_directions"])
+            self.assertEqual(z["clock_review"]["event_outside_wall_batches"], [])
+
+    def test_subgroup_conflict(self):
+        d, p = simulate(gain=1_000_000)
+        for run in d["runs"]:
+            for row in run:
+                if row["bit"] == 0 and row["side"] == 1:
+                    row["event_ns"] -= 1_200_000
+        z = t.audit(d, p)
+        self.assert_withheld(z)
+        self.assertIn("side_1", z["clock_review"]["opposing_directions"])
+        self.assertNotIn("pooled", z["clock_review"]["opposing_directions"])
 
     def test_reject(self):
         src, p = simulate()
         for path, value in [
             (("plan",), "bad"), (("complete",), False), (("capacity", "D"), 2),
+            (("capacity", "old"), True), (("capacity", "D_check"), 1.0),
             (("checks", -1, "guards"), False), (("checks", -2, "physical"), "bad"),
             (("checks", 0, "stopped"), False), (("samples", -1, "enforced"), 350),
             (("runs", 1, 0, "index"), 2), (("runs", 0, 2, "event_ns"), 0),

@@ -70,10 +70,35 @@ def load_host(a, p):
     return modules, data, bins
 
 
+def clock_review(runs):
+    """Treat both arms symmetrically. Keep doubtful raw records for review."""
+    rows = [r for run in runs for r in run]
+    bad = [i for i, r in enumerate(rows) if r["event_ns"] - r["wall_ns"] >
+           max(1_000_000, (r["wall_ns"] + 99) // 100)]
+    scored = [r for r in rows if r["position"] >= 0]
+    groups = {"pooled": scored}
+    for key, values in (("side", (0, 1)), ("index", (2, 3))):
+        for value in values:
+            groups[f"{key}_{value}"] = [r for r in scored if r[key] == value]
+    for j, run in enumerate(runs):
+        groups[f"shift_{j}"] = [r for r in run if r["position"] >= 0]
+    conflicts = []
+    for label, group in groups.items():
+        need(sum(r["bit"] == 0 for r in group) * 2 == len(group) > 0, "equal work")
+        # Equal work per arm, so compare sums in integer nanoseconds.
+        wall, event = [sum((1 - 2 * r["bit"]) * r[field] for r in group)
+                       for field in ("wall_ns", "event_ns")]
+        if wall * event < 0:
+            conflicts.append(label)
+    return dict(withheld=bool(bad or conflicts), event_outside_wall_batches=bad,
+                opposing_directions=conflicts)
+
+
 def audit(d, p):
     other = p["challenger"]
     need(d["complete"] is True and d["plan"] == proto.sha(proto.encode(p)) and
-         d["capacity"] == {t: 1 for t in p["code"]}, "record binding")
+         type(d["capacity"]) is dict and set(d["capacity"]) == set(p["code"]) and
+         all(type(v) is int and v == 1 for v in d["capacity"].values()), "record binding")
     origin = d["bench_start_ns"]
     need(proto.number(origin) and d["end_ns"] < 190 * proto.NS, "budget")
     n = len(d["checkpoints"])
@@ -108,15 +133,21 @@ def audit(d, p):
     stats = crossed.tally("k780", other, d["runs"])
     need(stats["matched_cells"] == 128 and stats["scored_launches"] == 1024, "complete crossover")
     stats["arms"] = ["A", other]
-    rows = [r for run in d["runs"] for r in run if r["position"] >= 0]
-    for field in k.matched.CLOCKS:
-        stats["clocks"][field]["tmac_s"] = {
-            name: k.MAC * 512 / (1000 * sum(r[field] for r in rows if r["arm"] == tag))
-            for tag, name in p["arms"].items()}
+    clocks = clock_review(d["runs"])
+    if clocks["withheld"]:
+        # Remove the per-pass figures too. Neither clock arbitrates a conflict.
+        stats = {key: stats[key] for key in
+                 ("arms", "matched_cells", "scored_launches", "qualification", "mining_rate")}
+    else:
+        rows = [r for run in d["runs"] for r in run if r["position"] >= 0]
+        for field in k.matched.CLOCKS:
+            stats["clocks"][field]["tmac_s"] = {
+                name: k.MAC * 512 / (1000 * sum(r[field] for r in rows if r["arm"] == tag))
+                for tag, name in p["arms"].items()}
     samples = d["samples"]
     i = max(q for q, r in enumerate(samples) if r["sample_ns"] <= origin + seq[0][0])
     j = min(q for q, r in enumerate(samples) if r["start_ns"] >= origin + seq[-1][1])
-    return dict(scope="synthetic K780 only", comparisons=stats, full_checks=len(wanted),
+    return dict(scope="synthetic K780 only", comparisons=stats, clock_review=clocks, full_checks=len(wanted),
                 measured_launches=1280, telemetry=meter.region(d, i, j), qualified=None)
 
 
