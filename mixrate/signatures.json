@@ -1,0 +1,288 @@
+{
+  "device_run": false,
+  "target": "sm_120a",
+  "probes": [
+    {
+      "kind": "k128_4",
+      "d": "f32",
+      "c": "f32",
+      "source": "b5274c3bd7ba54d48b32561795439c39ebff80b9fc1130af89e82d1d8567c9d6",
+      "accepted": true,
+      "cubin": "b775ba1fd8b4825d240830ce93cbe888c7e386f97578aacc9463f06e85d081cf",
+      "ptx": "35b57ab0750cf6a7a6b73e4f8f9c5f2c4691681d2e7c37df62530bd4dacaab1b",
+      "mma": [
+        "OMMA.SF.SP.168128.F32.E2M1.E2M1.E8.4X"
+      ],
+      "registers": 24
+    },
+    {
+      "kind": "k128_4",
+      "d": "f32",
+      "c": "f16",
+      "source": "937747550d7117a02fdeb3b130226f8a921cb8736a0513aad7b160edd6aa75ed",
+      "accepted": false
+    },
+    {
+      "kind": "k128_4",
+      "d": "f32",
+      "c": "bf16",
+      "source": "5114d46467dab13f25f95e8ebd3002c6acb80b91c423f9a2f18b6f025da92c6f",
+      "accepted": false
+    },
+    {
+      "kind": "k128_4",
+      "d": "f16",
+      "c": "f32",
+      "source": "9f2a9239c787006d692eb79225734b869e7c444ccf356036b53b17a2e7180758",
+      "accepted": false
+    },
+    {
+      "kind": "k128_4",
+      "d": "f16",
+      "c": "f16",
+      "source": "c69ad0327ca73f6f6b9f312d4001a07b6144eed8d12d27f58d068e908c5b95a4",
+      "accepted": false
+    },
+    {
+      "kind": "k128_4",
+      "d": "f16",
+      "c": "bf16",
+      "source": "d98e40a77a00549651dc50ddfca4569aedbf5bc5c2ffa7cfac810e2444e013d7",
+      "accepted": false
+    },
+    {
+      "kind": "k128_4",
+      "d": "bf16",
+      "c": "f32",
+      "source": "80867ccac5406a27e09dba0144c8ca91028277ac08f47639fc5f7341601b48f4",
+      "accepted": false
+    },
+    {
+      "kind": "k128_4",
+      "d": "bf16",
+      "c": "f16",
+      "source": "c3c78d8399bf08906a4f0fb026a4e39e655362cad9fad9482750f40a9c40c55e",
+      "accepted": false
+    },
+    {
+      "kind": "k128_4",
+      "d": "bf16",
+      "c": "bf16",
+      "source": "77b277d3038a978ba2ab89ba791cc7626729f25571696827d9dd769dba753cb3",
+      "accepted": false
+    },
+    {
+      "kind": "k128_2",
+      "d": "f32",
+      "c": "f32",
+      "source": "927624dae38806c185285e333f16228f066cca74c705c770de36bac314fcf611",
+      "accepted": true,
+      "cubin": "acf4f98b7382d137146b788deae582fa6297400286e47f386383859a2694a971",
+      "ptx": "19e6f283ba2704431f73cce74bd6974bfa9d2ea3f85dc4f198cfe3f16f8f44c8",
+      "mma": [
+        "OMMA.SF.SP.168128.F32.E2M1.E2M1.E8"
+      ],
+      "registers": 24
+    },
+    {
+      "kind": "k128_2",
+      "d": "f32",
+      "c": "f16",
+      "source": "a6f369e59db4c5850878890156a89e8e6e8b5d82c7ba8c335d55c2c80e2b93d9",
+      "accepted": false
+    },
+    {
+      "kind": "k128_2",
+      "d": "f32",
+      "c": "bf16",
+      "source": "088e49744aaada1d401c289db1553a55f0045ecae7fa8e403b965ea92a8004ec",
+      "accepted": false
+    },
+    {
+      "kind": "k128_2",
+      "d": "f16",
+      "c": "f32",
+      "source": "05062bf74eaaa2701c1510d4e7dd6bd4bb7e1939dbdfcd50c5f9a0e7db42d46a",
+      "accepted": false
+    },
+    {
+      "kind": "k128_2",
+      "d": "f16",
+      "c": "f16",
+      "source": "3f5ab765c0eeec89d744479df586fdfd8ce7dc5887425ff4383df8bf47d750e3",
+      "accepted": false
+    },
+    {
+      "kind": "k128_2",
+      "d": "f16",
+      "c": "bf16",
+      "source": "650210d934f84da60b53b2d795f28c2ffb005373cf8711c0790002bb0b32a5d8",
+      "accepted": false
+    },
+    {
+      "kind": "k128_2",
+      "d": "bf16",
+      "c": "f32",
+      "source": "7d580f59d0bbddfd8bfe8519b6f849dd6a682076ffd43ed12bc8c0b93187ffff",
+      "accepted": false
+    },
+    {
+      "kind": "k128_2",
+      "d": "bf16",
+      "c": "f16",
+      "source": "4fd9f0df5e840c25d929f5aad7d4ffc45779c77ca1eb1059c7cb1f2c25ab58da",
+      "accepted": false
+    },
+    {
+      "kind": "k128_2",
+      "d": "bf16",
+      "c": "bf16",
+      "source": "99d227201cc2a789b0c1f7df881484a4083f59dd07abaa51b84eb6931e671ce1",
+      "accepted": false
+    },
+    {
+      "kind": "k64_1",
+      "d": "f32",
+      "c": "f32",
+      "source": "238830ed9b78d90e1ff59dc6babf85a02f3e4720cd6d3a98c79b664b8fc4eee7",
+      "accepted": true,
+      "cubin": "bcd57f11d5f88626bdb771546fec8b18dc88c84c4760d125d58980a33b6128b3",
+      "ptx": "d1c0797d340ef1c55a78b0ddb78f478c82ac53403271c530986744c8b2f7e644",
+      "mma": [
+        "QMMA.SF.SP.16864.F32.E2M1.E2M1.E8"
+      ],
+      "registers": 24
+    },
+    {
+      "kind": "k64_1",
+      "d": "f32",
+      "c": "f16",
+      "source": "45c2fd80088c7291c130cfa7aafe6354186ce44492c07b0e75e1b0d6137cbf30",
+      "accepted": false
+    },
+    {
+      "kind": "k64_1",
+      "d": "f32",
+      "c": "bf16",
+      "source": "0f7365b173461504eefe6c00d85d026d62e278a77bb1b745709a7b16eec5a044",
+      "accepted": false
+    },
+    {
+      "kind": "k64_1",
+      "d": "f16",
+      "c": "f32",
+      "source": "d7686c2178fd7e32e4bf37776273ebdb07431a53286b3209d8539f5ab170d84c",
+      "accepted": false
+    },
+    {
+      "kind": "k64_1",
+      "d": "f16",
+      "c": "f16",
+      "source": "516faad6c7daf1c17c30b6c40b3804b042bbd99e8c390e1dc0d4207c57c7f71f",
+      "accepted": false
+    },
+    {
+      "kind": "k64_1",
+      "d": "f16",
+      "c": "bf16",
+      "source": "bae348daa9e39c2fb2ed5536c6c9d413ab5577458cadf86ca2aaee2eb1c24e20",
+      "accepted": false
+    },
+    {
+      "kind": "k64_1",
+      "d": "bf16",
+      "c": "f32",
+      "source": "bccfd9fb222d4957e01e021a705640bf45e19a38712cc9a215c08bfe3141abe8",
+      "accepted": false
+    },
+    {
+      "kind": "k64_1",
+      "d": "bf16",
+      "c": "f16",
+      "source": "ca7863bd4239adab5039a54190de4adb253b4311634351ab26e772317f0cd9a4",
+      "accepted": false
+    },
+    {
+      "kind": "k64_1",
+      "d": "bf16",
+      "c": "bf16",
+      "source": "e46de81e07100441d99b2b40e0b3e23bf6376b607b0f60388690d7a04375617e",
+      "accepted": false
+    },
+    {
+      "kind": "k64_plain",
+      "d": "f32",
+      "c": "f32",
+      "source": "d6abbe7a27f806439198d67ce5a371970d2ca790a5ea62e22b7715c04322614b",
+      "accepted": true,
+      "cubin": "211c3a0b0b4480086027576e58fb60bb0274db8efa56db8603b4476a43ee0f87",
+      "ptx": "f7da0dd26f2b5f1ea06f51c21a0098d87c28b78c62c8819571f4d983a2a76d00",
+      "mma": [
+        "QMMA.SP.16864.F32.E2M1.E2M1"
+      ],
+      "registers": 26
+    },
+    {
+      "kind": "k64_plain",
+      "d": "f32",
+      "c": "f16",
+      "source": "129b48e011aa66544aeaec8ce1517d9a17dfd19ec9c2544cebb24e774f82dc7a",
+      "accepted": false
+    },
+    {
+      "kind": "k64_plain",
+      "d": "f32",
+      "c": "bf16",
+      "source": "589226111391adb74443e95bc28b641a17a22bd3ad57f7cb2bc29620d45d075c",
+      "accepted": false
+    },
+    {
+      "kind": "k64_plain",
+      "d": "f16",
+      "c": "f32",
+      "source": "ab260d29744c2ff96c320133ace074eae20875c379021cad72270c9601f7cb0a",
+      "accepted": false
+    },
+    {
+      "kind": "k64_plain",
+      "d": "f16",
+      "c": "f16",
+      "source": "775c15daa56f7bbe8223fa650feb418b38146174f091b2b578ebeb70327697b0",
+      "accepted": true,
+      "cubin": "f131700131046e801d8dd62bdafbb0aeb17e8cdf2897b8d369a4942d3c414f9b",
+      "ptx": "cb99b0431cf3f35fb368e99fc3d26cae7cc9cea87048bee582854a1a5644463b",
+      "mma": [
+        "QMMA.SP.16864.F16.E2M1.E2M1"
+      ],
+      "registers": 22
+    },
+    {
+      "kind": "k64_plain",
+      "d": "f16",
+      "c": "bf16",
+      "source": "bcd0fbad22bf59cf62d3a78a42ff103597584d9f0910dc5536712c9069800ce6",
+      "accepted": false
+    },
+    {
+      "kind": "k64_plain",
+      "d": "bf16",
+      "c": "f32",
+      "source": "9647b056b36ffafd3cccb20ea9e54c611d0d0f64650fb692df4ad9b68dc100bf",
+      "accepted": false
+    },
+    {
+      "kind": "k64_plain",
+      "d": "bf16",
+      "c": "f16",
+      "source": "a164b51697b4e78656fb7fa8fe54d6924b6c629dc02069f743b4c43996189788",
+      "accepted": false
+    },
+    {
+      "kind": "k64_plain",
+      "d": "bf16",
+      "c": "bf16",
+      "source": "df35dd4007fd0a1273a4b36aecc7001beb04385a2934c2c7760028ad55952104",
+      "accepted": false
+    }
+  ]
+}

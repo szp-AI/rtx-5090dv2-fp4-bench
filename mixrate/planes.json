@@ -1,0 +1,659 @@
+[
+  {
+    "index": 0,
+    "words": 4177920,
+    "short": {
+      "pairs": 1,
+      "xy": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "yx": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "both": 0,
+      "xy_only": 0,
+      "yx_only": 0
+    },
+    "double": {
+      "pairs": 2,
+      "xy": {
+        "bad_words": 40,
+        "bad_steps": 40,
+        "first": {
+          "step": 3,
+          "word": 3151997,
+          "panel": 384,
+          "row": 97,
+          "column": 61,
+          "x": -841,
+          "y": -429,
+          "units": -2111,
+          "denominator": 16
+        },
+        "first_word": {
+          "step": 3,
+          "word": 3151997,
+          "panel": 384,
+          "row": 97,
+          "column": 61,
+          "x": -841,
+          "y": -429,
+          "units": -2111,
+          "denominator": 16
+        }
+      },
+      "yx": {
+        "bad_words": 34,
+        "bad_steps": 34,
+        "first": {
+          "step": 3,
+          "word": 3149281,
+          "panel": 384,
+          "row": 55,
+          "column": 33,
+          "x": 585,
+          "y": 744,
+          "units": 2073,
+          "denominator": 16
+        },
+        "first_word": {
+          "step": 3,
+          "word": 3149281,
+          "panel": 384,
+          "row": 55,
+          "column": 33,
+          "x": 585,
+          "y": 744,
+          "units": 2073,
+          "denominator": 16
+        }
+      },
+      "both": 2,
+      "xy_only": 38,
+      "yx_only": 32
+    },
+    "independent": {
+      "steps_per_plane": 2,
+      "groups": 1,
+      "peak_abs_units": [
+        2286,
+        2502
+      ],
+      "plane_bad_words": [
+        0,
+        0
+      ],
+      "merged_bad_words": 0
+    }
+  },
+  {
+    "index": 1,
+    "words": 4177920,
+    "short": {
+      "pairs": 16,
+      "xy": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "yx": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "both": 0,
+      "xy_only": 0,
+      "yx_only": 0
+    },
+    "double": {
+      "pairs": 32,
+      "xy": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "yx": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "both": 0,
+      "xy_only": 0,
+      "yx_only": 0
+    },
+    "independent": {
+      "steps_per_plane": 32,
+      "groups": 2048,
+      "peak_abs_units": [
+        1408,
+        1408
+      ],
+      "plane_bad_words": [
+        0,
+        0
+      ],
+      "merged_bad_words": 0
+    }
+  },
+  {
+    "index": 2,
+    "words": 4177920,
+    "short": {
+      "pairs": 16,
+      "xy": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "yx": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "both": 0,
+      "xy_only": 0,
+      "yx_only": 0
+    },
+    "double": {
+      "pairs": 32,
+      "xy": {
+        "bad_words": 1,
+        "bad_steps": 2,
+        "first": {
+          "step": 61,
+          "word": 1738349,
+          "panel": 212,
+          "row": 25,
+          "column": 45,
+          "x": -33,
+          "y": -35,
+          "units": -2073,
+          "denominator": 16
+        },
+        "first_word": {
+          "step": 61,
+          "word": 1738349,
+          "panel": 212,
+          "row": 25,
+          "column": 45,
+          "x": -33,
+          "y": -35,
+          "units": -2073,
+          "denominator": 16
+        }
+      },
+      "yx": {
+        "bad_words": 1,
+        "bad_steps": 2,
+        "first": {
+          "step": 61,
+          "word": 1738349,
+          "panel": 212,
+          "row": 25,
+          "column": 45,
+          "x": -33,
+          "y": -35,
+          "units": -2075,
+          "denominator": 16
+        },
+        "first_word": {
+          "step": 61,
+          "word": 1738349,
+          "panel": 212,
+          "row": 25,
+          "column": 45,
+          "x": -33,
+          "y": -35,
+          "units": -2075,
+          "denominator": 16
+        }
+      },
+      "both": 1,
+      "xy_only": 0,
+      "yx_only": 0
+    },
+    "independent": {
+      "steps_per_plane": 32,
+      "groups": 2048,
+      "peak_abs_units": [
+        1408,
+        1344
+      ],
+      "plane_bad_words": [
+        0,
+        0
+      ],
+      "merged_bad_words": 0
+    }
+  },
+  {
+    "index": 3,
+    "words": 4177920,
+    "short": {
+      "pairs": 16,
+      "xy": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "yx": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "both": 0,
+      "xy_only": 0,
+      "yx_only": 0
+    },
+    "double": {
+      "pairs": 32,
+      "xy": {
+        "bad_words": 2,
+        "bad_steps": 3,
+        "first": {
+          "step": 61,
+          "word": 287101,
+          "panel": 35,
+          "row": 5,
+          "column": 61,
+          "x": 27,
+          "y": 42,
+          "units": 2097,
+          "denominator": 16
+        },
+        "first_word": {
+          "step": 61,
+          "word": 287101,
+          "panel": 35,
+          "row": 5,
+          "column": 61,
+          "x": 27,
+          "y": 42,
+          "units": 2097,
+          "denominator": 16
+        }
+      },
+      "yx": {
+        "bad_words": 2,
+        "bad_steps": 3,
+        "first": {
+          "step": 62,
+          "word": 287101,
+          "panel": 35,
+          "row": 5,
+          "column": 61,
+          "x": 27,
+          "y": 42,
+          "units": 2139,
+          "denominator": 16
+        },
+        "first_word": {
+          "step": 62,
+          "word": 287101,
+          "panel": 35,
+          "row": 5,
+          "column": 61,
+          "x": 27,
+          "y": 42,
+          "units": 2139,
+          "denominator": 16
+        }
+      },
+      "both": 2,
+      "xy_only": 0,
+      "yx_only": 0
+    },
+    "independent": {
+      "steps_per_plane": 32,
+      "groups": 2048,
+      "peak_abs_units": [
+        1600,
+        1472
+      ],
+      "plane_bad_words": [
+        0,
+        0
+      ],
+      "merged_bad_words": 0
+    }
+  },
+  {
+    "index": 4,
+    "words": 4177920,
+    "short": {
+      "pairs": 16,
+      "xy": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "yx": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "both": 0,
+      "xy_only": 0,
+      "yx_only": 0
+    },
+    "double": {
+      "pairs": 32,
+      "xy": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "yx": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "both": 0,
+      "xy_only": 0,
+      "yx_only": 0
+    },
+    "independent": {
+      "steps_per_plane": 32,
+      "groups": 2048,
+      "peak_abs_units": [
+        1472,
+        1376
+      ],
+      "plane_bad_words": [
+        0,
+        0
+      ],
+      "merged_bad_words": 0
+    }
+  },
+  {
+    "index": 5,
+    "words": 4177920,
+    "short": {
+      "pairs": 16,
+      "xy": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "yx": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "both": 0,
+      "xy_only": 0,
+      "yx_only": 0
+    },
+    "double": {
+      "pairs": 32,
+      "xy": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "yx": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "both": 0,
+      "xy_only": 0,
+      "yx_only": 0
+    },
+    "independent": {
+      "steps_per_plane": 32,
+      "groups": 2048,
+      "peak_abs_units": [
+        1344,
+        1408
+      ],
+      "plane_bad_words": [
+        0,
+        0
+      ],
+      "merged_bad_words": 0
+    }
+  },
+  {
+    "index": 6,
+    "words": 4177920,
+    "short": {
+      "pairs": 16,
+      "xy": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "yx": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "both": 0,
+      "xy_only": 0,
+      "yx_only": 0
+    },
+    "double": {
+      "pairs": 32,
+      "xy": {
+        "bad_words": 1,
+        "bad_steps": 2,
+        "first": {
+          "step": 61,
+          "word": 1210040,
+          "panel": 147,
+          "row": 90,
+          "column": 56,
+          "x": 49,
+          "y": 18,
+          "units": 2059,
+          "denominator": 16
+        },
+        "first_word": {
+          "step": 61,
+          "word": 1210040,
+          "panel": 147,
+          "row": 90,
+          "column": 56,
+          "x": 49,
+          "y": 18,
+          "units": 2059,
+          "denominator": 16
+        }
+      },
+      "yx": {
+        "bad_words": 1,
+        "bad_steps": 2,
+        "first": {
+          "step": 62,
+          "word": 1210040,
+          "panel": 147,
+          "row": 90,
+          "column": 56,
+          "x": 49,
+          "y": 18,
+          "units": 2077,
+          "denominator": 16
+        },
+        "first_word": {
+          "step": 62,
+          "word": 1210040,
+          "panel": 147,
+          "row": 90,
+          "column": 56,
+          "x": 49,
+          "y": 18,
+          "units": 2077,
+          "denominator": 16
+        }
+      },
+      "both": 1,
+      "xy_only": 0,
+      "yx_only": 0
+    },
+    "independent": {
+      "steps_per_plane": 32,
+      "groups": 2048,
+      "peak_abs_units": [
+        1568,
+        1408
+      ],
+      "plane_bad_words": [
+        0,
+        0
+      ],
+      "merged_bad_words": 0
+    }
+  },
+  {
+    "index": 7,
+    "words": 4177920,
+    "short": {
+      "pairs": 16,
+      "xy": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "yx": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "both": 0,
+      "xy_only": 0,
+      "yx_only": 0
+    },
+    "double": {
+      "pairs": 32,
+      "xy": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "yx": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "both": 0,
+      "xy_only": 0,
+      "yx_only": 0
+    },
+    "independent": {
+      "steps_per_plane": 32,
+      "groups": 2048,
+      "peak_abs_units": [
+        1440,
+        1440
+      ],
+      "plane_bad_words": [
+        0,
+        0
+      ],
+      "merged_bad_words": 0
+    }
+  },
+  {
+    "index": 8,
+    "words": 4177920,
+    "short": {
+      "pairs": 16,
+      "xy": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "yx": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "both": 0,
+      "xy_only": 0,
+      "yx_only": 0
+    },
+    "double": {
+      "pairs": 32,
+      "xy": {
+        "bad_words": 0,
+        "bad_steps": 0,
+        "first": null,
+        "first_word": null
+      },
+      "yx": {
+        "bad_words": 1,
+        "bad_steps": 1,
+        "first": {
+          "step": 63,
+          "word": 4004148,
+          "panel": 488,
+          "row": 100,
+          "column": 52,
+          "x": 29,
+          "y": 36,
+          "units": 2051,
+          "denominator": 16
+        },
+        "first_word": {
+          "step": 63,
+          "word": 4004148,
+          "panel": 488,
+          "row": 100,
+          "column": 52,
+          "x": 29,
+          "y": 36,
+          "units": 2051,
+          "denominator": 16
+        }
+      },
+      "both": 0,
+      "xy_only": 0,
+      "yx_only": 1
+    },
+    "independent": {
+      "steps_per_plane": 32,
+      "groups": 2048,
+      "peak_abs_units": [
+        1408,
+        1344
+      ],
+      "plane_bad_words": [
+        0,
+        0
+      ],
+      "merged_bad_words": 0
+    }
+  }
+]

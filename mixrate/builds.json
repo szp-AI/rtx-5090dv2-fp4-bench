@@ -1,0 +1,139 @@
+{
+  "device_run": false,
+  "arms": [
+    {
+      "packed": false,
+      "planes": false,
+      "registers": 62,
+      "spill_bytes": 0,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O3",
+        "-no-cache"
+      ],
+      "unit_sha256": "58fcc46432933f741eb0c0a9b72c4d0f5e586ae29892598c4cae23bb15a2d61f",
+      "ptx_sha256": "15e74967f6fdf8aab3d1cc0827bd26282cabffe5f19a369791b145e56f9e3a49",
+      "cubin_bytes": 19144,
+      "cubin_sha256": "1399c40f2fed135af48b926727e8e565f23ab7ba6c7b94df84127baa12081ffd",
+      "operations": 70093866270720,
+      "qmma": 4278190080,
+      "chunk_pairs": 16,
+      "chunks": 4096,
+      "loop_slots_including_branch": 305,
+      "loop_opcodes": {
+        "QMMA.SP.16864.F32.E2M1.E2M1": 128,
+        "UISETP.GE.U32.AND": 1,
+        "UIADD3": 1,
+        "UMOV": 1,
+        "@!UPT": 157,
+        "FADD": 16
+      },
+      "chains": 4,
+      "chain_depth": 32,
+      "adjacent_same_chain": 62
+    },
+    {
+      "packed": false,
+      "planes": true,
+      "registers": 62,
+      "spill_bytes": 0,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O3",
+        "-no-cache"
+      ],
+      "unit_sha256": "cded0cb6ab7cbe0278f2374f6785cc043be76d6e30c8e24cec79dac6b9d2753e",
+      "ptx_sha256": "2279d8db1f55b278c8e4446bd5208493f6cedd2dc2fbb9387079a2778c778ffa",
+      "cubin_bytes": 25264,
+      "cubin_sha256": "9261731daeb17cde0bcc06564ba5e90220c1571ac6e5cc2dff122da5c6c23672",
+      "operations": 70093866270720,
+      "qmma": 4278190080,
+      "chunk_pairs": 32,
+      "chunks": 2048,
+      "loop_slots_including_branch": 424,
+      "loop_opcodes": {
+        "QMMA.SP.16864.F32.E2M1.E2M1": 256,
+        "UISETP.GE.U32.AND": 1,
+        "UIADD3": 1,
+        "UMOV": 1,
+        "@!UPT": 132,
+        "FADD": 32
+      },
+      "chains": 8,
+      "chain_depth": 32,
+      "adjacent_same_chain": 0
+    },
+    {
+      "packed": true,
+      "planes": false,
+      "registers": 62,
+      "spill_bytes": 0,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O3",
+        "-no-cache"
+      ],
+      "unit_sha256": "0c8fca2bf82b9dd80afe83a00001eb91f2d2cf3f5cae342d67f8a9c94ea1f736",
+      "ptx_sha256": "356a81da7723e8df6c7ad4c3175c83f49fa96856cd43db4e72b3bd2dd315a104",
+      "cubin_bytes": 17920,
+      "cubin_sha256": "49281f99ab02f1f1912b50d8b5f2408c2dce6f72f23808f19f963f9e2cf934b5",
+      "operations": 70093866270720,
+      "qmma": 4278190080,
+      "chunk_pairs": 16,
+      "chunks": 4096,
+      "loop_slots_including_branch": 227,
+      "loop_opcodes": {
+        "QMMA.SP.16864.F16.E2M1.E2M1": 128,
+        "UISETP.GE.U32.AND": 1,
+        "UIADD3": 1,
+        "UMOV": 1,
+        "@!UPT": 63,
+        "HADD2.F32": 16,
+        "FADD": 16
+      },
+      "chains": 4,
+      "chain_depth": 32,
+      "adjacent_same_chain": 0
+    },
+    {
+      "packed": true,
+      "planes": true,
+      "registers": 64,
+      "spill_bytes": 0,
+      "options": [
+        "--gpu-architecture=sm_120a",
+        "--std=c++20",
+        "--ptxas-options=-v",
+        "--ptxas-options=-O3",
+        "-no-cache"
+      ],
+      "unit_sha256": "8f7bb16c96d0c4bb5889679850f018a9ea5642409ca03c962019210d2d6d3ea6",
+      "ptx_sha256": "732d9018225875ec961f04584901915d2eb70f145f1f599ed48f2fe8010b2b04",
+      "cubin_bytes": 26176,
+      "cubin_sha256": "4df7103260953482795019c6dbd5b191ca01624d671e9059b49a899a288b5bb0",
+      "operations": 70093866270720,
+      "qmma": 4278190080,
+      "chunk_pairs": 32,
+      "chunks": 2048,
+      "loop_slots_including_branch": 452,
+      "loop_opcodes": {
+        "QMMA.SP.16864.F16.E2M1.E2M1": 256,
+        "UISETP.GE.U32.AND": 1,
+        "UIADD3": 1,
+        "UMOV": 1,
+        "@!UPT": 128,
+        "HADD2.F32": 32,
+        "FADD": 32
+      },
+      "chains": 8,
+      "chain_depth": 32,
+      "adjacent_same_chain": 0
+    }
+  ]
+}

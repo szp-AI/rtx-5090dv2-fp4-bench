@@ -1,0 +1,331 @@
+{
+  "device_run": false,
+  "chunk_k128": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "inputs": [
+    {
+      "index": 0,
+      "nonzero": 2603768,
+      "half_exact": 4177920,
+      "bf_exact": 3939259,
+      "chunks": [
+        4177920,
+        4177880,
+        4177880,
+        4177880,
+        4177880,
+        4177880,
+        4177880,
+        4177880,
+        4177880
+      ],
+      "double_serial_model_errors": {
+        "rne": [
+          17,
+          20
+        ],
+        "rtz": [
+          40,
+          34
+        ]
+      },
+      "bins": 718637,
+      "exact_prefix": 1,
+      "staged_word_errors": [
+        0,
+        0
+      ],
+      "largest_pair_units": 1470,
+      "largest_half_units": 1251
+    },
+    {
+      "index": 1,
+      "nonzero": 4046682,
+      "half_exact": 3253629,
+      "bf_exact": 4177920,
+      "chunks": [
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4145686,
+        3547104,
+        2398575
+      ],
+      "double_serial_model_errors": {
+        "rne": [
+          0,
+          0
+        ],
+        "rtz": [
+          0,
+          0
+        ]
+      },
+      "bins": 4631,
+      "exact_prefix": 34,
+      "staged_word_errors": [
+        0,
+        0
+      ],
+      "largest_pair_units": 64,
+      "largest_half_units": 44
+    },
+    {
+      "index": 2,
+      "nonzero": 4045566,
+      "half_exact": 3253894,
+      "bf_exact": 4177920,
+      "chunks": [
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4177919,
+        4145745,
+        3547778,
+        2399256
+      ],
+      "double_serial_model_errors": {
+        "rne": [
+          0,
+          0
+        ],
+        "rtz": [
+          1,
+          1
+        ]
+      },
+      "bins": 4648,
+      "exact_prefix": 30,
+      "staged_word_errors": [
+        0,
+        0
+      ],
+      "largest_pair_units": 68,
+      "largest_half_units": 44
+    },
+    {
+      "index": 3,
+      "nonzero": 4047076,
+      "half_exact": 3253628,
+      "bf_exact": 4177920,
+      "chunks": [
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4177918,
+        4145629,
+        3544874,
+        2394083
+      ],
+      "double_serial_model_errors": {
+        "rne": [
+          1,
+          0
+        ],
+        "rtz": [
+          2,
+          2
+        ]
+      },
+      "bins": 4646,
+      "exact_prefix": 30,
+      "staged_word_errors": [
+        0,
+        0
+      ],
+      "largest_pair_units": 69,
+      "largest_half_units": 50
+    },
+    {
+      "index": 4,
+      "nonzero": 4047250,
+      "half_exact": 3252837,
+      "bf_exact": 4177920,
+      "chunks": [
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4145442,
+        3545018,
+        2394084
+      ],
+      "double_serial_model_errors": {
+        "rne": [
+          0,
+          0
+        ],
+        "rtz": [
+          0,
+          0
+        ]
+      },
+      "bins": 4651,
+      "exact_prefix": 33,
+      "staged_word_errors": [
+        0,
+        0
+      ],
+      "largest_pair_units": 64,
+      "largest_half_units": 46
+    },
+    {
+      "index": 5,
+      "nonzero": 4046714,
+      "half_exact": 3252949,
+      "bf_exact": 4177920,
+      "chunks": [
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4145695,
+        3546244,
+        2395452
+      ],
+      "double_serial_model_errors": {
+        "rne": [
+          0,
+          0
+        ],
+        "rtz": [
+          0,
+          0
+        ]
+      },
+      "bins": 4647,
+      "exact_prefix": 32,
+      "staged_word_errors": [
+        0,
+        0
+      ],
+      "largest_pair_units": 65,
+      "largest_half_units": 44
+    },
+    {
+      "index": 6,
+      "nonzero": 4046581,
+      "half_exact": 3253348,
+      "bf_exact": 4177920,
+      "chunks": [
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4177919,
+        4145552,
+        3544061,
+        2392066
+      ],
+      "double_serial_model_errors": {
+        "rne": [
+          1,
+          0
+        ],
+        "rtz": [
+          1,
+          1
+        ]
+      },
+      "bins": 4651,
+      "exact_prefix": 30,
+      "staged_word_errors": [
+        0,
+        0
+      ],
+      "largest_pair_units": 70,
+      "largest_half_units": 49
+    },
+    {
+      "index": 7,
+      "nonzero": 4046924,
+      "half_exact": 3253556,
+      "bf_exact": 4177920,
+      "chunks": [
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4145995,
+        3546951,
+        2396634
+      ],
+      "double_serial_model_errors": {
+        "rne": [
+          0,
+          0
+        ],
+        "rtz": [
+          0,
+          0
+        ]
+      },
+      "bins": 4625,
+      "exact_prefix": 34,
+      "staged_word_errors": [
+        0,
+        0
+      ],
+      "largest_pair_units": 66,
+      "largest_half_units": 45
+    },
+    {
+      "index": 8,
+      "nonzero": 4046861,
+      "half_exact": 3254635,
+      "bf_exact": 4177920,
+      "chunks": [
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4177920,
+        4146073,
+        3548565,
+        2398979
+      ],
+      "double_serial_model_errors": {
+        "rne": [
+          0,
+          0
+        ],
+        "rtz": [
+          0,
+          1
+        ]
+      },
+      "bins": 4631,
+      "exact_prefix": 32,
+      "staged_word_errors": [
+        0,
+        0
+      ],
+      "largest_pair_units": 65,
+      "largest_half_units": 44
+    }
+  ]
+}
