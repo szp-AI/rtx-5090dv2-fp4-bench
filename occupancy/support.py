@@ -25,7 +25,7 @@ from types import ModuleType
 
 SCREEN_SHA256 = '90739eff8ec55fe8bb2ee8350700e745a078eba8333d8f0bc7b6d099f930639c'
 PAIRS = ((14, 29), (14, 0))
-TIMERS = ('wall_ns', 'event_ns', 'included_ns')
+TIMERS = ('wall_ns', 'event_ns', 'included_ns', 'inner_ns')
 COMPARISONS = ('pair0', 'pair1', 'repeat14')
 
 
@@ -106,10 +106,14 @@ def timing(plan, slots, rows):
                 offsets.append(j-i)
         require(Counter(offsets) == Counter({-20: 32, 20: 32}), 'context order')
         result = dict(index=index, side=side)
-        for timer in TIMERS:
+        # Outside is the residual between two nested host spans. It is
+        # neither a throughput denominator nor an independent device clock.
+        for timer in (*TIMERS, 'outside_ns'):
             def totals(pair, arm):
                 def value(i):
                     r = rows[i]
+                    if timer == 'outside_ns':
+                        return r['wall_ns'] - r['inner_ns']
                     return r['checked_ns']-r['include_start'] if timer == 'included_ns' else r[timer]
                 return [sum(map(value, ids)) for ids in cell(pair, arm)]
             first, second = totals(0, 14), totals(1, 14)
@@ -118,6 +122,11 @@ def timing(plan, slots, rows):
                                  repeat14=contrast(first, second))
         result['denominator_conflict'] = {
             key: len({result[timer][key]['direction'] for timer in TIMERS}) > 1
+            for key in COMPARISONS}
+        result['inner_alert'] = {
+            key: result['wall_ns'][key]['direction'] != 0 and
+                 result['wall_ns'][key]['direction'] == result['event_ns'][key]['direction'] and
+                 result['wall_ns'][key]['direction'] != result['inner_ns'][key]['direction']
             for key in COMPARISONS}
         out.append(result)
     return out
@@ -140,6 +149,9 @@ def analyze(root=None, doc=None, *, simulation=False, occupancy=None):
     require(len(plan) == 1286 and scores == 1024 and screen.PAIRS == PAIRS, 'unexpected plan')
     layers, slots = structure(plan)
     return dict(diagnostic=True, simulation=simulation, launches=len(plan), layers=layers,
+                brief_inner_rows=None if doc is None else [
+                    i for i,r in enumerate(doc['rows'])
+                    if r['phase'] != 'layout' and r['inner_ns'] < 1_000_000],
                 timing=None if doc is None else timing(plan, slots, doc['rows']))
 
 
@@ -151,7 +163,7 @@ def verify_node(result, doc, occupancy=None):
         rows = []
         for item in doc['rows']:
             keep = ('phase','index','side','pair','rotation','position',
-                    'shared_bytes','wall_ns','event_ns')
+                    'shared_bytes','wall_ns','event_ns','inner_ns')
             r = {k:item[k] for k in keep}
             r.update(include_start=0, checked_ns=item['checked_ns']-item['include_start'])
             rows.append(r)

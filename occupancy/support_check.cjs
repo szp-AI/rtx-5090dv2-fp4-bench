@@ -4,7 +4,7 @@
 const assert = require('node:assert/strict');
 const {createHash} = require('node:crypto');
 const fs = require('node:fs');
-const clocks = ['wall_ns','event_ns','included_ns'];
+const clocks = ['wall_ns','event_ns','included_ns','inner_ns'];
 const comparisons = ['pair0','pair1','repeat14'];
 const hash = '5ef3312141dcbd200602cae8dd3f3389c1d387418af53b96542f03c5aa6a76cb';
 const sum = a => a.reduce((t,v) => t+v,0);
@@ -26,10 +26,10 @@ function inspect({plan,rows,simulation}) {
     assert(Array.isArray(rows) && rows.length===plan.length);
     for (const [i,r] of rows.entries()) {
       assert.deepEqual([r.phase,r.index,r.side,r.pair,r.rotation,r.position,r.shared_bytes/1024],plan[i]);
-      for (const x of [r.wall_ns,r.event_ns,r.checked_ns,r.include_start]) {
+      for (const x of [r.wall_ns,r.event_ns,r.inner_ns,r.checked_ns,r.include_start]) {
         assert(Number.isSafeInteger(x) && x>=0 && x<=120e9);
       }
-      assert(r.checked_ns>r.include_start && r.wall_ns>0 && r.event_ns>0);
+      assert(r.checked_ns>r.include_start && r.wall_ns>=r.inner_ns && r.inner_ns>0 && r.event_ns>0);
     }
   }
   const layers=[], timing=rows===null?null:[];
@@ -68,20 +68,26 @@ function inspect({plan,rows,simulation}) {
     }
     if (rows===null) continue;
     const state={index,side,denominator_conflict:{}};
-    for (const timer of clocks) {
+    for (const timer of [...clocks,'outside_ns']) {
       const sumByTurn=ids=>ids.map(a=>sum(a.map(i=>{
         const r=rows[i];
+        if(timer==='outside_ns') return r.wall_ns-r.inner_ns;
         return timer==='included_ns'?r.checked_ns-r.include_start:r[timer];
       })));
       const [a,b,c,d]=cells.flat().map(sumByTurn);
       state[timer]={pair0:agreement(a,b),pair1:agreement(c,d),repeat14:agreement(a,c)};
     }
+    state.inner_alert={};
     for (const key of comparisons) {
+      const a=state.event_ns[key].direction;
+      state.inner_alert[key]=a*state.wall_ns[key].direction===1 && a*state.inner_ns[key].direction<=0;
       state.denominator_conflict[key]=clocks.some(k=>state[k][key].direction!==state.wall_ns[key].direction);
     }
     timing.push(state);
   }
-  return {diagnostic:true,simulation,launches:plan.length,layers,timing};
+  const brief_inner_rows=rows===null?null:rows.flatMap((r,i)=>
+    r.phase!=='layout' && r.inner_ns<1e6 ? [i]:[]);
+  return {diagnostic:true,simulation,launches:plan.length,layers,timing,brief_inner_rows};
 }
 if (require.main===module) {
   try {
