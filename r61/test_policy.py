@@ -26,7 +26,7 @@ def synthetic(plan,ns):
         idle=len(m)<12
         m.append(dict(start_ns=t,e0_ns=t,e1_ns=t+100,sample_ns=t+500,C=49,W=70 if idle else 399,
             util=0 if idle else 100,clock=2800,flags=0,limit=400,enforced=400,external=0,compute=0,
-            new_mixed=0,delta_mJ=(t-10**9)*399//10**6))
+            new_mixed=0,retry_bad=0,delta_mJ=(t-10**9)*399//10**6))
     for i in range(1,14):checkpoint(i*10**9,True)
     doc=dict(complete=True,seen=True,final_check=True,after_release=True,end_ns=36*10**9,rechecks=[],
         device_capacity={k:x['blocks'] for k,x in plan['arms'].items()},rows=[],samples=m,
@@ -79,10 +79,27 @@ def damaged(plan,doc):
     d=copy.deepcopy(doc);del d['samples'][-3:]
     n+=invalid(r.validate,plan,d)
     d=copy.deepcopy(doc)
-    t=d['samples'][-1]
-    for field in ['e0_ns','e1_ns','sample_ns']:t[field]+=91_000_000
-    d['rechecks']=[[len(d['samples'])-1,90_000_000,1]]
-    need(r.validate(plan,d)['coverage']['rechecks']==1,'valid recheck')
+    inject_retry(d)
+    v=r.validate(plan,d)['coverage']
+    need(v['rechecks']==1 and v['peak_software']==432.25 and v['peak_temp']==54 and
+         v['max_new_mixed']==3 and v['max_external']==1.2 and v['max_compute']==.2 and
+         v['power_readings']==len(d['samples'])+1,'valid recheck')
+    for edit in ['lost','wrong','load','first','key','delay','heat','clock','who','flag','power','repeat']:
+        w=copy.deepcopy(d)
+        t=w['samples'][-1];q=w['rechecks'][0]
+        if edit=='lost':w['rechecks']=[]
+        elif edit=='wrong':t['retry_bad']=0
+        elif edit=='load':t['external']=.5
+        elif edit=='first':q[3]['flags']=64
+        elif edit=='key':del q[4]['W']
+        elif edit=='delay':q[1]=220_000_000
+        elif edit=='heat':q[3]['C']=63
+        elif edit=='clock':q[4]['census0_ns']-=50_000_000
+        elif edit=='who':t['new_mixed']=1
+        elif edit=='flag':q[4]['flags']=4
+        elif edit=='power':q[4]['W']=350
+        elif edit=='repeat':w['rechecks'].append(q)
+        n+=invalid(r.validate,plan,w)
     d=copy.deepcopy(doc)
     d['samples']=d['samples'][:13]+d['samples'][-2:]
     n+=invalid(r.validate,plan,d)
@@ -95,6 +112,16 @@ def damaged(plan,doc):
         del d['samples'][i]
         n+=invalid(r.validate,plan,d)
     return n
+def inject_retry(doc):
+    t=doc['samples'][-1]
+    start=t['start_ns'];ts=start+92_000_000
+    t.update(retry_bad=1,e0_ns=ts,e1_ns=ts+1000,sample_ns=ts+4000,external=1.2,compute=.2,new_mixed=3)
+    base={k:t[k] for k in 'limit enforced clock flags util C W'.split()}
+    pre=dict(base,W=432.25,C=54,census0_ns=start,census1_ns=start+1000,power0_ns=start+1500,
+            power1_ns=start+2000,external=1.2,compute=.1,new_mixed=1)
+    post=dict(base,census0_ns=ts-2000,census1_ns=ts-1000,power0_ns=ts+2000,
+             power1_ns=ts+3000,external=.4,compute=.2,new_mixed=3)
+    doc['rechecks']=[[len(doc['samples'])-1,90_000_000,1,pre,post]]
 def position_artifact(plan):
     # Artificially favour only the sixth slot of eleven-way screening.
     def bias(mode,i,side,t):
@@ -123,7 +150,8 @@ def live_decisions():
     # Exercise the actual Monitor.guard boundary without loading a driver.
     m=object.__new__(ob.Monitor)
     m.t0=0;m.old=set();m.last=None;m.doc=dict(samples=[],rechecks=[],checkpoints=[])
-    m.census=lambda:0
+    counts=iter([0,0,1,2,0])
+    m.census=lambda:next(counts)
     m.power=lambda:dict(W=75,limit=400,enforced=400,C=50,util=0,clock=2800,flags=0)
     m.value=lambda name,kind:700
     ordinary={'copy':(0,.1)}
@@ -147,7 +175,8 @@ def live_decisions():
         m.guard(True)
     need([x[1] for x in m.doc['checkpoints']]==[0,-1,1,2,3] and
          m.doc['checkpoints'][2][0]-a==205_000_000 and len(m.doc['samples'])==4 and
-         m.doc['rechecks']==[[2,90_000_100,1]],'actual guard threshold')
+         m.doc['rechecks'][0][:3]==[2,90_000_100,1] and m.doc['samples'][2]['new_mixed']==2,'actual guard threshold')
+    need(len(r.retries(m.doc['samples'],m.doc['rechecks']))==5,'both physical readings')
 def faults(plan):
     seq=[]
     class Watch:

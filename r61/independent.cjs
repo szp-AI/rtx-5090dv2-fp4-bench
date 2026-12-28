@@ -112,46 +112,7 @@ function replay(d){
   assert.equal(q.target_all,held.every(x=>x.reaches_target));
   assert.equal(q.screen_signal,initial.some(Boolean));
   near(q.A_A_max_ratio_deviation,Math.max(...ratios));
-  const m=d.samples;
-  assert(m.length>=15&&m[12].sample_ns<d.rows[0].include_start);
-  assert(m.at(-2).start_ns>d.rows.at(-1).checked_ns&&d.end_ns>m.at(-1).sample_ns);
-  for(const [i,s] of m.entries()){
-    assert.equal(s.limit,400);assert.equal(s.enforced,400);
-    assert(s.external<35&&s.compute<0.5&&s.C<63&&(s.flags&232)===0);
-    if(i<12)assert(s.C<60&&s.util<25&&s.W<170);
-    if(i>=4)assert(m.slice(i-4,i+1).some(y=>y.external<15));
-    assert(s.start_ns<=s.e0_ns&&s.e0_ns<=s.e1_ns&&s.e1_ns<=s.sample_ns);
-    if(i)assert(m[i-1].sample_ns<s.start_ns&&s.delta_mJ>=m[i-1].delta_mJ);
-  }
-  // Replay every guard, including the no-read decisions. The trial has 12
-  // idle checks, one post-upload, 2 per batch and 2 final forced checks.
-  assert.equal(d.checkpoints.length,215);
-  const active={layout:0,warm:0,screen:0,holdout:0};
-  let cur=0,prev=0;
-  for(const [i,point] of d.checkpoints.entries()){
-    assert.equal(point.length,2);
-    const [start,id]=point;
-    assert(Number.isSafeInteger(start)&&start>=prev);
-    const live=i>=13&&i<213;
-    const take=!live||(start-m[cur-1].start_ns>=205000000);
-    assert.equal(id,take?cur:-1);
-    if(take)assert.equal(start,m[cur].start_ns);
-    prev=take?m[cur++].sample_ns:start;
-    if(live){
-      const batch=d.rows[Math.floor((i-13)/2)];
-      if(i%2===1)assert(batch.include_start<=start&&prev<=batch.begin_ns);
-      else assert(batch.end_ns<=start&&prev<=batch.checked_ns);
-      if(take)active[batch.phase]++;
-    }
-  }
-  assert.equal(cur,m.length);assert(active.screen>0&&active.holdout>0);
-  assert(m[11].start_ns>=11900000000);
-  for(let k=1;k<12;k++)assert(m[k].start_ns-m[k-1].sample_ns>=990000000);
-  let lastCheck=0;
-  for(const [id,delay,missing] of d.rechecks){
-    assert(id>lastCheck&&id<m.length&&missing>0&&delay>=88000000&&delay<350000000);
-    assert(m[id].e0_ns>=m[id].start_ns+delay);lastCheck=id
-  }
+  const {active,monitor}=auditMeter(d,['screen','holdout']);
   const positions={};
   for(const side of [0,1])for(let position=1;position<=3;position++){
     const compare={};
@@ -168,7 +129,7 @@ function replay(d){
     }
     positions[side+'-'+position]=compare;
   }
-  return {selected:picked,both:q.both_directions,target_all:q.target_all,qualification:false,positions,active}
+  return {selected:picked,both:q.both_directions,target_all:q.target_all,qualification:false,positions,active,monitor}
 }
 if(require.main===module){
   if(process.argv.length===2)console.log('Plan only. 10 images, 100 batches, 340 launches, 1420492800 output words.');
@@ -178,4 +139,72 @@ if(require.main===module){
     console.log(JSON.stringify(outcome))
   }
 }
-module.exports={replay};
+module.exports={replay,auditMeter};
+
+function auditMeter(d,required){
+  const m=d.samples;
+  assert(m.length>=15&&m[12].sample_ns<d.rows[0].include_start);
+  assert(m.at(-2).start_ns>d.rows.at(-1).checked_ns&&d.end_ns>m.at(-1).sample_ns);
+  for(const [i,s] of m.entries()){
+    assert(Number.isSafeInteger(s.retry_bad)&&s.retry_bad>=0);
+    assert.equal(s.limit,400);assert.equal(s.enforced,400);
+    assert(s.external<35&&s.compute<0.5&&s.C<63&&(s.flags&232)===0);
+    if(i<12)assert(s.C<60&&s.util<25&&s.W<170);
+    if(i>=4)assert(m.slice(i-4,i+1).some(y=>y.external<15));
+    assert(s.start_ns<=s.e0_ns&&s.e0_ns<=s.e1_ns&&s.e1_ns<=s.sample_ns);
+    if(i)assert(m[i-1].sample_ns<s.start_ns&&s.delta_mJ>=m[i-1].delta_mJ);
+  }
+  // Replay every guard, including the no-read decisions. The trial has 12
+  // idle checks, one post-upload, 2 per batch and 2 final forced checks.
+  assert.equal(d.checkpoints.length,15+2*d.rows.length);
+  const active=Object.fromEntries(d.rows.map(r=>[r.phase,0]));
+  let cur=0,prev=0;
+  for(const [i,point] of d.checkpoints.entries()){
+    assert.equal(point.length,2);
+    const [start,id]=point;
+    assert(Number.isSafeInteger(start)&&start>=prev);
+    const live=i>=13&&i<d.checkpoints.length-2;
+    const take=!live||(start-m[cur-1].start_ns>=205000000);
+    assert.equal(id,take?cur:-1);
+    if(take)assert.equal(start,m[cur].start_ns);
+    prev=take?m[cur++].sample_ns:start;
+    if(live){
+      const batch=d.rows[Math.floor((i-13)/2)];
+      if(i%2===1)assert(batch.include_start<=start&&prev<=batch.begin_ns);
+      else assert(batch.end_ns<=start&&prev<=batch.checked_ns);
+      if(take)active[batch.phase]++;
+    }
+  }
+  assert.equal(cur,m.length);assert(required.every(k=>active[k]>0));
+  assert(m[11].start_ns>=11900000000);
+  for(let k=1;k<12;k++)assert(m[k].start_ns-m[k-1].sample_ns>=990000000);
+
+  const all=[...m];
+  const bad=m.flatMap((s,i)=>s.retry_bad?[i]:[]);
+  assert.deepEqual(d.rechecks.map(q=>q[0]),bad);
+  for(const item of d.rechecks){
+    assert.equal(item.length,5);
+    const [id,delay,missing,p,q]=item,r=m[id];
+    assert([id,delay,missing].every(Number.isSafeInteger));
+    assert(id>0&&id<m.length&&missing===r.retry_bad&&delay>=88000000&&delay<350000000);
+    for(const a of [p,q]){
+      assert.deepEqual(Object.keys(a).sort(),['W','C','clock','util','flags','limit','enforced','external','compute','new_mixed',
+        'census0_ns','census1_ns','power0_ns','power1_ns'].sort());
+      assert(Object.values(a).every(v=>Number.isFinite(v)&&v>=0));
+      assert(a.census0_ns<=a.census1_ns&&a.census1_ns<=a.power0_ns&&a.power0_ns<=a.power1_ns);
+      assert(a.limit===400&&a.enforced===400&&a.external>=a.compute&&a.external<35&&a.compute<.5);
+      assert(a.C<63&&a.W<2000&&a.util<=100&&(a.flags&232)===0);
+      if(id<12)assert(a.C<60&&a.util<25&&a.W<170);
+    }
+    assert(p.census0_ns===r.start_ns&&q.census0_ns>=p.power1_ns+delay);
+    assert(q.census1_ns<=r.e0_ns&&r.e1_ns<=q.power0_ns&&q.power1_ns<=r.sample_ns);
+    for(const k of ['W','C','util','clock','flags','limit','enforced'])assert.equal(q[k],r[k]);
+    for(const k of ['compute','external','new_mixed'])assert.equal(r[k],Math.max(p[k],q[k]));
+    all.push(p)
+  }
+  const peak=k=>Math.max(...all.map(x=>x[k]));
+  const monitor={power_readings:all.length,peak_temp:peak('C'),peak_software:peak('W'),
+        above_threshold:all.filter(x=>x.W>400).length,max_new_mixed:peak('new_mixed'),
+        max_external:peak('external'),max_compute:peak('compute')};
+  return {active,monitor}
+}

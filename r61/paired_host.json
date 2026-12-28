@@ -1,0 +1,709 @@
+{
+  "device_run": false,
+  "inputs": {
+    "device_run": false,
+    "ownership": [
+      {
+        "blocks": 2040,
+        "copies_per_word": 1,
+        "order": "0132",
+        "warps": 4,
+        "words": 4177920
+      },
+      {
+        "blocks": 1020,
+        "copies_per_word": 1,
+        "order": "0321",
+        "warps": 8,
+        "words": 4177920
+      },
+      {
+        "blocks": 510,
+        "copies_per_word": 1,
+        "order": "0321",
+        "warps": 16,
+        "words": 4177920
+      }
+    ],
+    "samples": [
+      {
+        "errors": 0,
+        "input_sha256": [
+          "6fd77e7f093070256fa1ec9fd42231ddb9e020995e86c09a980b25c2ed0f9e48",
+          "16247bed56b29e1405c5f1a27ade85c63ac7f4110a641030c8237f214f8e7d1b"
+        ],
+        "output_sha256": "61446df7b19212abce27f911c6a4b1f819b9ff46e49ab5343ffbdbf9f3db64fa",
+        "rounds": 1,
+        "words": 4177920
+      },
+      {
+        "errors": 0,
+        "input_sha256": [
+          "9174a2a093e2a0e1e1748b4748f0053a4a23c55f5ae0bddf63929b44d780c266",
+          "9cbb972df3d182c05cd93980cb128731a9dabf98a06f34c7036fcc3d66379f1e"
+        ],
+        "output_sha256": "c34f84c19c0fd8303b4fc35ba16e6b574822024046a137881bd5045400debd81",
+        "rounds": 32768,
+        "words": 4177920
+      },
+      {
+        "errors": 0,
+        "input_sha256": [
+          "d04be1734599c78c84578a1c45a5cd4b237cb9d716d56f4e09e43bc97c1c825e",
+          "4d3d4a45a376bafe25fc7028d343ca4fa6a6591a5f8a9922b8fbd1803a6482b1"
+        ],
+        "output_sha256": "a79c8f1cd9081ef2bdf6192e92c112541f59eed3759456bc1c8209176b93b84f",
+        "rounds": 32768,
+        "words": 4177920
+      },
+      {
+        "errors": 0,
+        "input_sha256": [
+          "c315675afc21b764ca1683cd80eeeabe65761c8007dcc33c03959e632d423e27",
+          "cdc0dd80af85944e7dee892d8f1f26653b41dca2cea8c2019f42a283c14d8a7a"
+        ],
+        "output_sha256": "df17b51d9982b8978309fb9cd49f3e2e115c53fc1ca7406a58218c439a2e3314",
+        "rounds": 32768,
+        "words": 4177920
+      },
+      {
+        "errors": 0,
+        "input_sha256": [
+          "3eed1bb09379a755631d4ff8541a02410b3733e5d528fb3daf9f6a0f30de1b23",
+          "4bad581fbb7f3e5d2b13d58a987d9d12c21caf70a7133ccd0c9ccc3fe6b0083d"
+        ],
+        "output_sha256": "3055ba7c22c05b9c3a9a99315352097fc8e3bbbe85c2d79d3b8ecb9b1f8e0358",
+        "rounds": 32768,
+        "words": 4177920
+      },
+      {
+        "errors": 0,
+        "input_sha256": [
+          "6565e732f021174687510955369c87b882005def27c87ea48c258ce4f9f12142",
+          "ac0e04b0a81cf5559e5b09bc54b07fdbfa00803de66306e0ad0029fb36082a33"
+        ],
+        "output_sha256": "97d043c3b401bb3714ed69190378f8677cf80fc1e35b92dd03d70a3613539479",
+        "rounds": 32768,
+        "words": 4177920
+      },
+      {
+        "errors": 0,
+        "input_sha256": [
+          "97924bdf987fc5ff1362019fd7d2c0a345084a34a8b0890ddf4a6dce0745849b",
+          "c30c30e571c86a5491fa59bd333c8aadc28354a6aaba693e7b6c760c7f91bc62"
+        ],
+        "output_sha256": "41860366bc4960c5081326886595d3e4c37e435cdbc07095f679064fa6db5a65",
+        "rounds": 32768,
+        "words": 4177920
+      },
+      {
+        "errors": 0,
+        "input_sha256": [
+          "47f6d0eaf64d0fcc5338ad40db6981b7b4b9aa64649e59c5cb80894e9b0f2487",
+          "6e1dd23727b5318615fe65395dd3f44bc3bd2283909dd579ae94778b1d9e802e"
+        ],
+        "output_sha256": "6a3efc707127449eee9cdfc969bdb69ba9cd91cc89e28a76da8ca2c5d594daaa",
+        "rounds": 32768,
+        "words": 4177920
+      },
+      {
+        "errors": 0,
+        "input_sha256": [
+          "fb2ce09b136599bf3881569b5051f86a6fadb2c6b49c00cbb4cb7aa03efe157a",
+          "5d77870f03a4f2cd806f1dd7881f1cb89911379af36179a401bb7c86f7c745f3"
+        ],
+        "output_sha256": "a7d79523bbd968acac1c8a75c1b8f1a9f70ea23e1ff833526bf41376a050cadb",
+        "rounds": 32768,
+        "words": 4177920
+      }
+    ],
+    "seeds": [
+      "15339598278963364637",
+      "12244081437218358107",
+      "10195137313331881302",
+      "9742962950171120716",
+      "16595087440085476403",
+      "16757550128053065471",
+      "11838996735520923768",
+      "9892720087400534716",
+      "14954388483225431647"
+    ]
+  },
+  "schedule": [
+    [
+      "layout",
+      0,
+      0,
+      "q0",
+      1
+    ],
+    [
+      "layout",
+      0,
+      0,
+      "pick",
+      1
+    ],
+    [
+      "primer",
+      8,
+      0,
+      "pick_repeat",
+      4
+    ],
+    [
+      "paired",
+      8,
+      0,
+      "q0",
+      4
+    ],
+    [
+      "paired",
+      8,
+      0,
+      "q0_repeat",
+      4
+    ],
+    [
+      "paired",
+      8,
+      0,
+      "pick",
+      4
+    ],
+    [
+      "paired",
+      8,
+      0,
+      "pick_repeat",
+      4
+    ],
+    [
+      "primer",
+      8,
+      1,
+      "q0",
+      4
+    ],
+    [
+      "paired",
+      8,
+      1,
+      "pick_repeat",
+      4
+    ],
+    [
+      "paired",
+      8,
+      1,
+      "pick",
+      4
+    ],
+    [
+      "paired",
+      8,
+      1,
+      "q0_repeat",
+      4
+    ],
+    [
+      "paired",
+      8,
+      1,
+      "q0",
+      4
+    ],
+    [
+      "primer",
+      4,
+      0,
+      "q0",
+      4
+    ],
+    [
+      "paired",
+      4,
+      0,
+      "q0_repeat",
+      4
+    ],
+    [
+      "paired",
+      4,
+      0,
+      "pick",
+      4
+    ],
+    [
+      "paired",
+      4,
+      0,
+      "pick_repeat",
+      4
+    ],
+    [
+      "paired",
+      4,
+      0,
+      "q0",
+      4
+    ],
+    [
+      "primer",
+      4,
+      1,
+      "q0_repeat",
+      4
+    ],
+    [
+      "paired",
+      4,
+      1,
+      "q0",
+      4
+    ],
+    [
+      "paired",
+      4,
+      1,
+      "pick_repeat",
+      4
+    ],
+    [
+      "paired",
+      4,
+      1,
+      "pick",
+      4
+    ],
+    [
+      "paired",
+      4,
+      1,
+      "q0_repeat",
+      4
+    ],
+    [
+      "primer",
+      1,
+      0,
+      "q0_repeat",
+      4
+    ],
+    [
+      "paired",
+      1,
+      0,
+      "pick",
+      4
+    ],
+    [
+      "paired",
+      1,
+      0,
+      "pick_repeat",
+      4
+    ],
+    [
+      "paired",
+      1,
+      0,
+      "q0",
+      4
+    ],
+    [
+      "paired",
+      1,
+      0,
+      "q0_repeat",
+      4
+    ],
+    [
+      "primer",
+      1,
+      1,
+      "pick",
+      4
+    ],
+    [
+      "paired",
+      1,
+      1,
+      "q0_repeat",
+      4
+    ],
+    [
+      "paired",
+      1,
+      1,
+      "q0",
+      4
+    ],
+    [
+      "paired",
+      1,
+      1,
+      "pick_repeat",
+      4
+    ],
+    [
+      "paired",
+      1,
+      1,
+      "pick",
+      4
+    ],
+    [
+      "primer",
+      6,
+      0,
+      "pick",
+      4
+    ],
+    [
+      "paired",
+      6,
+      0,
+      "pick_repeat",
+      4
+    ],
+    [
+      "paired",
+      6,
+      0,
+      "q0",
+      4
+    ],
+    [
+      "paired",
+      6,
+      0,
+      "q0_repeat",
+      4
+    ],
+    [
+      "paired",
+      6,
+      0,
+      "pick",
+      4
+    ],
+    [
+      "primer",
+      6,
+      1,
+      "pick_repeat",
+      4
+    ],
+    [
+      "paired",
+      6,
+      1,
+      "pick",
+      4
+    ],
+    [
+      "paired",
+      6,
+      1,
+      "q0_repeat",
+      4
+    ],
+    [
+      "paired",
+      6,
+      1,
+      "q0",
+      4
+    ],
+    [
+      "paired",
+      6,
+      1,
+      "pick_repeat",
+      4
+    ],
+    [
+      "primer",
+      7,
+      0,
+      "pick",
+      4
+    ],
+    [
+      "paired",
+      7,
+      0,
+      "q0_repeat",
+      4
+    ],
+    [
+      "paired",
+      7,
+      0,
+      "q0",
+      4
+    ],
+    [
+      "paired",
+      7,
+      0,
+      "pick_repeat",
+      4
+    ],
+    [
+      "paired",
+      7,
+      0,
+      "pick",
+      4
+    ],
+    [
+      "primer",
+      7,
+      1,
+      "q0_repeat",
+      4
+    ],
+    [
+      "paired",
+      7,
+      1,
+      "pick",
+      4
+    ],
+    [
+      "paired",
+      7,
+      1,
+      "pick_repeat",
+      4
+    ],
+    [
+      "paired",
+      7,
+      1,
+      "q0",
+      4
+    ],
+    [
+      "paired",
+      7,
+      1,
+      "q0_repeat",
+      4
+    ],
+    [
+      "primer",
+      5,
+      0,
+      "q0_repeat",
+      4
+    ],
+    [
+      "paired",
+      5,
+      0,
+      "q0",
+      4
+    ],
+    [
+      "paired",
+      5,
+      0,
+      "pick_repeat",
+      4
+    ],
+    [
+      "paired",
+      5,
+      0,
+      "pick",
+      4
+    ],
+    [
+      "paired",
+      5,
+      0,
+      "q0_repeat",
+      4
+    ],
+    [
+      "primer",
+      5,
+      1,
+      "q0",
+      4
+    ],
+    [
+      "paired",
+      5,
+      1,
+      "q0_repeat",
+      4
+    ],
+    [
+      "paired",
+      5,
+      1,
+      "pick",
+      4
+    ],
+    [
+      "paired",
+      5,
+      1,
+      "pick_repeat",
+      4
+    ],
+    [
+      "paired",
+      5,
+      1,
+      "q0",
+      4
+    ],
+    [
+      "primer",
+      2,
+      0,
+      "q0",
+      4
+    ],
+    [
+      "paired",
+      2,
+      0,
+      "pick_repeat",
+      4
+    ],
+    [
+      "paired",
+      2,
+      0,
+      "pick",
+      4
+    ],
+    [
+      "paired",
+      2,
+      0,
+      "q0_repeat",
+      4
+    ],
+    [
+      "paired",
+      2,
+      0,
+      "q0",
+      4
+    ],
+    [
+      "primer",
+      2,
+      1,
+      "pick_repeat",
+      4
+    ],
+    [
+      "paired",
+      2,
+      1,
+      "q0",
+      4
+    ],
+    [
+      "paired",
+      2,
+      1,
+      "q0_repeat",
+      4
+    ],
+    [
+      "paired",
+      2,
+      1,
+      "pick",
+      4
+    ],
+    [
+      "paired",
+      2,
+      1,
+      "pick_repeat",
+      4
+    ],
+    [
+      "primer",
+      3,
+      0,
+      "pick_repeat",
+      4
+    ],
+    [
+      "paired",
+      3,
+      0,
+      "pick",
+      4
+    ],
+    [
+      "paired",
+      3,
+      0,
+      "q0_repeat",
+      4
+    ],
+    [
+      "paired",
+      3,
+      0,
+      "q0",
+      4
+    ],
+    [
+      "paired",
+      3,
+      0,
+      "pick_repeat",
+      4
+    ],
+    [
+      "primer",
+      3,
+      1,
+      "pick",
+      4
+    ],
+    [
+      "paired",
+      3,
+      1,
+      "pick_repeat",
+      4
+    ],
+    [
+      "paired",
+      3,
+      1,
+      "q0",
+      4
+    ],
+    [
+      "paired",
+      3,
+      1,
+      "q0_repeat",
+      4
+    ],
+    [
+      "paired",
+      3,
+      1,
+      "pick",
+      4
+    ]
+  ],
+  "screen_plan": "acccc7ec4e0138df66bd15c7cb79af348130e6718c49d2d26a4e075f40afbd96"
+}

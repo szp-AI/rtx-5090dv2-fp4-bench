@@ -18,11 +18,11 @@ def frozen():
         need(q['errors']==0 and q['rounds']==(p.FULL if i else 1) and q['words']==p.WORDS,'host output')
     need(len({t[1] for t in doc['schedule'] if t[0]=='holdout'})==6,'holdout')
     return doc
-def checkpoints(d,rows):
+def checkpoints(d,rows,required):
     cp=d['checkpoints'];m=d['samples']
     need(len(cp)==13+2*len(rows)+2,'checkpoint count')
     stamp=-1;prior=-1;cursor=0
-    by_phase={k:0 for k in ['layout','warm','screen','holdout']}
+    by_phase={r['phase']:0 for r in rows}
     for i,(a,idx) in enumerate(cp):
         need(type(a) is type(idx) is int and a>=prior,'checkpoint time')
         forced=i<13 or i>=13+2*len(rows)
@@ -41,7 +41,7 @@ def checkpoints(d,rows):
             need(left<=a<=exit_ns<=right,'checkpoint position')
             by_phase[r['phase']]+=int(due)
         prior=exit_ns
-    need(cursor==len(m) and by_phase['screen'] and by_phase['holdout'],'active coverage')
+    need(cursor==len(m) and all(by_phase[k]>0 for k in required),'active coverage')
     return by_phase
 def positions(rows,pick):
     expected={pick,'q0','q0_repeat'}
@@ -62,7 +62,29 @@ def positions(rows,pick):
                     above_both=z>max(q,dup),relative_line=z>q*p.Fraction(25561,25000))
             groups[str(side)+'-'+str(t+1)]=record
     return groups
-def meter(d,rows):
+def retries(samples,records):
+    need([v[0] for v in records]==[i for i,z in enumerate(samples) if z['retry_bad']],'recheck index')
+    readouts=list(samples)
+    for j,delay,num,initial,final in records:
+        z=samples[j]
+        need(all(type(v) is int for v in [j,delay,num]) and 0<j<len(samples)
+             and 88_000_000<=delay<350_000_000 and num==z['retry_bad']>0,'recheck')
+        common='W limit enforced C util clock flags'.split()
+        spans='census0_ns census1_ns power0_ns power1_ns'.split()
+        loads='compute external new_mixed'.split()
+        for v in (initial,final):
+            need(set(v)==set(common+spans+loads) and all(type(x) in (float,int) and math.isfinite(x) and x>=0 for x in v.values()),'recheck fields')
+            need(all(type(v[k]) is int for k in spans+['C','util','clock','flags','new_mixed']),'recheck types')
+            verify_sample(v)
+            need(v['compute']<=v['external'] and v['W']<2000 and v['util']<=100 and
+                 v['census0_ns']<=v['census1_ns']<=v['power0_ns']<=v['power1_ns'],'recheck order')
+            if j<12:need(v['C']<60 and v['W']<170 and v['util']<25,'recheck idle')
+        need(z['start_ns']==initial['census0_ns'] and initial['power1_ns']+delay<=final['census0_ns'] and
+            final['census1_ns']<=z['e0_ns']<=z['e1_ns']<=final['power0_ns']<=final['power1_ns']<=z['sample_ns'],'recheck clocks')
+        need(all(z[k]==final[k] for k in common) and all(z[k]==max(initial[k],final[k]) for k in loads),'recheck aggregation')
+        readouts.append(initial)
+    return readouts
+def meter(d,rows,first=20,required=('screen','holdout')):
     m=d['samples']
     need(len(m)>=15 and d['final_check'] is d['after_release'] is d['seen'] is True,'monitor coverage')
     need(m[0]['delta_mJ']==0 and m[0]['start_ns']>0 and m[-1]['sample_ns']<d['end_ns']<120*10**9,'monitor span')
@@ -70,9 +92,9 @@ def meter(d,rows):
     need(m[11]['start_ns']>=11_900_000_000 and all(
         m[k+1]['start_ns']-m[k]['sample_ns']>=990_000_000 for k in range(11)),'idle span')
     for i,x in enumerate(m):
-        need(set(x)==set('W limit enforced C util clock flags start_ns e0_ns e1_ns sample_ns delta_mJ external compute new_mixed'.split()),'sensor columns')
+        need(set(x)==set('W limit enforced C util clock flags start_ns e0_ns e1_ns sample_ns delta_mJ external compute new_mixed retry_bad'.split()),'sensor columns')
         need(all(type(v) in (float,int) and math.isfinite(v) and v>=0 for v in x.values()),'sensor range')
-        need(all(type(x[k]) is int for k in 'C util clock flags start_ns e0_ns e1_ns sample_ns delta_mJ new_mixed'.split()),'sensor types')
+        need(all(type(x[k]) is int for k in 'C util clock flags start_ns e0_ns e1_ns sample_ns delta_mJ new_mixed retry_bad'.split()),'sensor types')
         verify_sample(x)
         need(x['start_ns']<=x['e0_ns']<=x['e1_ns']<=x['sample_ns'] and
              0<=x['util']<=100 and 0<=x['W']<2000 and x['C']>=0 and 0<=x['compute']<=x['external'],'fields')
@@ -81,18 +103,16 @@ def meter(d,rows):
         if i:
             y=m[i-1]
             need(x['start_ns']>y['sample_ns'] and x['delta_mJ']>=y['delta_mJ'],'monitor sequence')
-    need([v[0] for v in d['rechecks']]==sorted({v[0] for v in d['rechecks']}),'duplicate recheck')
-    for j,delay,num in d['rechecks']:
-        need(0<j<len(m) and 88_000_000<=delay<350_000_000 and num>0 and m[j]['e0_ns']-m[j]['start_ns']>=delay,'recheck')
-    start=rows[20]['include_start'];stop=rows[-1]['checked_ns']
+    power=retries(m,d['rechecks'])
+    start=rows[first]['include_start'];stop=rows[-1]['checked_ns']
     i=max(i for i,x in enumerate(m) if x['sample_ns']<=start)
     j=min(j for j,x in enumerate(m) if x['start_ns']>=stop)
     a,b=m[i],m[j]
     w=(b['delta_mJ']-a['delta_mJ'])*2_000_000/(b['e1_ns']+b['e0_ns']-a['e1_ns']-a['e0_ns'])
-    readings=checkpoints(d,rows)
+    readings=checkpoints(d,rows,required)
     return dict(samples=len(m),checkpoints=len(d['checkpoints']),active=readings,max_gap_ns=max(y['start_ns']-x['start_ns'] for x,y in zip(m,m[1:])),
-                above_threshold=sum(r['W']>400 for r in m),peak_software=max(r['W'] for r in m),
-                peak_temp=max(r['C'] for r in m),max_compute=max(r['compute'] for r in m),
+                power_readings=len(power),above_threshold=sum(r['W']>400 for r in power),peak_software=max(r['W'] for r in power),
+                peak_temp=max(r['C'] for r in power),max_compute=max(r['compute'] for r in m),
                 max_external=max(r['external'] for r in m),max_new_mixed=max(r['new_mixed'] for r in m),rechecks=len(d['rechecks']),
                 bracket=[i,j],bracket_W=w,power_certified=False)
 def validate(plan,doc):

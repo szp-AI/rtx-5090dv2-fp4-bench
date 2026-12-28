@@ -75,27 +75,41 @@ class Monitor:
             self.doc['checkpoints'].append([a,-1])
             return
         mixed=self.census()
+        census_end=clock()-self.t0
         values=self.poll()
         bad,total,work=classify(values,self.old)
         self.old=set(values)
         if bad:
-            self.power()
+            start=clock()-self.t0
+            initial=self.power()
+            initial.update(census0_ns=a,census1_ns=census_end,power0_ns=start,power1_ns=clock()-self.t0,
+                           external=total,compute=work,new_mixed=mixed)
+            verify_sample(initial)
+            if len(self.doc['samples'])<12:
+                need(initial['C']<60 and initial['W']<170 and initial['util']<25,'first idle read')
             before=clock()
             sleep(.09)
             more=self.poll();n,u,x=classify(more,self.old)
             self.old=set(more)
             delay=clock()-before
             need(n==0 and delay<350_000_000,'PDH recheck')
-            self.census()
-            self.doc['rechecks'].append([len(self.doc['samples']),delay,bad])
-            total=max(total,u);work=max(work,x)
+            retry_start=clock()-self.t0
+            second=self.census()
+            retry_end=clock()-self.t0
         t1=clock()-self.t0
         en=self.value('TotalEnergyConsumption',c.c_uint64)
         t2=clock()-self.t0
         if self.last is None:self.e0=en
+        at=clock()-self.t0
         z=self.power()
+        if bad:
+            final=dict(z,census0_ns=retry_start,census1_ns=retry_end,power0_ns=at,power1_ns=clock()-self.t0,
+                       external=u,compute=x,new_mixed=second)
+            verify_sample(final)
+            self.doc['rechecks'].append([len(self.doc['samples']),delay,bad,initial,final])
+            total=max(total,u);work=max(work,x);mixed=max(mixed,second)
         z.update(start_ns=a,e0_ns=t1,e1_ns=t2,sample_ns=clock()-self.t0,delta_mJ=en-self.e0,
-                 external=total,compute=work,new_mixed=mixed)
+                 external=total,compute=work,new_mixed=mixed,retry_bad=bad)
         verify_sample(z)
         samples=self.doc['samples']
         need(not samples or (a>samples[-1]['sample_ns'] and z['delta_mJ']>=samples[-1]['delta_mJ']),'order')
