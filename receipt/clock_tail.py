@@ -50,7 +50,13 @@ def clock_model(steps, origin, stop, left, right):
 
 
 def reachable_seconds(steps, labels):
-    """Each requested label must intersect a visited 100 ns tick."""
+    """Can the nondecreasing labels occur on one traversal of the clock?
+
+    Each label denotes a one-second bucket. Multiple records can share one
+    tick. Match each distinct second to its earliest remaining visit. Within
+    a visit the clock advances, so the next larger label can stay in it.
+    A later visit is useful only if it follows all matches so far.
+    """
     limit = steps["span_ticks"] + HZ
     ranges = []
 
@@ -64,13 +70,12 @@ def reachable_seconds(steps, labels):
         visit(cursor, before)
         cursor = after
     visit(cursor, limit)
-    # A later backward step can restore labels skipped by an earlier jump.
-    ranges.sort()
+    # Keep physical order even if a backward jump reopens an earlier range.
     i = 0
     for t in sorted(set(labels)):
-        while i < len(ranges) and ranges[i][1] < t:
+        while i < len(ranges) and not ranges[i][0] <= t <= ranges[i][1]:
             i += 1
-        if i == len(ranges) or ranges[i][0] > t:
+        if i == len(ranges):
             return False
     return True
 
@@ -126,6 +131,9 @@ def paired(doc, epoch, series, left, right):
                 else:
                     actual = next(times)
                     need(type(ms) is type(actual) and ms == actual, "event latency")
+        # Jobs are in the relative projection only. Include their labels
+        # in the conditional diagnostic, never in the receipt numerator.
+        labels.update(t+epoch for t in v["jobs"] if left < t+epoch <= right)
         labels.update(t for t, _ in x if left < t <= right)
         labels.update(r[0]+epoch for r in reports if left < r[0]+epoch <= right)
         hits = [t for t, k in x if k == "accepted"]

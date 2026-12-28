@@ -1,0 +1,130 @@
+--- a/r38/DV2-Frontier/partition_trial.py
++++ b/r38/DV2-Frontier/partition_trial.py
+@@ -13,4 +13,7 @@
+ from paired_local import quiet,record,now
+ import fixtures
++sys.path.insert(0,str(here.parents[1]/'progress'))
++sc.pin(here.parents[1]/'progress'/'rotated.py','47aeb51e5f7189810d49d16d99eb76819e4e122e2c3ae2c144f03eaaa8758667')
++import rotated as host
+ clock=time.perf_counter_ns
+ KINDS=['int8','fp4']
+@@ -45,5 +48,6 @@
+     return out
+
+-def device(es,watch,db,out):
++def device(es,watch,db,out,start,owner):
++    need(owner() is True and not quiet.competing(),'coordination')
+     dll=c.WinDLL(str(SYS/'nvcuda.dll'))
+     def cu(n,*args):check(dll,n,*args)
+@@ -83,9 +87,14 @@
+     else:raise RuntimeError('no matched residency')
+     print('COMMON SM ALLOCATION',total,row,flush=True)
+-    start=clock()
++    need(out['occupancy_search']==[[n,{k:[1,2,4,m] for k in KINDS}]
++          for n,m in ((81920,9),(82944,8))],'changed occupancy')
+     def sync():cu('cuStreamSynchronize',stream)
+     def snapshot():
+         need(clock()-start<50*10**9,'time budget')
++        need(owner() is True and not quiet.competing(),'external workload or expired handoff')
++        external=watch.clients('Compute')-{os.getpid()}
++        need(not (external-watch.mixed) and not (external-watch.clients('Graphics')),'new client')
+         z=watch.guard()
++        need(watch.all[-1][1]['new_mixed']==0,'other compute')
+         if z is None:z=watch.read()
+         need(z['limit']==400 and z['C']<63 and not z['flags']&232,'health')
+@@ -123,11 +132,16 @@
+                 marker,rc,readmarker=output(WARPS*129*16)
+                 scratch.callback(sync)
+-                for phase,segs,detail,order in sc.protocol(seed):
++                for plan in host.protocol(kind,seed):
++                    segs,detail,order=128,bool(plan[5]),[plan[4]]
+                     args=[ap,bp,dest,marker,J(segs),J(int(detail))]
+                     argv=(P*len(args))(*(c.addressof(x) for x in args))
+                     for split in order:
+-                        before=snapshot()
++                        snapshot()
+                         grid,nt,_,ops=geometry(split,kind,segs)
+                         ro();rc();sync()
++                        before=snapshot()
++                        need(owner() is True and not quiet.competing(),'external workload')
++                        pre_ns=clock()-start
++                        need(pre_ns<host.LIMIT,'timeout')
+                         begin=clock()
+                         cu('cuLaunchKernel',fun[kind],grid,1,1,nt,1,1,total//split,stream,argv,None)
+@@ -135,5 +149,7 @@
+                         stop=clock()
+                         after=snapshot()
+-                        spent+=stop-begin
++                        post_ns=clock()-start
++                        need(post_ns<host.LIMIT,'timeout')
++                        spent=host.timing(spent,stop-begin)
+                         need(0<stop-begin<150000000 and spent<10**9,'screen cap')
+                         actual=sc.digest(readout())
+@@ -141,31 +157,39 @@
+                         z=np.frombuffer(readmarker(),'<u4').reshape(WARPS,129,4)
+                         status,ns,ids=sc.validate(z,expected[segs][2],split,detail)
++                        need(status==host.PLACED,'unsupported placement')
+                         # Renumber local SM labels within each launch. No stable device identifier.
+                         _,ids=np.unique(ids,return_inverse=True)
+-                        r=dict(kind=kind,seed=seed,phase=phase,requested=split,grid=grid,nt=nt,
++                        r=dict(kind=kind,seed=seed,plan=plan,requested=split,grid=grid,nt=nt,
+                             shared=total//split,ops=ops,start_ns=begin-start,wall_ns=stop-begin,pre=before,
+-                            post=after,output=actual,placement=status,ids=ids.tolist(),markers_ns=ns.tolist())
+-                        if phase=='observed' and status['eligible']:r['overlap']=sc.relations(ns,ids,split)
++                            post=after,output=actual,placement=status,pre_ns=pre_ns,post_ns=post_ns,
++                            **host.pack(np,ids,ns,stop-begin,detail))
+                         out['runs'].append(r)
+-                print('VERIFIED',kind,seed,'eligible',sum(x['placement']['eligible'] for x in out['runs'][-16:]),'/16',flush=True)
++                need(clock()-start<host.LIMIT,'post-readback budget')
+     watch.guard(force=True)
+     need(watch.card==quiet.health(),'setup')
+
+-def run(dest):
++def run(dest,owner=None):
++    # No device CLI. A supervising caller must continuously attest to the
++    # production handoff, card identity, exclusivity and current clearance.
++    host.preflight()
++    need(tuple(SETS)==host.SEEDS and tuple(KINDS)==host.KINDS,'input order')
+     db=references()
+     if not dest:return
+-    need(not dest.exists(),'new file only')
+-    out=dict(scope='synthetic placements only',complete=False,script=sc.file(Path(__file__)),
++    need(callable(owner) and owner() is True and not dest.exists(),'supervised fresh file only')
++    out=dict(scope='rotation-v2, short synthetic only',host=sc.file(Path(host.__file__)),complete=False,script=sc.file(Path(__file__)),
+              images={k:sc.digest(sc.program(k)) for k in KINDS},runs=[])
+-    deadline=time.monotonic()+180
+-    print('READY',now(),flush=True)
+-    while quiet.competing():
+-        need(time.monotonic()<deadline,'busy')
+-        time.sleep(.4)
++    need(not quiet.competing(),'busy')
+     with ExitStack() as es:
+         watch=Monitor(es)
+         try:
+             watch.ready()
+-            with ExitStack() as gpu:device(gpu,watch,db,out)
++            need(all(z['new_mixed']==0 and not z['flags']&232 for _,z in watch.all),'startup')
++            start=clock()
++            with ExitStack() as gpu:device(gpu,watch,db,out,start,owner)
++            host.health(watch.guard(force=True))
++            need(owner() is True and watch.card==quiet.health(),'handoff ended')
++            out.update(elapsed_ns=clock()-start,samples=watch.all,rechecks=watch.rechecks,
++                       context_seen=watch.seen_self)
++            host.audit(np,out,here)
+             out['complete']=True
+         except BaseException as ex:
+@@ -174,11 +198,9 @@
+         finally:
+             out.update(samples=watch.all,rechecks=watch.rechecks,context_seen=watch.seen_self)
+-            print('GPU RELEASED',now(),flush=True)
+-            if not out['complete']:record(dest,out)
+-    record(dest,out)
++            if not out['complete']:host.save(dest,out)
++    host.save(dest,out)
+ if __name__=='__main__':
+     if len(sys.argv)==1:run(None)
+-    elif len(sys.argv)==3 and sys.argv[1]=='--device':run(here/sys.argv[2])
+     elif len(sys.argv) in (3,4) and sys.argv[1]=='--rebuild':
+         rebuilt(Path(sys.argv[2]).resolve(),len(sys.argv)==4 and sys.argv[3]=='--save')
+-    else:raise ValueError('--device NEW_FILE or --rebuild TOOL_DIR [--save]')
++    else:raise ValueError('--rebuild TOOL_DIR [--save]')
