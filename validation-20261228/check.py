@@ -71,4 +71,9 @@ if __name__=='__main__':
         for v in (probes[key],probes[key+'_m']):
             need(v['stores']==v['loads']==v['stack']==0 and v['warps']*v['nt']>0 and
                  sum(z['mma'] for z in v['loops'])==sum(z['mma'] for z in probes[key]['loops']),'marker machine code')
+    import receipt_energy as energy
+    first=energy.verify(protocol.read(base/'receipt_first.json'))['discovery']
+    s=first['meters'][0];u=s['raw']['low_util']
+    need([first['receipts'],first['close_spans'],first['time_to_job'],s['eligible'],u['total_low'],u['near_low'],u['shift_max']]
+         ==[1308,4,27,255,207,179,22] and abs(s['equivalent_J']-6.90722542346)<1e-8,'first half')
     print(json.dumps(verify(),indent=2))
