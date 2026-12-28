@@ -43,14 +43,46 @@ def inputs(d,order):
         need(len(hx)==2 and all(re.fullmatch('[0-9a-f]{64}',x) for x in [*hx,hy]),'digest')
         need(hx==v['input_sha256'] and hy==v['output_sha256'] and v['words']==WORDS and
              type(v['errors']) is int and v['errors']==0 and number(elapsed) and 0<elapsed<NS,'control validation')
+
+def resident_sources():
+    names=['validation-20261228/'+name for name in (
+        'stream_device.py','stream_run.py','stream_protocol.py','stream_review.py','stream_meter.py',
+        'stream_plan.json','stream_exact.cjs','fp4_registry.py','fp4_choices.py')]
+    names.extend(['occupancy/residency.py','occupancy/resident_stream.py'])
+    return {name:sha((root.parent/name).read_bytes()) for name in names}
+
+def resident_record(d,pinned):
+    c=d['contract']
+    size=c['shared_bytes']
+    need(number(size) and size in (0,14336,29696),'unregistered reservation')
+    blocks=3 if size==29696 else 6
+    expected=dict(tag='c8x64',image=pinned['arms']['c8x64']['image'],shared_bytes=size,blocks=blocks)
+    need(encode(c)==encode(expected),'capacity contract')
+    need(d['plan']==BASE_PIN and d['sources']==resident_sources(),'residency sources')
+    need(encode([{k:e[k] for k in ('plan','lock')} for e in d['epochs']])==
+         encode(pinned['input_controls']),'residency manifests')
+    if d['mode']=='host':
+        need(not any(k in d for k in ('launches','capacity','screen_file','pilot_artifact')),'CPU provenance')
+        return
+    need(sha(encode(d['controls']))=='289bf1798cf096d4e511cf4ac2c59c50d0e9c9433a5d43b0de76bd45c6733b4a',
+         'R61 controls')
+    launches=dict(shared_bytes=size,blocks=blocks,calls=d['shots_saved']+10,layout_calls=2)
+    need(d['capacity']==blocks and encode(d['launches'])==encode(launches),'reservation or launch count')
+    need(re.fullmatch('[a-f0-9]{64}',d['screen_file']),'screen reference')
+    if d['mode']=='duration':
+        need(re.fullmatch('[a-f0-9]{64}',d['pilot_artifact']),'pilot reference')
+
 def validate(d,rows,raw,folders,verify_source=True):
     six=d['format']=='dv2-six-1'
-    need((six or d['format']=='dv2-contiguous-1') and d['complete'] is True and
+    resident=d['format']=='dv2-residency-1'
+    need((resident or six or d['format']=='dv2-contiguous-1') and d['complete'] is True and
          'exception_type' not in d and 'synthetic' not in d,'incomplete or synthetic')
     pinned=plan(six)
     need(d['mode'] in ('host','pilot','duration') and (d['mode']!='host') is d['attempted_gpu'],'device flag')
     need((d['columns'],d['lanes'],d['rule'],d['fixture'],d['ring'],d['flight'])==(COLUMNS,LANES,RULE,MODE,RING,FLIGHT),'contract')
-    if six:
+    if resident:
+        resident_record(d,pinned)
+    elif six:
         need(d['plan']==SIX_PIN and d['sources']==pinned['sources'],'six source table')
         for f,digest in pinned['sources'].items():
             need(sha((root.parent/f).read_bytes())==digest,'six source mismatch '+f)
@@ -67,9 +99,12 @@ def validate(d,rows,raw,folders,verify_source=True):
     n=d['shots_saved']
     need(number(n) and n==len(rows) and sha(encode(rows))==d['times_sha256'] and sha(raw)==d['receipts_sha256'],'data binding')
     tag=d['contract']['tag'];image=d['contract']['image']
-    need(d['contract']==image_contract(tag,image),'contract image')
+    if not resident:
+        need(d['contract']==image_contract(tag,image) and 'launches' not in d,'contract image')
+        if tag=='c8x64' and d['mode']!='host':
+            need(d['capacity']==pinned['arms'][tag]['blocks'],'legacy c8x64 capacity')
     need(pinned['arms'][tag]['image']==image,'image absent from plan')
-    if six or d['mode']=='duration':
+    if resident or six or d['mode']=='duration':
         need([q['lock']['manifest'] for q in d['epochs']]==pinned['main_manifests'],'pre-committed manifests')
     info,leaves,roots=locks(folders,d['contract'],d['mode'])
     need(info==d['epochs'] and d['negative_controls']==13*len(info),'expected roots')
@@ -88,13 +123,13 @@ def validate(d,rows,raw,folders,verify_source=True):
     inputs(d,d['before']+d['after'])
     region=stream_meter.stream(d,rows)
     serial(rows)
-    if d['mode']=='duration' or six:
+    if d['mode']=='duration' or six or resident:
         power(d,len(rows))
     result.update(telemetry=region,capacity=d['capacity'],control_words=10*WORDS)
     if d['mode']=='duration':
         need(d['elapsed_ns']>=DURATION and region['n']>2,'duration')
         # Evidence of a limit setting at sampled times, not a hard external watt guarantee.
-        if six:
+        if six or resident:
             result['needs_screen_and_pilot']=True
         else:
             result['device_pass']=bool(threshold(n,d['elapsed_ns']) and region['max_gap_ns']<=NS)

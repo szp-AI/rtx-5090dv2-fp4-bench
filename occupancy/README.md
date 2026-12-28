@@ -32,7 +32,7 @@
 - 对相同输入、方向和配置对，若两种计时的速率比指向相反的胜者，且较大比值比较小比值高至少 1%，暂停评价。无论方向如何，相差至少 10% 也暂停评价。这些是排查量纲和时钟差异的保守筛查规则，没有统计显著性含义，不能替代持续验收。更小的差异仍需人工复查。
 - 起始事件与提交内核之间的延迟可能同时影响两种计时。复核时还将两者分别与同组的 `inner_ns` 合计比值按以上门限比较。这个区间从调用内核前到流同步返回，只用于检查一致性，不能单独测出内核执行时间。模拟中，14 和 29 KiB 的外层用时分别为 31 和 39 ms，内层均为 30 ms，表面上快 25.8% 的结果会被标为无法评价。若内层对应为 30 和 38 ms，则保留短测结果。
 
-**后续程序不会自动继承动态共享内存参数。** 当前的 validation-20261228 版 `stream_device.py` 和 `warp_trial.py` 在启动时写入 0 字节，原始 R61 的 Work.run 也使用 0。单独转交内核名 c8x64 会丢失 14 或 29 KiB 的条件。复现实验必须把镜像和每块申请字节数一同登记，并在容量查询、布局检查、正式启动和结果审核四处保持一致。此目录只实现短测。
+**原有程序不会自动继承动态共享内存参数。** validation-20261228 版 `stream_device.py` 和 `warp_trial.py` 在启动时写入 0 字节，原始 R61 的 Work.run 也使用 0。单独转交内核名 c8x64 会丢失 14 或 29 KiB 的条件。转入连续测量时用下文的专用入口。
 
 ## 复现
 
@@ -53,3 +53,38 @@ python -I -B residency.py ROOT --reference REF --compiler NVRTC
 python -I -B residency.py ROOT --reference REF --compiler NVRTC --device NEW_DIR
 python -I -B residency.py ROOT --review NEW_DIR/residency.json.gz
 ```
+
+## 将驻留条件带入连续程序
+
+[resident_stream.py](resident_stream.py) 复用原有六槽传输和一条计算流。每次用同一函数查询所有三档容量，查询结果必须与表格一致。对布局检查、正式启动和结束检查使用所选的同一申请量。每次调用核对函数、网格、线程、流、参数表和循环次数，再替换启动接口中的共享内存字节数。程序分别记录总启动数和布局次数，完成时应为计分次数加十和两次。异常时恢复调用路径，保留未完成状态。
+
+**申请量也必须进入批次回执。** 0 与 14 KiB 的预期容量都是 6 块，镜像、输入和输出也相同。只记录这些字段无法区分它们。现在每批 16 发的摘要还绑定每块申请字节数和每 SM 预期块数。主机演练的三组各 32 发，逐发数据和预封批次摘要完全相同，六个运行时批次摘要各不相同。将 0 KiB 的配置及两份清单的运行时信息一起换成 14 KiB，保留原回执和正确的外层文件摘要，Python 和 Node 均在批次检查拒绝。
+
+模拟驱动把三种申请量各两次布局、两次完整循环的调用序列与原入口逐项比对，唯一变化是申请字节数。错误容量、启动几何变化和重复绑定均触发拒绝。离线预检另核对了十个镜像、九组控制样本和两份清单。**以上结果只验证主机程序。** 由程序记录的参数不能独立证明设备实际驻留数或执行速度。
+
+### 离线复现
+
+在本目录执行。BUILD 为经过校验的 R40 主机目录。LOCK1 和 LOCK2 按 [stream_plan.json](../validation-20261228/stream_plan.json) 预封顺序提供，各含 plan.json、lock.json 和 expected.bin。三个输出目录均须为新路径。复算使用 Python 3.12、NumPy 2.x、Node 24。需要本地封存清单及匹配版本的主机库。
+
+```text
+python -I -B test_adapter.py
+python -I -B test_handoff.py
+python -I -B resident_stream.py ROOT BUILD LOCK1 LOCK2 --kib 29 --reference REF --compiler NVRTC
+python -I -B resident_stream.py ROOT BUILD LOCK1 LOCK2 --mode host --count 32 --kib 0 --target H0
+python -I -B resident_stream.py ROOT BUILD LOCK1 LOCK2 --mode host --count 32 --kib 14 --target H14
+python -I -B resident_stream.py ROOT BUILD LOCK1 LOCK2 --mode host --count 32 --kib 29 --target H29
+python -I -B test_handoff.py --host H0 H14 H29 --locks LOCK1 LOCK2
+```
+
+### 设备阶段
+
+仅在生产与其他采集结束、同卡独占空闲、原安全条件均满足时执行。先复核短测的输入与位置轮换，选定一档，K 取 0、14 或 29，SCREEN 是本机的 residency.json.gz。程序拒绝模拟、未完成和无法评价的短测。不会自动选取最快档。驱动报告的容量不合、争用、超温或错算都应中止当次试验。先运行有限试测并复核，再决定是否开启连续窗口。PILOT 和 LONG 各自使用新目录。
+
+```text
+python -I -B resident_stream.py ROOT BUILD LOCK1 LOCK2 --mode pilot --kib K --screen SCREEN --reference REF --compiler NVRTC --target PILOT
+python -I -B resident_stream.py ROOT BUILD LOCK1 LOCK2 --review PILOT --screen SCREEN
+python -I -B resident_stream.py ROOT BUILD LOCK1 LOCK2 --mode duration --kib K --screen SCREEN --pilot PILOT --reference REF --compiler NVRTC --target LONG
+python -I -B resident_stream.py ROOT BUILD LOCK1 LOCK2 --review LONG --screen SCREEN --pilot PILOT
+```
+
+完整试验和复核都要求同一短测、同一镜像及申请量、同一试测回执。主机与试测的 device_pass 均为空。连续窗口按[原计量范围](../six/continuous.md)从编码前至排空、校验、线程退出及末次窗口监控结束，至少 1,800 秒。正确等效运算总数除以完整墙钟，前后十项控制检查不计工作量。通用复算器单独运行时保留空值，专用入口重放完整三阶段记录后才评估目标。

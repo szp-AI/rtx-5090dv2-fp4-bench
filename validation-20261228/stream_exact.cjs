@@ -49,15 +49,62 @@ function serial(rows){
     assert(upload>=101n*BigInt(row[1]),'serial timeline at row '+j);
   }
 }
+// The base plan fixes the image and two transport manifests. Python also
+// checks the source table, the external R61 controls and the preceding run.
+function residency(d,frozen,pin){
+  const host=d.mode==='host',tag='c8x64',arm=frozen.arms[tag];
+  const image='2db95ed9545f9e23bb32b359f81d4d9579b3120a9b397e50bbcf523ce8fbc8a2';
+  assert.deepEqual([arm.image,arm.grid,arm.nt,arm.reg,arm.blocks],[image,1020,256,40,6]);
+  const shared_bytes=d.contract.shared_bytes;
+  const blocks=new Map([[0,6],[14336,6],[29696,3]]).get(shared_bytes);
+  assert(blocks!==undefined);
+  assert.deepEqual(d.contract,{tag,image,shared_bytes,blocks});
+  assert.equal(d.plan,pin);
+  assert.deepEqual(d.epochs.map(({plan,lock})=>({plan,lock})),frozen.input_controls);
+  if(host){
+    for(const key of ['capacity','launches','samples','checkpoints','controls','before','after'])
+      assert(!Object.hasOwn(d,key));
+    return;
+  }
+  const hash=/^[0-9a-f]{64}$/;
+  assert.match(d.screen_file,hash);
+  if(d.mode==='duration')assert.match(d.pilot_artifact,hash);
+  assert.equal(d.capacity,blocks);
+  assert.deepEqual(d.launches,{shared_bytes,blocks,calls:d.shots_saved+10,layout_calls:2});
+  const c=d.controls;
+  assert.equal(c.device_run,false);
+  assert(Array.isArray(c.samples)&&c.samples.length===9);
+  assert(Array.isArray(c.seeds)&&c.seeds.length===9&&new Set(c.seeds).size===9);
+  assert.equal(new Set(c.samples.map(s=>s.output_sha256)).size,9);
+  assert(Array.isArray(d.before)&&Array.isArray(d.after)&&d.before.length===5&&d.after.length===5);
+  for(const [j,row] of [...d.before,...d.after].entries()){
+    const k=j%9,v=c.samples[k],rounds=k===0?1:32768;
+    assert.equal(v.rounds,rounds);assert.equal(v.words,4177920);assert.equal(v.errors,0);
+    assert(Array.isArray(v.input_sha256)&&v.input_sha256.length===2);
+    for(const value of [...v.input_sha256,v.output_sha256])assert.match(value,hash);
+    assert(Array.isArray(row)&&row.length===5);
+    assert.deepEqual(row.slice(0,4),[k,rounds,v.input_sha256,v.output_sha256]);
+    assert(exact(row[4])&&row[4]>0&&row[4]<1e9);
+  }
+}
 function inspect(folder,inputs){
   const meta=z.gunzipSync(read(folder,'run.json.gz')),d=JSON.parse(meta),host=d.mode==='host';
   const rel=z.gunzipSync(read(folder,'times.json.gz')),r=JSON.parse(rel),done=read(folder,'receipts.bin');
-  const six=d.format==='dv2-six-1';
+  const six=d.format==='dv2-six-1',resident=d.format==='dv2-residency-1';
   const manifest=read(__dirname,six?'../six/stream.json':'stream_plan.json');
   assert.equal(hex(manifest),six?'0bb79700c12b4afc6b6adc2525ed96f198947fe25f64296bf332fbdeede53f58':'026b48198432649d820859fcbca4f4bd1d1a1bf397c47959773ce3c47bddd170');
   const frozen=JSON.parse(manifest);
-  assert(six||d.format==='dv2-contiguous-1');assert.equal(d.complete,true);
+  assert(six||resident||d.format==='dv2-contiguous-1');assert.equal(d.complete,true);
   assert(!('synthetic' in d)&&!('exception_type' in d));
+  if(resident)residency(d,frozen,hex(manifest));
+  else{
+    assert(!Object.hasOwn(d,'launches')&&!Object.hasOwn(d.contract,'shared_bytes')&&!Object.hasOwn(d.contract,'blocks'));
+    if(!six&&d.contract.tag==='c8x64'){
+      assert.deepEqual(d.contract,{tag:'c8x64',image:frozen.arms.c8x64.image});
+      if(host)assert(!Object.hasOwn(d,'capacity'));
+      else assert.equal(d.capacity,frozen.arms.c8x64.blocks);
+    }
+  }
   if(six){
     assert.equal(d.plan,hex(manifest));assert.deepEqual(d.sources,frozen.sources);
     for(const [file,hash] of Object.entries(frozen.sources))assert.equal(hex(read(path.dirname(__dirname),file)),hash);
@@ -76,7 +123,7 @@ function inspect(folder,inputs){
       }
     }
   }
-  if(six||d.mode==='duration')assert.equal(inputs.length,2);
+  if(six||resident||d.mode==='duration')assert.equal(inputs.length,2);
   assert.equal(d.attempted_gpu,!host);assert(['host','pilot','duration'].includes(d.mode));
   assert.equal(d.contract.image,frozen.arms[d.contract.tag].image);
   assert.equal(d.receipts_sha256,hex(done));assert.equal(d.times_sha256,hex(rel));
@@ -92,7 +139,7 @@ function inspect(folder,inputs){
     const expected=read(q,'expected.bin'),plan=JSON.parse(p);
     assert.deepEqual(rec.plan,plan);assert.deepEqual(rec.lock,lock);
     assert.equal(hex(p),lock.plan);assert.equal(hex(expected),lock.manifest);
-    if(six||d.mode==='duration')assert.equal(frozen.main_manifests[e],lock.manifest);
+    if(six||resident||d.mode==='duration')assert.equal(frozen.main_manifests[e],lock.manifest);
     const base=context(plan,false,null),act=context(plan,true,d);
     assert.equal(act.toString('hex'),rec.context);assert.equal(base.toString('hex'),lock.context);
     const packed=crypto.createHash('sha256');
@@ -142,7 +189,7 @@ function inspect(folder,inputs){
     assert.equal(d.score.full_rate,null);assert.equal(d.score.event_rate,null);
   } else {
     serial(r);
-    if(six||d.mode==='duration'){
+    if(six||resident||d.mode==='duration'){
       const a=d.checkpoints[18][1],b=d.checkpoints[19+hits][1];
       assert(exact(a)&&exact(b)&&a<b&&b<d.samples.length);
       assert(d.samples[b].delta_mJ>d.samples[a].delta_mJ&&d.samples.slice(a+1,b).some(s=>s.W>0));
