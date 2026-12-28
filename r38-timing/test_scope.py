@@ -70,6 +70,54 @@ class Scopes(unittest.TestCase):
                 if each==64:
                     self.assertEqual(hits[6:8],[17,5] if a==43_000_000 else [3,18])
 
+    def test_post_guard_boundaries(self):
+        if ROOT is None:
+            self.skipTest("pass --release for checkpoint replay")
+        trial=cost.trial
+        plan=trial.checks(ROOT)
+        for profile in (trial.ORIGINAL,trial.BALANCED):
+            steps,n=trial.trial_plan(profile)
+            mock=history.example(steps,(0,29))
+            # Move the first sample to a pre-guard. Further samples still
+            # occur on post-guards at the original scored rate.
+            mock[:6]=[dict(fixture.replace_time(r,31_250_000,31_250_000),inner_ns=31_200_000)
+                      for r in mock[:6]]
+            d=fixture.simulated_record(plan,mock)
+            d.update(trial.header(plan,profile))
+            d["assessment"]=trial.verify(plan,d,simulation=True)
+            # A legitimate legacy receipt still replays. Reuse its saved
+            # assessment when checking impossible validation spans.
+            d["code"]=trial.PRE_GUARD
+            self.assertEqual(trial.verify(plan,d,simulation=True),d["assessment"])
+            endings={}
+            removed=0
+            for j,r in enumerate(d["rows"]):
+                for off,key in enumerate(("begin_ns","checked_ns")):
+                    at,k=d["checkpoints"][13+2*j+off]
+                    stop=d["samples"][k]["sample_ns"] if k>=0 else at
+                    endings.setdefault((key,k>=0),(j,stop))
+                    if off and r["phase"]=="score" and r["shared_bytes"]==14*1024:
+                        removed+=r[key]-stop
+            self.assertEqual(removed,n//2*3_000_000)
+            self.assertEqual(len(endings),4)
+            for (key,sampled),(j,stop) in endings.items():
+                saved=d["rows"][j]
+                if key=="checked_ns":
+                    d["rows"][j]=dict(saved,checked_ns=stop)
+                else:
+                    d["rows"][j]=dict(saved,begin_ns=stop,wall_ns=saved["end_ns"]-stop)
+                with self.subTest(profile=profile,key=key,sampled=sampled):
+                    self.assertRaisesRegex(ValueError,"no time after guard",cost.analyze,ROOT,d,simulation=True)
+                d["rows"][j]=saved
+            damaged=0
+            for j,r in enumerate(d["rows"]):
+                if r["phase"]=="score" and r["shared_bytes"]==14*1024:
+                    at,k=d["checkpoints"][14+2*j]
+                    r["checked_ns"]=d["samples"][k]["sample_ns"] if k>=0 else at
+                    damaged+=1
+            self.assertEqual(damaged,n//2)
+            self.assertRaisesRegex(ValueError,"no time after guard",trial.verify,plan,d,simulation=True)
+
     def test_full_envelope(self):
         if ROOT is None:
             self.skipTest("pass --release for the pinned R61 simulation")

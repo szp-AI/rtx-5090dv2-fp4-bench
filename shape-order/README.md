@@ -1,5 +1,7 @@
 # 把稀疏 FP4 的形状和指令顺序分开测
 
+后续实测优先用[完整前两发轮换](joint.md)。原 878 发方案仍用于回放。旧版回执应改用 `joint.py RELEASE --review-legacy PRIVATE_DIR` 检查读回边界。
+
 **设备数字只来自 R38 既有记录。** 同一行高度下，蛇形顺序的优势随片段形状变化，在 8×2 组还出现反向。把相同的源码顺序移到 R61 后，三种形状的 B 操作数复用标记变化方向都和 R38 相反。新方案完成离线编译、主机参考和轮换演练，尚无设备成绩。
 
 ## R38 中哪一项改变了排序
@@ -66,4 +68,4 @@ python -I -B shape-order/screen.py RELEASE --reference REF --compiler NVRTC
 
 设备试验仍排在[固定 c8x64 驻留容量对照](../occupancy/order.md)之后。只在生产采集结束、同卡独占空闲、其他任务没有排测并完成代码复核时，才可给最后一条命令显式追加 `--device NEW_PRIVATE_DIR` 运行一次。程序不能自行得知生产计划。沿用 R61 的互斥、空闲检查、400 W 上限、温度和争用保护、单批入口 100 秒时限与回读门槛。容量查询须返回 q0、r4、s4 每 SM 3 块，其余 4 块，否则退出。全网格平均只有 3 块/SM，容量上限无法证明实际并发数。
 
-用 `python -I -B shape-order/screen.py RELEASE --review PRIVATE_DIR` 做本地复核。原件只保留在私有目录。失败、缺项、设备容量差异或核对错误均不产生有效比较。分散的短窗不能合并成 1,800 秒连续结果。本项没有 PRL 设备测试。
+用 `python -I -B shape-order/joint.py RELEASE --review-legacy PRIVATE_DIR` 做本地复核。原件只保留在私有目录。失败、缺项、设备容量差异或核对错误均不产生有效比较。分散的短窗不能合并成 1,800 秒连续结果。本项没有 PRL 设备测试。

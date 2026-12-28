@@ -87,6 +87,7 @@ def audit(plan):
 
 BALANCED = 'paired-four-v1'
 ORIGINAL = 'ring-v1'
+PRE_GUARD = '650ff35f0697e970ca7f8b920259860daf80272f8e9914ca30466ef65934d401'
 PREVIOUS = 'cd27ac5dacd8328431e471644cc11c8807e59d382c59d903846db94f41efd5c6'
 
 
@@ -337,12 +338,21 @@ def verify(plan, doc, *, simulation=False):
     expected = header(plan, profile)
     if profile==ORIGINAL and doc.get('code')==PREVIOUS:
         expected['code'] = PREVIOUS
+    if doc.get('code') == PRE_GUARD:
+        expected['code'] = PRE_GUARD
     require(doc['complete'] is True and 'exception_type' not in doc
             and doc['device_capacity'] == {NAME: 6} and doc['capacity_blocks'] == CAP
             and all(doc[k] == v for k, v in expected.items())
             and doc['qualification'] is False, 'incomplete or changed')
     check_rows(doc['rows'], profile)
     coverage = review.meter(doc, doc['rows'], first=6, required=('score',))
+    # A sampled checkpoint can extend well beyond the event. Even after
+    # it finishes, the memset/sync or DtoH plus full validation takes time.
+    for j, r in enumerate(doc['rows']):
+        for off, key in enumerate(('begin_ns', 'checked_ns')):
+            stamp, k = doc['checkpoints'][13+2*j+off]
+            exit_ns = stamp if k == -1 else doc['samples'][k]['sample_ns']
+            require(exit_ns < r[key], 'no time after guard: '+key)
     result = dict(**assess(doc['rows'], doc['samples'], coverage['bracket'], profile), coverage=coverage,
                   simulation=simulation)
     if 'assessment' in doc:

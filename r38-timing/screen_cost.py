@@ -9,7 +9,7 @@ import sys
 
 OCC = Path(__file__).resolve().parent.parent/"occupancy"
 if hashlib.sha256((OCC/"residency.py").read_bytes()).hexdigest() != (
-        "650ff35f0697e970ca7f8b920259860daf80272f8e9914ca30466ef65934d401"):
+        "90739eff8ec55fe8bb2ee8350700e745a078eba8333d8f0bc7b6d099f930639c"):
     raise ValueError("expected reviewed residency source")
 sys.path.insert(0,str(OCC))
 import residency as trial

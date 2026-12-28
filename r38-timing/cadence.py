@@ -22,7 +22,7 @@ BODY = range(30 * MS, 34 * MS + 1, MS // 2)
 READ = range(MS, 4 * MS + 1, MS // 2)
 LAYERS = list(product((3, 4), (0, 1), (0, 1)))
 PAIRS = ((14, 29), (14, 0))
-SOURCE = '650ff35f0697e970ca7f8b920259860daf80272f8e9914ca30466ef65934d401'
+SOURCE = '90739eff8ec55fe8bb2ee8350700e745a078eba8333d8f0bc7b6d099f930639c'
 
 
 def require(test):
