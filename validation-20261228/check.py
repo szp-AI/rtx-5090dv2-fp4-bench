@@ -47,4 +47,15 @@ if __name__=='__main__':
     history=prl_dist.validate(json.loads((base/'prl_history.json').read_bytes()))
     need({k:(v['windows'],v['maximum'],v['goal_hits']) for k,v in history.items()}==
        {'pooled':(477466,2760,0),'2.22.7':(175437,2760,0),'2.23.0':(215528,2717,0)},'history')
+    import fp4_registry as registry,matched,stream_protocol as protocol
+    plan=protocol.read(base/'stream_plan.json')
+    need(len(plan['arms'])==52 and len(registry.pool())==44,'FP4 cases')
+    need(plan['screen']['tags']==registry.pool() and plan['paired']['design']==matched.layout(),'trial plan')
+    need(plan['main_manifests']==['f261658574d89569f1da88e3dc94a2ed90aea4a45bef56168f05e0fa4d082344',
+          '0fad038244540010589cc32f3c7e6511112baef706eaf1a3dec37a84390e2f39'],'expected identities')
+    for row in plan['input_controls']:
+        raw=json.dumps(row['plan'],sort_keys=True,ensure_ascii=True,indent=2).encode('ascii')
+        need(protocol.sha(raw)==row['lock']['plan'],'plan checksum')
+    fixtures=protocol.read(base/'fp4_inputs.json')
+    need(len({r['output_sha256'] for q in fixtures.values() for r in q['samples']})==36,'separate input sets')
     print(json.dumps(verify(),indent=2))

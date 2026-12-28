@@ -1,0 +1,127 @@
+'use strict';
+// Independent exact receipt and aggregate replay, with no Python runtime or accelerator.
+const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib'),assert=require('node:assert/strict');
+const crypto=require('node:crypto');
+const digest=b=>crypto.createHash('sha256').update(b).digest();
+const hex=b=>digest(b).toString('hex');
+const join=(folder,file)=>path.join(folder,file);
+const read=(folder,file)=>fs.readFileSync(join(folder,file));
+const word=(num,n=8)=>{const x=Buffer.alloc(n);if(n===8)x.writeBigUInt64LE(BigInt(num));else x.writeUInt32LE(num);return x};
+const canon=x=>JSON.stringify(x,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?
+  Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+const B=16711680,I=12552120,L=86080,N=16;
+const ops=510n*128n*64n*2n*32768n*128n*2n,minimum=1800000000000n;
+const exact=x=>Number.isSafeInteger(x)&&x>=0;
+const approx=(a,b)=>assert(Number.isFinite(a)&&Math.abs(a-b)<1e-8);
+function context(p,live,d){
+  const labels=live?[p.id,d.mode==='host'?'CPU-only transport rehearsal':'RTX 5090 D v2, SM120a, 170 SM, 400 W setting',
+    d.contract,[p.seed,p.nonce,I,p.wire],[p.host_source,p.native_source,'transform-v1',4177920],
+    [L,d.mode,3,6,N,Number(minimum)],
+    ['structured-R36/E2M1-UE8M0-4X/ordered-sparse-2of4/v1','RAW53_FP32_LE/1','SHOTLIST55_SHA256/1',
+     'logical-sparse-FMA2/monotonic-host-all-in/16-per-batch/five-readers/v1']]:
+    [p.id,'NO_GPU_SYNTHETIC_HOST_ONLY',p.native_source,[p.seed,p.nonce,I,p.wire],
+     [p.host_source,'transform-v1',4177920],[L,p.period_ns,p.model_delay_ns,p.mode],
+     [p.scope,'RAW53_FP32_LE/1','SHOTLIST55_SHA256/1','local-host-test/1']];
+  const buf=Buffer.concat([Buffer.from('CTX55/1\0'),...labels.map(x=>digest(canon(x))),word(L),word(N,4)]);
+  assert.equal(buf.length,244);return digest(buf);
+}
+function frame(ctx,j,pairs){
+  const a=Buffer.concat([Buffer.from('SHOTLIST55_SHA256/1\0'),ctx,word(j),word(j*N),word(N,4),word(N*B)]);
+  const out=Buffer.alloc(1488);
+  assert.equal(a.length,80);a.copy(out);
+  for(let k=0;k<N;k++){
+    let p=80+88*k;
+    const [x,y]=pairs[k];
+    assert.equal(x.length,32);assert.equal(y.length,32);
+    word(j*N+k).copy(out,p);word(I).copy(out,p+8);x.copy(out,p+16);word(B).copy(out,p+48);y.copy(out,p+56);
+  }
+  return digest(out);
+}
+function inspect(folder,inputs){
+  const meta=z.gunzipSync(read(folder,'run.json.gz')),d=JSON.parse(meta),host=d.mode==='host';
+  const rel=z.gunzipSync(read(folder,'times.json.gz')),r=JSON.parse(rel),done=read(folder,'receipts.bin');
+  const frozen=JSON.parse(read(__dirname,'stream_plan.json'));
+  assert.equal(d.format,'dv2-contiguous-1');assert.equal(d.complete,true);
+  assert.equal(d.attempted_gpu,!host);assert(['host','pilot','duration'].includes(d.mode));
+  assert.equal(d.contract.image,frozen.arms[d.contract.tag].image);
+  assert.equal(d.receipts_sha256,hex(done));assert.equal(d.times_sha256,hex(rel));
+  assert.equal(r.length,d.shots_saved);assert.equal(done.length,r.length*104);
+  assert(r.length>0&&r.length%16===0&&r.length<=inputs.length*L&&inputs.length===d.epochs.length);
+  const elapsed=BigInt(d.elapsed_ns);
+  assert(exact(d.elapsed_ns)&&elapsed>0n);
+  let offset=0,hits=0;
+  const slice=n=>{const v=done.subarray(offset,offset+n);offset+=n;assert.equal(v.length,n);return v};
+  const uniqueIn=new Set(),uniqueOut=new Set();
+  for(let e=0;e<inputs.length;e++){
+    const rec=d.epochs[e],q=inputs[e],p=read(q,'plan.json'),lock=JSON.parse(read(q,'lock.json'));
+    const expected=read(q,'expected.bin'),plan=JSON.parse(p);
+    assert.deepEqual(rec.plan,plan);assert.deepEqual(rec.lock,lock);
+    assert.equal(hex(p),lock.plan);assert.equal(hex(expected),lock.manifest);
+    if(d.mode==='duration')assert.equal(frozen.main_manifests[e],lock.manifest);
+    const base=context(plan,false,null),act=context(plan,true,d);
+    assert.equal(act.toString('hex'),rec.context);assert.equal(base.toString('hex'),lock.context);
+    const packed=crypto.createHash('sha256');
+    assert.equal(expected.length,64*(L+L/N));
+    for(let j=0;j<L/N;j++){
+      const take=j*N+L*e<r.length;
+      const target=[],actual=[],reference=[];
+      let p0=j*1088;
+      for(let k=0;k<N;k++){
+        const x=expected.subarray(p0,p0+32),y=expected.subarray(p0+32,p0+64);p0+=64;
+        uniqueIn.add(x.toString('hex'));uniqueOut.add(y.toString('hex'));target.push([x,y]);
+        if(take){
+          const a=slice(32),b=slice(32),c=slice(32);
+          assert(a.equals(x)&&b.equals(y)&&c.equals(y));actual.push([a,b]);reference.push([a,c]);hits++;
+        }
+      }
+      const bat=expected.subarray(p0,p0+32),oldRoot=expected.subarray(p0+32,p0+64);
+      assert(oldRoot.equals(frame(base,j,target)));
+      const next=frame(act,j,target);packed.update(next);
+      if(take){
+        assert(slice(32).equals(bat)&&slice(32).equals(bat));
+        assert(slice(32).equals(frame(act,j,actual))&&slice(32).equals(frame(act,j,reference)));
+      }
+    }
+    assert.equal(rec.expected_index_sha256,packed.digest('hex'));
+  }
+  assert.equal(uniqueIn.size,inputs.length*L);assert.equal(uniqueOut.size,inputs.length*L);
+  assert.equal(offset,done.length);assert.equal(hits,r.length);
+  let ev=0n,prev=0,got=0,verified=0;
+  const mins=Array(30).fill(0);
+  for(let j=0;j<r.length;j++){
+    const row=r[j];
+    assert.equal(row.length,10);assert(row.every(x=>exact(x)&&x<=d.elapsed_ns));
+    const [a,b,c,u,v,g,f,up,kernel,down]=row;
+    assert(prev<=a&&a<b&&b<=c&&c<=u&&u<=v&&v<=g&&g<=f&&f>=verified&&v>=got);
+    if(j>=6)assert(a>=r[j-6][6]);if(j>=3)assert(a>=r[j-3][5]);
+    if(host)assert.equal(up+kernel+down,0);
+    else assert(up>0&&kernel>0&&down>0&&kernel<=v-b+1000000);
+    prev=u;got=v;verified=f;ev+=BigInt(kernel);
+    const bucket=Math.floor((f-1)/60000000000);if(bucket>=0&&bucket<30)mins[bucket]++;
+  }
+  assert(verified<=d.before_join_ns&&d.before_join_ns<=d.after_join_ns&&d.after_join_ns<=d.elapsed_ns);
+  const counted=host?0n:ops*BigInt(hits);
+  assert.equal(BigInt(meta.toString().match(/"logical_ops":([0-9]+)/)[1]),counted);
+  assert.equal(d.score.words,4177920*hits);assert.equal(d.score.shots,hits);
+  if(host){
+    assert.equal(d.score.full_rate,null);assert.equal(d.score.event_rate,null);
+  } else {
+    approx(d.score.full_rate,Number(counted)/Number(elapsed)/1000);
+    approx(d.score.event_rate,Number(counted)/Number(ev)/1000);
+    assert.equal(d.score.rate_threshold,counted>=3352000n*elapsed);
+    assert.equal(d.samples.length,d.checkpoints.filter(x=>x[1]>=0).length);
+    assert.equal(d.checkpoints.length,hits+27);
+    for(const x of d.samples){
+      assert.equal(x.limit,400);assert.equal(x.enforced,400);assert(x.C<63&&x.compute<.5&&x.external<35&&!(x.flags&232));
+    }
+    assert(d.seen&&d.after_release&&d.final_check);
+    if(d.mode==='duration'){
+      assert(elapsed>=minimum&&BigInt(r.at(-4)[4])>=minimum&&BigInt(r.at(-20)[4])<minimum);
+      assert.deepEqual(d.score.minute_shots,mins);
+    }
+  }
+  return {mode:d.mode,inputs:uniqueIn.size,verified_shots:hits,groups:hits/N,words:hits*4177920,elapsed_ns:d.elapsed_ns,
+    device_rate:host?null:d.score.full_rate,threshold:host?null:counted>=3352000n*elapsed};
+}
+if(require.main===module)console.log(inspect(process.argv[2],process.argv.slice(3)));
+module.exports={inspect};

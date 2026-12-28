@@ -1,0 +1,16 @@
+{
+  "revision": "70d246a909efd61d526b62382c9727ca24eaf422",
+  "url": "https://github.com/pushsoftnow/blackwell_pearl_miner/commit/70d246a909efd61d526b62382c9727ca24eaf422",
+  "files": [
+    {
+      "name": "kernels/kernel780.cu",
+      "blob": "2449a8dbdede6ea0f7aa59c6e8bcf16c0a2c20cb",
+      "url": "https://github.com/pushsoftnow/blackwell_pearl_miner/blob/70d246a909efd61d526b62382c9727ca24eaf422/kernels%2Fkernel780.cu"
+    },
+    {
+      "name": "kernels/variants.txt",
+      "blob": "5f3674445dc1655e19792ada956a99ad51febe69",
+      "url": "https://github.com/pushsoftnow/blackwell_pearl_miner/blob/70d246a909efd61d526b62382c9727ca24eaf422/kernels%2Fvariants.txt"
+    }
+  ]
+}
