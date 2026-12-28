@@ -2,7 +2,7 @@ from pathlib import Path
 import sys,copy
 w=Path(__file__).resolve().parent
 sys.path.insert(0,str(w))
-import stream_protocol as t,stream_meter as m,test_stream as st
+import stream_protocol as t,stream_meter as m,test_stream as st,stream_review as audit
 import unittest,random,subprocess,json
 def burst(n=90016,event=30_000_000):
     out=[]
@@ -28,7 +28,7 @@ def cases():
             a[j][7]=rng.randrange(1,4_000_000)
             a[j][8]=rng.randrange(17_100_000,31_000_000)
             a[j][9]=rng.randrange(500_000,7_000_000)
-        try:t.rows_ok(a,'pilot',e);good=True
+        try:t.rows_ok(a,'pilot',e);audit.ordered_streams(a);good=True
         except ValueError:good=False
         yield [a,e,good]
 js="""
