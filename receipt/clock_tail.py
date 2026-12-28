@@ -1,4 +1,5 @@
 """Reconcile two private local PRL projections. Never select or publish a window."""
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from pathlib import Path
 import argparse
@@ -26,7 +27,8 @@ def margin_ns(count):
 
 def clock_model(steps, origin, stop, left, right):
     # A conditional diagnostic. Do not change the UTC interval or certify clock accuracy.
-    need(steps["ticks_per_second"] == HZ and
+    need(type(steps["ticks_per_second"]) is type(steps["span_ticks"]) is int and
+         steps["ticks_per_second"] == HZ and
          steps["span_ticks"] == (stop-origin)*HZ, "clock source coverage")
     start, end = (left-origin)*HZ, (right-origin)*HZ
     need(0 <= start < end <= steps["span_ticks"], "clock interval")
@@ -47,83 +49,190 @@ def clock_model(steps, origin, stop, left, right):
     return change*100
 
 
-def compare(doc, epoch, series, steps, left, length, review):
-    need(type(epoch) is type(left) is type(length) is int and length in (43200,DAY), "scope")
-    need(doc["unit"]==UNIT and type(doc["unit"]) is int, "unit")
-    log=review.Log(doc)
-    right=left+length
-    origin=series[0]["reports"][0][0]
-    stop=series[-1]["reports"][-1][0]
-    need(epoch+log.left<=left and min(stop,epoch+log.right)>=right, "incomplete fixed interval")
-    skew=clock_model(steps,origin,stop,left,right)
-    # If timing sensitivity cannot be bounded, still retain the primary interval.
-    hi=right
-    if skew is not None:
-        hi=max(right,(right*NS+skew+NS)//NS)
-        if hi>min(stop,epoch+log.right):
-            hi,skew=right,None
-    lo=left-1
-    p=[r for r in doc["parts"] if r["first"]+epoch<=hi and r["last"]+epoch>=lo]
-    q=[r for r in series if r["a"]<=hi and r["z"]>=lo]
-    need(len(p)==len(q)>0, "session pairing")
-    all_hits, backed, stamps, report_count = [], [], Counter(), 0
-    for i,(v,w) in enumerate(zip(p,q,strict=True)):
-        need(v["first"]+epoch==w["a"] and (i==len(q)-1 or v["last"]+epoch==w["z"]),
-             "session boundary")
-        # Snapshots can close at different times. End at the last report both
-        # contain, never at a report in the next process.
-        need(bool(v["reports"])==bool(w["reports"]), "report presence")
-        cutoff=min(v["reports"][-1][0]+epoch,w["reports"][-1][0]) if v["reports"] else hi
-        def prefix(rows, offset):
-            out=[]
-            for r in rows:
-                need(all(type(r[j]) is int and r[j]>=0 for j in (0,2,3)), "report fields")
-                if r[0]+offset<=cutoff:
-                    out.append((r[0]+offset,r[2],r[3]))
-            return out
-        reports=prefix(v["reports"],epoch)
-        need(reports==prefix(w["reports"],0), "report disagreement")
-        if i<len(q)-1:
-            need(len(reports)==len(v["reports"])==len(w["reports"]), "truncated closed process")
-        need(reports or not v["outcomes"], "reportless outcomes")
-        if i==len(q)-1:
-            need(reports and reports[-1][0]>=hi, "missing post-window report")
-        through=max(hi,reports[-1][0]) if reports else hi
-        x=[(t+epoch,NAMES[k]) for t,k,*_ in v["outcomes"] if t+epoch<=through]
-        y=[(t,k) for t,k in w["events"] if t<=through]
-        need(x==y and all(type(t) is int for t,k in y),"event disagreement")
-        need(all(a[1]<=b[1] and a[2]<=b[2] for a,b in zip(reports,reports[1:])), "counter rollback")
-        report_count+=len(reports)
-        hits=[t for t,k in x if k=="accepted"]
+def reachable_seconds(steps, labels):
+    """Each requested label must intersect a visited 100 ns tick."""
+    limit = steps["span_ticks"] + HZ
+    ranges = []
+
+    def visit(a, b):
+        lo, hi = max(0, a), min(limit, b)
+        if lo < hi:
+            ranges.append((lo // HZ, (hi - 1) // HZ))
+
+    cursor = 0
+    for before, after in steps["steps"]:
+        visit(cursor, before)
+        cursor = after
+    visit(cursor, limit)
+    # A later backward step can restore labels skipped by an earlier jump.
+    ranges.sort()
+    i = 0
+    for t in sorted(set(labels)):
+        while i < len(ranges) and ranges[i][1] < t:
+            i += 1
+        if i == len(ranges) or ranges[i][0] > t:
+            return False
+    return True
+
+
+def paired(doc, epoch, series, left, right):
+    # Preserve the original indices. A successor after the window still
+    # identifies a closed process but cannot support that process's receipts.
+    parts = doc["parts"]
+    p = [(i, v) for i, v in enumerate(parts)
+         if v["first"]+epoch <= right and v["last"]+epoch > left]
+    q = [(i, w) for i, w in enumerate(series) if w["a"] <= right and w["z"] > left]
+    need(len(p) == len(q), "session pairing")
+    all_hits, backed, stamps, labels = [], [], Counter(), set()
+    reports_seen = restart_tail = same_tick = 0
+    last_report = None
+    for (i, v), (j, w) in zip(p, q, strict=True):
+        closed = i+1 < len(parts) and j+1 < len(series)
+        need(v["first"]+epoch == w["a"], "session start")
+        if closed:
+            need(v["last"]+epoch == w["z"] and len(v["reports"]) == len(w["reports"]),
+                 "truncated closed process")
+        else:
+            need(min(v["last"]+epoch, w["z"]) >= right, "truncated session")
+        need(bool(v["reports"]) == bool(w["reports"]), "report presence")
+        reports = v["reports"][:len(w["reports"])]
+        for r, s in zip(reports, w["reports"]):
+            need(all(type(row[k]) is int and row[k] >= 0
+                     for row in (r, s) for k in (0, 2, 3)), "report fields")
+            need((r[0]+epoch, r[2], r[3]) == (s[0], s[2], s[3]), "report disagreement")
+            need((r[1] is None) == (s[1] is None), "display presence")
+        need(all(a[2] <= b[2] and a[3] <= b[3] for a, b in zip(reports, reports[1:])),
+             "counter rollback")
+        reports_seen += len(reports)
+        last_report = reports[-1][0]+epoch if reports else None
+        if not closed:
+            need(reports and last_report >= right, "missing common endpoint")
+        # Compare the full window including R. After R a new line may have
+        # arrived in the final report's second after the snapshot was taken.
+        through = max(right, last_report-1) if reports else right
+        x = [(t+epoch, NAMES[k]) for t, k, *_ in v["outcomes"] if t+epoch <= through]
+        y = [(t, k) for t, k in w["events"] if t <= through]
+        need(x == y, "event disagreement")
+        # Richer projections also preserve the ordered latency and error
+        # columns. Match them only over the common part of the event stream.
+        if "latency_ms" in w or "reasons" in w:
+            n_errors = sum(k == "ERROR" for _, k in w["events"])
+            need(len(w["reasons"]) == n_errors and
+                 len(w["latency_ms"]) == len(w["events"])-n_errors, "detail length")
+            times, reasons = iter(w["latency_ms"]), iter(w["reasons"])
+            for _, k, ms, _ in v["outcomes"][:len(x)]:
+                if k in ("closed", "error"):
+                    need(next(reasons) == ("closed" if k == "closed" else "other"), "error kind")
+                else:
+                    actual = next(times)
+                    need(type(ms) is type(actual) and ms == actual, "event latency")
+        labels.update(t for t, _ in x if left < t <= right)
+        labels.update(r[0]+epoch for r in reports if left < r[0]+epoch <= right)
+        hits = [t for t, k in x if k == "accepted"]
+        n = reports[-1][2] if reports else 0
         all_hits.extend(hits)
-        backed.extend(hits[:reports[-1][1]] if reports else [])
-        stamps.update(set(t for t in hits if lo<t<=hi))
-    primary=log.interval(left-epoch,right-epoch)
-    def count(seq,a,b):
-        return sum(a<t*NS<=b for t in seq)
-    raw=count(all_hits,left*NS,right*NS)
-    backed_n=count(backed,left*NS,right*NS)
-    need(raw==primary["accepted"] and 0<=backed_n<=raw, "fixed count")
-    if length==DAY:
-        full=rt.audit(doc,left-epoch,review)
-        # Later reports might support additional same-second events.
-        need(full["raw_receipts"]==raw and full["counter_supported"]>=backed_n, "tail replay")
-    model=None
-    if skew is not None:
-        shifted=right*NS+skew
-        low=count(backed,(left+1)*NS,shifted-NS)
-        high=count(all_hits,(left-1)*NS,shifted+NS)
-        need(0<=low<=high and length*NS-skew>0, "time bounds")
-        model=dict(same_labels_minimum=required(length*NS-skew),
-                   elapsed_receipt_range=[low,high],calibrated=False)
-    return dict(seconds=length, scope="fixed_day" if length==DAY else "first_half_only",
-        sessions=len(p), common_reports=report_count, accepted=raw, supported=backed_n,
-        unresolved=raw-backed_n, shared_seconds=sum(n>1 for n in stamps.values()),
-        stale=primary["stale"],invalid=primary["invalid"],errors=primary["errors"],
-        gap_s=primary["session_gap_s"],unpaired_s=primary["unpaired_s"],
-        local_th=review.rate(raw,length), supported_th=review.rate(backed_n,length),
-        nominal_minimum=required(length*NS),clock_sensitivity=model,
-        pool_verified=None,qualified=None)
+        backed.extend(hits[:n])
+        stamps.update(set(t for t in hits if left < t <= right))
+        tail = [t for t in hits[n:] if left < t <= right]
+        restart_tail += len(tail) if closed else 0
+        same_tick += sum(t == last_report for t in tail)
+    return dict(all_hits=all_hits, backed=backed, labels=labels, last_report=last_report,
+                sessions=len(p), common_reports=reports_seen, restart_tail=restart_tail,
+                same_tick=same_tick, shared=sum(n > 1 for n in stamps.values()))
+
+
+def validate_series(series):
+    prev = 0
+    for w in series:
+        a, z = w["a"], w["z"]
+        need(type(a) is type(z) is int and prev <= a <= z, "session order")
+        prev = z
+        groups = {"accepted": [], "invalid": []}
+        last = a
+        for t, k in w["events"]:
+            need(type(t) is int and last <= t <= z and k in NAMES.values(), "event sequence")
+            if k in groups:
+                groups[k].append(t)
+            last = t
+        need(w["reports"] or not w["events"], "reportless events")
+        last = None
+        for r in w["reports"]:
+            t = r[0]
+            need(all(type(r[j]) is int and r[j] >= 0 for j in (0, 2, 3)) and
+                 a <= t <= z and (last is None or 0 < t-last <= 70), "report sequence")
+            for hits, n in zip(groups.values(), r[2:4], strict=True):
+                need(bisect_left(hits, t) <= n <= bisect_right(hits, t), "event prefix")
+            last = t
+
+
+def sensitivity(doc, epoch, series, steps, origin, left, right, skew, coverage, endpoint):
+    if skew is None:
+        return None, "boundary_or_coverage"
+    shifted = right*NS+skew
+    hi = max(right, (shifted+NS)//NS)
+    # A process launched just outside R cannot supply the missing padding
+    # for the last process in the fixed interval.
+    if hi > coverage or endpoint is None or endpoint < hi:
+        return None, "no_padding"
+    try:
+        extra = paired(doc, epoch, series, left-1, hi)
+    except ValueError:
+        # The primary window has already been checked without this padding.
+        return None, "padding_disagreement"
+    if extra["last_report"] is None or extra["last_report"] < hi:
+        return None, "no_padding"
+    if not reachable_seconds(steps, (t-origin for t in extra["labels"])):
+        return None, "unreachable_label"
+    low = sum((left+1)*NS < t*NS <= shifted-NS for t in extra["backed"])
+    high = sum((left-1)*NS < t*NS <= shifted+NS for t in extra["all_hits"])
+    elapsed = (right-left)*NS-skew
+    need(0 <= low <= high and elapsed > 0, "time bounds")
+    return dict(same_labels_minimum=required(elapsed),
+                elapsed_receipt_range=[low, high], calibrated=False), "conditional"
+
+
+def compare(doc, epoch, series, steps, left, length, review):
+    need(type(epoch) is type(left) is type(length) is int and length in (43200, DAY), "scope")
+    need(doc["unit"] == UNIT and type(doc["unit"]) is int, "unit")
+    if "binding" in doc:
+        need(type(doc["binding"]["epoch"]) is int and doc["binding"]["epoch"] == epoch,
+             "epoch disagreement")
+    log = review.Log(doc)
+    right = left+length
+    validate_series(series)
+    origin = series[0]["reports"][0][0]
+    stop = series[-1]["reports"][-1][0]
+    coverage = min(stop, epoch+log.right)
+    need(max(origin, epoch+log.left) <= left and coverage >= right, "incomplete fixed interval")
+    skew = clock_model(steps, origin, stop, left, right)
+    base = paired(doc, epoch, series, left, right)
+
+    def bucket(a, b):
+        row = log.interval(a-epoch, b-epoch)
+        supported = sum(a < t <= b for t in base["backed"])
+        need(sum(a < t <= b for t in base["all_hits"]) == row["accepted"] >= supported,
+             "fixed count")
+        return dict(accepted=row["accepted"], supported=supported, stale=row["stale"],
+                    invalid=row["invalid"], errors=row["errors"],
+                    gap_s=row["session_gap_s"], unpaired_s=row["unpaired_s"])
+
+    totals = bucket(left, right)
+    hourly = [bucket(a, a+3600) for a in range(left, right, 3600)]
+    need(all(sum(row[k] for row in hourly) == v for k, v in totals.items()), "hourly partition")
+    raw, supported = totals["accepted"], totals["supported"]
+    if length == DAY:
+        full = rt.audit(doc, left-epoch, review)
+        need(full["raw_receipts"] == raw and full["counter_supported"] >= supported, "tail replay")
+    model, status = sensitivity(doc, epoch, series, steps, origin, left, right, skew, coverage,
+                                base["last_report"])
+    return dict(seconds=length, scope="fixed_day" if length == DAY else "first_half_only",
+                sessions=base["sessions"], common_reports=base["common_reports"],
+                **totals, hourly=hourly, unresolved=raw-supported, shared_seconds=base["shared"],
+                unconfirmed_before_restart=base["restart_tail"],
+                unconfirmed_in_final_report_second=base["same_tick"],
+                local_th=review.rate(raw, length), supported_th=review.rate(supported, length),
+                nominal_minimum=required(length*NS), clock_sensitivity=model, clock_status=status,
+                pool_verified=None, qualified=None)
 
 
 def main():
