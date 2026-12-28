@@ -54,6 +54,7 @@ function normalize(part, relative, epoch, closed) {
     }
   }
   const events = [], accepted = [], invalid = [];
+  const okIndex = [], badIndex = [];
   let last = start;
   for (const row of relative ? part.outcomes : part.events) {
     const time = convert(row[0]), name = relative ? names.get(row[1]) : row[1];
@@ -62,8 +63,12 @@ function normalize(part, relative, epoch, closed) {
     if (name === 'accepted') {
       if (relative) need(time >= convert(part.jobs[0]) && nat(row[2]), 'unassigned receipt');
       accepted.push(time);
+      okIndex.push(events.length);
     }
-    if (name === 'invalid') invalid.push(time);
+    if (name === 'invalid') {
+      invalid.push(time);
+      badIndex.push(events.length);
+    }
     events.push([time,name]);
     last = time;
   }
@@ -81,6 +86,11 @@ function normalize(part, relative, epoch, closed) {
       need(h <= hits.length && (!h || hits[h-1] <= time) &&
            (h === hits.length || hits[h] >= time), 'counter outside event prefix');
     }
+    // Last included and first excluded events must not interleave.
+    // Use original row ordinals, keeping stale/error gaps and second ties.
+    const lastIn = Math.max(okIndex[r[2]-1] ?? -1, badIndex[r[3]-1] ?? -1);
+    const firstOut = Math.min(okIndex[r[2]] ?? events.length, badIndex[r[3]] ?? events.length);
+    need(lastIn < firstOut, 'ambiguous joint counter prefix');
     reports.push([time,r[2],r[3]]);
   }
   need(reports.length || !events.length, 'reportless events');

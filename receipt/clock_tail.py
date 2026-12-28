@@ -163,6 +163,7 @@ def validate_series(series):
             for hits, n in zip(groups.values(), r[2:4], strict=True):
                 need(bisect_left(hits, t) <= n <= bisect_right(hits, t), "event prefix")
             last = t
+        rt.joint_prefix(w["events"], w["reports"], "accepted")
 
 
 def sensitivity(doc, epoch, series, steps, origin, left, right, skew, coverage, endpoint):
@@ -200,6 +201,8 @@ def compare(doc, epoch, series, steps, left, length, review):
     log = review.Log(doc)
     right = left+length
     validate_series(series)
+    for part in doc["parts"]:
+        rt.joint_prefix(part["outcomes"], part["reports"], "ok")
     origin = series[0]["reports"][0][0]
     stop = series[-1]["reports"][-1][0]
     coverage = min(stop, epoch+log.right)

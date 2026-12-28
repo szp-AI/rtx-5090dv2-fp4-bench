@@ -96,11 +96,39 @@ function residency(d,frozen,pin){
   if(d.mode==='duration')assert.match(d.pilot_artifact,hash);
   assert.equal(d.capacity,blocks);
   assert.deepEqual(d.launches,{shared_bytes,blocks,calls:d.shots_saved+10,layout_calls:2});
+}
+
+// The producer synchronizes and checks each control before the next guard.
+// Bound the device interval from the END of any actual sample, including a
+// retry, through the start of the following guard. No control contributes work.
+function controlTiming(d,n){
+  assert(exact(n)&&d.checkpoints.length===n+27);
+  assert(d.before.length===5&&d.after.length===5);
+  const starts=[13,14,15,16,17,n+20,n+21,n+22,n+23,n+24];
+  for(const [i,row] of [...d.before,...d.after].entries()){
+    const j=starts[i],[stamp,id]=d.checkpoints[j],next=d.checkpoints[j+1][0];
+    assert(id===-1||exact(id)&&id<d.samples.length);
+    const exit=id===-1?stamp:d.samples[id].sample_ns;
+    assert([stamp,next,exit,row[4]].every(exact)&&stamp<=exit&&exit<next);
+    const span=BigInt(next)-BigInt(exit);
+    assert(row[4]>0&&row[4]<1e9&&BigInt(row[4])<=span+span/100n+1000000n);
+  }
+}
+function checkControls(d,arm){
+  assert(exact(d.capacity)&&d.capacity>0&&d.capacity*arm.nt<=1536);
+  const hash=/^[0-9a-f]{64}$/;
   const c=d.controls;
   assert.equal(c.device_run,false);
   assert(Array.isArray(c.samples)&&c.samples.length===9);
   assert(Array.isArray(c.seeds)&&c.seeds.length===9&&new Set(c.seeds).size===9);
   assert.equal(new Set(c.samples.map(s=>s.output_sha256)).size,9);
+  assert.equal(new Set(c.samples.map(s=>JSON.stringify(s.input_sha256))).size,9);
+  if(d.format==='dv2-contiguous-1'){
+    for(const seed of c.seeds){
+      assert(typeof seed==='string' && /^[1-9][0-9]{18,19}$/.test(seed));
+      assert(BigInt(seed)>=2n**63n && BigInt(seed)<2n**64n);
+    }
+  }
   assert(Array.isArray(d.before)&&Array.isArray(d.after)&&d.before.length===5&&d.after.length===5);
   for(const [j,row] of [...d.before,...d.after].entries()){
     const k=j%9,v=c.samples[k],rounds=k===0?1:32768;
@@ -214,6 +242,8 @@ function inspect(folder,inputs){
   if(host){
     assert.equal(d.score.full_rate,null);assert.equal(d.score.event_rate,null);
   } else {
+    checkControls(d,frozen.arms[d.contract.tag]);
+    controlTiming(d,hits);
     serial(r);
     if(six||resident||d.mode==='duration'){
       const a=d.checkpoints[18][1],b=d.checkpoints[19+hits][1];
@@ -238,4 +268,4 @@ function inspect(folder,inputs){
     device_rate:host?null:d.score.full_rate,threshold:host?null:counted>=3352000n*elapsed};
 }
 if(require.main===module)console.log(inspect(process.argv[2],process.argv.slice(3)));
-module.exports={inspect,serial,retirement};
+module.exports={inspect,serial,retirement,controlTiming,checkControls};

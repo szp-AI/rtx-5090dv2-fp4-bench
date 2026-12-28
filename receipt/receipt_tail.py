@@ -29,6 +29,26 @@ def upstream(folder=DEFAULT, name="prl_review"):
     return module
 
 
+def joint_prefix(events, reports, accepted):
+    """Both counters must be attainable at the same cut in the saved order.
+
+    Per-kind timestamp bounds are checked by the caller. After dropping
+    non-counter events a report (a, b) fixes the cut at a+b, even when
+    many outcomes have the report's second. Do not reorder tied events.
+    """
+    counts = [0]
+    for _, kind, *_ in events:
+        if kind in (accepted, "invalid"):
+            counts.append(counts[-1] + (kind == accepted))
+    prior = (0, 0)
+    for row in reports:
+        a, b = row[2:4]
+        need(type(a) is type(b) is int and a >= prior[0] and b >= prior[1],
+             "counter rollback or type")
+        need(a+b < len(counts) and counts[a+b] == a, "ambiguous joint counter prefix")
+        prior = (a, b)
+
+
 def audit(doc, left, review):
     """Preserve (left, left + 86400] and reconcile each session separately."""
     need(type(left) is int and left >= 0, "fixed left endpoint")
@@ -50,6 +70,7 @@ def audit(doc, left, review):
     affected = 0
     sessions_by_second = {}
     for i, part in enumerate(parts):
+        joint_prefix(part["outcomes"], part["reports"], "ok")
         hits = [t for t, kind, _, _ in part["outcomes"] if kind == "ok"]
         if not hits:
             continue

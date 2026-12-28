@@ -8,7 +8,7 @@ from bisect import bisect_right
 import json
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from receipt_tail import DEFAULT, upstream, need, audit
+from receipt_tail import DEFAULT, upstream, need, audit, joint_prefix
 
 
 def scan(data, review):
@@ -17,6 +17,7 @@ def scan(data, review):
     need(days > 0, 'incomplete recording')
     total, pending = [], []
     for part in data['parts']:
+        joint_prefix(part["outcomes"], part["reports"], "ok")
         hits = [row[0] for row in part['outcomes'] if row[1] == 'ok']
         if hits:
             cutoff = part['reports'][-1][2]

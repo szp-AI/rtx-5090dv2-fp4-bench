@@ -42,6 +42,33 @@ def retirement(rows,doc=None):
             earliest=max(earliest,end-doc['origin_ns'])
         need(row[4]>=earliest,'premature FIFO receive at row '+str(j))
 
+def control_timing(d,n):
+    """Bound each synchronous control using adjacent host checkpoints."""
+    need(number(n) and len(d['checkpoints'])==n+27, 'control checkpoint count')
+    for first,group in ((13,d['before']), (20+n,d['after'])):
+        need(len(group)==5, 'control count')
+        for pos,row in enumerate(group,first):
+            stamp,k=d['checkpoints'][pos]
+            need(k==-1 or number(k) and k<len(d['samples']), 'control sample')
+            begin=stamp if k==-1 else d['samples'][k]['sample_ns']
+            end=d['checkpoints'][pos+1][0]
+            event=row[4]
+            need(all(number(x) for x in (stamp,begin,end,event)) and
+                 stamp<=begin<end and 0<event<NS and
+                 100*event<=101*(end-begin)+100_000_000, 'control event outside guards')
+
+
+def control_identity(d,arm):
+    # Match the producer's own upper bound. A theoretical plan capacity
+    # is not a measurement of the number of concurrent blocks.
+    need(number(d['capacity']) and 0<d['capacity']*arm['nt']<=1536, 'capacity geometry')
+    c=d['controls']
+    need(len({tuple(x['input_sha256']) for x in c['samples']})==9, 'control input reuse')
+    if d['format']=='dv2-contiguous-1':
+        need(all(type(s) is str and re.fullmatch(r'[1-9][0-9]{18,19}',s) and
+                 2**63<=int(s)<2**64 for s in c['seeds']), 'control seed')
+
+
 def power(d,n):
     a,b=(d['checkpoints'][i][1] for i in (18,19+n))
     p=d['samples']
@@ -81,7 +108,14 @@ def resident_record(d,pinned):
     previous['validation-20261228/stream_review.py']='8b97a09e4dc1fe5bf56f4874c3191226ddceef220e987eaaa2e548236421f3f0'
     previous['validation-20261228/stream_exact.cjs']='a81c1f4b84081a253b0ed37c7f1989e0cbca51475d66761e50a88ce296a8c482'
     previous['occupancy/residency.py']='cd27ac5dacd8328431e471644cc11c8807e59d382c59d903846db94f41efd5c6'
-    need(d['plan']==BASE_PIN and d['sources'] in (current,previous),'residency sources')
+    # Only accept complete source tuples used by published revisions.
+    guards=dict(current)
+    guards['validation-20261228/stream_review.py']='ecc583356a8227c223f275861cc43e6f08ccb46c2d346bdcce11e2eeb7444ba7'
+    guards['validation-20261228/stream_exact.cjs']='3c9b792244d64072dc0d75e678820ddc87fbe67a2aec54a073f90217f2c7b163'
+    guards['occupancy/residency.py']='90739eff8ec55fe8bb2ee8350700e745a078eba8333d8f0bc7b6d099f930639c'
+    balanced=dict(guards)
+    balanced['occupancy/residency.py']='650ff35f0697e970ca7f8b920259860daf80272f8e9914ca30466ef65934d401'
+    need(d['plan']==BASE_PIN and d['sources'] in (current,guards,balanced,previous),'residency sources')
     need(encode([{k:e[k] for k in ('plan','lock')} for e in d['epochs']])==
          encode(pinned['input_controls']),'residency manifests')
     if d['mode']=='host':
@@ -145,7 +179,9 @@ def validate(d,rows,raw,folders,verify_source=True):
     need(number(d['capacity']) and 1<=d['capacity']<=32,'active blocks')
     need(len(d['before'])==len(d['after'])==5,'guards')
     inputs(d,d['before']+d['after'])
+    control_identity(d,pinned['arms'][tag])
     region=stream_meter.stream(d,rows)
+    control_timing(d,n)
     retirement(rows,d)
     serial(rows)
     if d['mode']=='duration' or six or resident:
