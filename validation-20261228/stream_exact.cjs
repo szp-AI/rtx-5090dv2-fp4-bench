@@ -49,6 +49,31 @@ function serial(rows){
     assert(upload>=101n*BigInt(row[1]),'serial timeline at row '+j);
   }
 }
+// Replay the producer loop. Collect one item from a full queue after the
+// submission guard, then drain any outstanding items in order.
+function retirement(rows,doc=null){
+  let head=0,ready=0;
+  const take=t=>{
+    const row=rows[head++];
+    assert(row[4]>=ready && row[4]>=t,'receive before reference, comparison or guard');
+    ready=row[5];
+  };
+  for(let k=0;k<rows.length;k++){
+    if(k-head===3){
+      let guard=0;
+      if(doc!==null){
+        const [stamp,n]=doc.checkpoints[19+k];
+        assert(exact(stamp)&&exact(doc.origin_ns)&&(n===-1||exact(n)));
+        const end=n===-1?stamp:doc.samples[n].sample_ns;
+        assert(exact(end)&&end>=stamp);
+        guard=end-doc.origin_ns;
+      }
+      take(guard);
+    }
+    ready=Math.max(ready,rows[k][3]);
+  }
+  while(head<rows.length)take(0);
+}
 // The base plan fixes the image and two transport manifests. Python also
 // checks the source table, the external R61 controls and the preceding run.
 function residency(d,frozen,pin){
@@ -182,6 +207,7 @@ function inspect(folder,inputs){
     const bucket=Math.floor((f-1)/60000000000);if(bucket>=0&&bucket<30)mins[bucket]++;
   }
   assert(verified<=d.before_join_ns&&d.before_join_ns<=d.after_join_ns&&d.after_join_ns<=d.elapsed_ns);
+  retirement(r,host?null:d);
   const counted=host?0n:ops*BigInt(hits);
   assert.equal(BigInt(meta.toString().match(/"logical_ops":([0-9]+)/)[1]),counted);
   assert.equal(d.score.words,4177920*hits);assert.equal(d.score.shots,hits);
@@ -212,4 +238,4 @@ function inspect(folder,inputs){
     device_rate:host?null:d.score.full_rate,threshold:host?null:counted>=3352000n*elapsed};
 }
 if(require.main===module)console.log(inspect(process.argv[2],process.argv.slice(3)));
-module.exports={inspect,serial};
+module.exports={inspect,serial,retirement};

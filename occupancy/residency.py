@@ -1,6 +1,7 @@
 """Same-image SM120 occupancy control. Offline unless --device is explicit."""
 from collections import Counter
 from contextlib import ExitStack
+from fractions import Fraction
 from hashlib import sha256
 from itertools import product
 from pathlib import Path
@@ -84,6 +85,69 @@ def audit(plan):
     return len(cells)
 
 
+BALANCED = 'paired-four-v1'
+ORIGINAL = 'ring-v1'
+PREVIOUS = 'cd27ac5dacd8328431e471644cc11c8807e59d382c59d903846db94f41efd5c6'
+
+
+def turns():
+    """Two complementary eight-shot orders sharing one four-shot lead-in."""
+    for row in list(schedule())[:6]:
+        yield row
+    for index in (3, 4):
+        for step in range(8):
+            a, b, c = (step >> 2, (step >> 1) & 1, step & 1)
+            seed = (a ^ b, a ^ c, b ^ c, a ^ b ^ c)
+            for side in (0, 1):
+                rev = side ^ (index % 2)
+                s = seed[::-1] if rev else seed
+                opposite = tuple(1-v for v in s)
+                sequence = s + s + opposite + opposite + s
+                order = (step + side + index) % 2
+                for pair in (order, 1-order):
+                    for j, bit in enumerate(sequence):
+                        pos = j-4 if j<4 else (j-4)%8
+                        yield ('prime' if j<4 else 'score', index, rev, pair, step,
+                               pos, PAIRS[pair][bit])
+
+
+def balanced_audit(plan):
+    require(len(plan)==1286 and plan[:6]==list(schedule())[:6], 'turns header')
+    cells, longer, physical, trend = Counter(), Counter(), Counter(), Counter()
+    for start in range(6, len(plan), 20):
+        group = plan[start:start+20]
+        key = group[0][1:5]
+        index, side, pair, rotation = key
+        require(0<=rotation<8 and all(row[1:5]==key for row in group), 'mixed turn')
+        bits = tuple(PAIRS[pair].index(row[-1]) for row in group)
+        require(sum(bits[4:])==8 and sum(j*b for j,b in enumerate(bits[4:]))==60,
+                'within-turn drift')
+        for j, (phase, *_, pos, kib) in enumerate(group):
+            if j<4:
+                require(phase=='prime' and pos==j-4, 'turn lead-in')
+                continue
+            require(phase=='score' and pos==(j-4)%8, 'turn position')
+            cells[index,side,pair,pos,*bits[j-3:j+1]] += 1
+            longer[index,side,pair,pos%4,*bits[j-4:j+1]] += 1
+            physical[index,side,pair,j-4,bits[j]] += 1
+            for power in range(4):
+                trend[index,side,pair,power] += (2*bits[j]-1)*(start+j)**power
+    common = ((3,4), range(2), range(2))
+    require(cells==Counter(product(*common,range(8),*[range(2)]*4)), 'three-step history')
+    require(longer==Counter(product(*common,range(4),*[range(2)]*5)), 'four-step history')
+    require(physical==Counter({k:4 for k in product(*common,range(16),range(2))}), 'physical position')
+    require(not any(trend.values()), 'drift imbalance')
+    require(plan==list(turns()), 'turn order')
+    return len(cells)
+
+
+def trial_plan(profile):
+    require(profile in (ORIGINAL,BALANCED), 'screen profile')
+    steps = list(turns() if profile==BALANCED else schedule())
+    count = (balanced_audit if profile==BALANCED else audit)(steps)
+    return steps, count
+
+
 def query(work):
     blocks = []
     for n in KIB:
@@ -128,9 +192,8 @@ def one(work, entry):
     return row
 
 
-def check_rows(rows):
-    plan = list(schedule())
-    audit(plan)
+def check_rows(rows, profile=ORIGINAL):
+    plan, _ = trial_plan(profile)
     require(len(rows) == len(plan), 'truncated')
     last = 0
     for r, (phase, index, side, pair, rot, pos, n) in zip(rows, plan):
@@ -161,9 +224,36 @@ def disagreement(a, b, c, d):
     return None
 
 
-def assess(rows, samples, bracket):
+def lag_diagnostic(rows, selected, pair, timer, sums):
+    """Reweight one earlier reservation at a time over common support."""
+    a,b = sums
+    if 100*abs(a-b) < min(a,b):
+        return []
+    alerts = []
+    for lag in range(5,17):
+        by_prior = {v:[[],[]] for v in KIB}
+        for i in selected:
+            if i>=lag:
+                prior = rows[i-lag]['shared_bytes']//1024
+                current = PAIRS[pair].index(rows[i]['shared_bytes']//1024)
+                by_prior[prior][current].append(rows[i][timer])
+        effect = Fraction(0)
+        overlap = 0
+        for x,y in by_prior.values():
+            weight = min(len(x),len(y))
+            if weight:
+                overlap += weight
+                effect += weight*(Fraction(sum(y),len(y))-Fraction(sum(x),len(x)))
+        if not overlap or (b-a)*effect<=0:
+            alerts.append(dict(lag=lag,common_weight=overlap,
+                               adjusted_delta_ns=float(effect/overlap) if overlap else None))
+    return alerts
+
+
+def assess(rows, samples, bracket, profile=ORIGINAL):
     """Return no rate at all if a complete trace needs manual timing review."""
-    check_rows(rows)
+    check_rows(rows, profile)
+    each = 64 if profile==BALANCED else 32
     issues = []
     lo, hi = bracket
     require(0 <= lo < hi < len(samples), 'energy bracket')
@@ -188,8 +278,9 @@ def assess(rows, samples, bracket):
             issues.append(dict(reason='clock_envelope', row=i))
     out = []
     for index, side, pair in product((3, 4), range(2), range(2)):
-        group = [r for r in rows if (r['phase'], r['index'], r['side'], r['pair'])
-                 == ('score', index, side, pair)]
+        selected = [i for i,r in enumerate(rows) if (r['phase'], r['index'], r['side'], r['pair'])
+                    == ('score', index, side, pair)]
+        group = [rows[i] for i in selected]
         def totals(key):
             return [sum(r[key] for r in group if r['shared_bytes'] == 1024*n)
                     for n in PAIRS[pair]]
@@ -197,7 +288,7 @@ def assess(rows, samples, bracket):
         sums = {key: totals(key) for key in ('wall_ns', 'event_ns')}
         for key, times in sums.items():
             out.append(dict(index=index, side=side, pair=pair, timer=key,
-                            KiB=list(PAIRS[pair]), ns=times, launches_each=32))
+                            KiB=list(PAIRS[pair]), ns=times, launches_each=each))
         reason = disagreement(*sums['wall_ns'], *sums['event_ns'])
         if reason:
             issues.append(dict(reason=reason+'_clock_ratios', index=index, side=side, pair=pair))
@@ -206,6 +297,12 @@ def assess(rows, samples, bracket):
         # outer measurements. Use the nested host span only as a consistency
         # check. Compare matched group totals, never individual launch rates.
         inner = totals('inner_ns')
+        if profile==BALANCED:
+            for timer,times in {**sums,'inner_ns':inner}.items():
+                alerts = lag_diagnostic(rows, selected, pair, timer, times)
+                if alerts:
+                    issues.append(dict(reason='lag_sensitive', index=index, side=side,
+                                       pair=pair, timer=timer, alerts=alerts))
         if min(inner) > 0:
             for timer, times in sums.items():
                 reason = disagreement(*times, *inner)
@@ -216,40 +313,49 @@ def assess(rows, samples, bracket):
     if not issues:
         for item in out:
             a, b = item['ns']
-            item.update(TOPS=[32 * OPS / (1000 * t) for t in (a, b)],
+            item.update(TOPS=[each * OPS / (1000 * t) for t in (a, b)],
                         rate_first_over_second=b/a)
     return dict(status='INCONCLUSIVE' if issues else 'SCREEN_ONLY',
                 evaluable=not issues, issues=issues, timing=out, qualification=False)
 
 
-def header(plan):
-    return dict(input_contract=digest(Path(sys.modules['review'].__file__).parent / 'host.json'),
+def header(plan, profile=ORIGINAL):
+    steps, _ = trial_plan(profile)
+    values = dict(input_contract=digest(Path(sys.modules['review'].__file__).parent / 'host.json'),
                 code=digest(Path(__file__)), image=plan['arms'][NAME]['image'],
-                qualification=False, schedule_sha256=sha256(json.dumps(list(schedule()),
+                qualification=False, schedule_sha256=sha256(json.dumps(steps,
                 separators=(',', ':')).encode('ascii')).hexdigest())
+    if profile==BALANCED:
+        values['profile'] = profile
+    return values
 
 
 def verify(plan, doc, *, simulation=False):
     import review
     require(doc.get('simulation') is simulation, 'simulation marker')
+    profile = doc.get('profile', ORIGINAL)
+    expected = header(plan, profile)
+    if profile==ORIGINAL and doc.get('code')==PREVIOUS:
+        expected['code'] = PREVIOUS
     require(doc['complete'] is True and 'exception_type' not in doc
             and doc['device_capacity'] == {NAME: 6} and doc['capacity_blocks'] == CAP
-            and all(doc[k] == v for k, v in header(plan).items())
+            and all(doc[k] == v for k, v in expected.items())
             and doc['qualification'] is False, 'incomplete or changed')
-    check_rows(doc['rows'])
+    check_rows(doc['rows'], profile)
     coverage = review.meter(doc, doc['rows'], first=6, required=('score',))
-    result = dict(**assess(doc['rows'], doc['samples'], coverage['bracket']), coverage=coverage,
+    result = dict(**assess(doc['rows'], doc['samples'], coverage['bracket'], profile), coverage=coverage,
                   simulation=simulation)
     if 'assessment' in doc:
         require(result == doc['assessment'], 'saved assessment differs from replay')
     return result
 
 
-def acquire(target, plan, images, data):
+def acquire(target, plan, images, data, profile=ORIGINAL):
     import device, observer
     quiet, eng = observer.dependencies()
     require(not quiet.competing(), 'busy')
-    doc = dict(**header(plan), complete=False, rows=[], simulation=False)
+    steps, _ = trial_plan(profile)
+    doc = dict(**header(plan, profile), complete=False, rows=[], simulation=False)
     target.mkdir()
     try:
         with ExitStack() as observers:
@@ -262,7 +368,7 @@ def acquire(target, plan, images, data):
                                            images, data)
                         try:
                             doc['capacity_blocks'] = query(work)
-                            for entry in schedule():
+                            for entry in steps:
                                 doc['rows'].append(one(work, entry))
                         finally:
                             watch.guard(True)
@@ -289,17 +395,27 @@ def main():
     ap.add_argument('root', type=Path, help='directory containing r38, r60, r61')
     ap.add_argument('--reference', type=Path, help='r36/s2 CPU input generators')
     ap.add_argument('--compiler', type=Path, help='pinned NVRTC folder')
+    ap.add_argument('--balanced', action='store_true', help='1286 launches with four-step control')
+    ap.add_argument('--dump-turns', action='store_true', help='print the offline 1286-row schedule only')
     action = ap.add_mutually_exclusive_group()
     action.add_argument('--device', type=Path, help='explicit target in a NEW directory')
     action.add_argument('--review', type=Path, help='replay a saved residency.json.gz')
     a = ap.parse_args()
     require(sys.flags.isolated and sys.dont_write_bytecode, 'run python -I -B')
-    plan = checks(a.root.resolve())
-    print('OFFLINE', audit(list(schedule())), 'scored / 646 launches planned',
-          WORDS * 646, 'words planned', flush=True)
-    if a.review:
-        print(json.dumps(verify(plan, json.loads(gzip.decompress(a.review.read_bytes())))))
+    if a.dump_turns:
+        require(not (a.device or a.review or a.compiler or a.reference), 'schedule only')
+        print(json.dumps(trial_plan(BALANCED)[0]))
         return
+    plan = checks(a.root.resolve())
+    if a.review:
+        doc = json.loads(gzip.decompress(a.review.read_bytes()))
+        require(not a.balanced or doc.get('profile')==BALANCED, 'expected balanced receipt')
+        print(json.dumps(verify(plan, doc)))
+        return
+    profile = BALANCED if a.balanced else ORIGINAL
+    steps, count = trial_plan(profile)
+    print('PLAN', count, 'scored /',len(steps),'launches planned',
+          WORDS * len(steps), 'words planned', flush=True)
     import preflight
     if a.reference:
         _, data = preflight.replay(a.reference.resolve(), a.root / 'r61/host.json')
@@ -309,7 +425,7 @@ def main():
         print('CUBINs verified', len(images), flush=True)
     if a.device:
         require(a.reference and a.compiler, 'need --reference and --compiler')
-        print(json.dumps(acquire(a.device.resolve(), plan, images, data)))
+        print(json.dumps(acquire(a.device.resolve(), plan, images, data, profile)))
 
 
 if __name__ == '__main__':

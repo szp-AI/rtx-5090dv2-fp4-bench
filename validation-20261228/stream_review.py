@@ -26,6 +26,22 @@ def serial(rows):
         kernel=max(kernel,up)+100*r[8]
         need(kernel+100*r[9]<=101*r[4]+100_000_000,'serial timeline at row '+str(i))
 
+def retirement(rows,doc=None):
+    """Check when the single producer can collect a completed transfer."""
+    n=len(rows)
+    for j,row in enumerate(rows):
+        # The queue is drained only after the final reference is ready.
+        # Otherwise collection follows guard() for submission j+FLIGHT.
+        k=j+FLIGHT
+        earliest=rows[min(k,n)-1][3]
+        if j:
+            earliest=max(earliest,rows[j-1][5])
+        if doc is not None and k<n:
+            stamp,i=doc['checkpoints'][19+k]
+            end=doc['samples'][i]['sample_ns'] if i>=0 else stamp
+            earliest=max(earliest,end-doc['origin_ns'])
+        need(row[4]>=earliest,'premature FIFO receive at row '+str(j))
+
 def power(d,n):
     a,b=(d['checkpoints'][i][1] for i in (18,19+n))
     p=d['samples']
@@ -58,7 +74,14 @@ def resident_record(d,pinned):
     blocks=3 if size==29696 else 6
     expected=dict(tag='c8x64',image=pinned['arms']['c8x64']['image'],shared_bytes=size,blocks=blocks)
     need(encode(c)==encode(expected),'capacity contract')
-    need(d['plan']==BASE_PIN and d['sources']==resident_sources(),'residency sources')
+    current=resident_sources()
+    # The previous public revision used the same producer and queue. Always
+    # apply the new checks, including when replaying that exact source set.
+    previous=dict(current)
+    previous['validation-20261228/stream_review.py']='8b97a09e4dc1fe5bf56f4874c3191226ddceef220e987eaaa2e548236421f3f0'
+    previous['validation-20261228/stream_exact.cjs']='a81c1f4b84081a253b0ed37c7f1989e0cbca51475d66761e50a88ce296a8c482'
+    previous['occupancy/residency.py']='cd27ac5dacd8328431e471644cc11c8807e59d382c59d903846db94f41efd5c6'
+    need(d['plan']==BASE_PIN and d['sources'] in (current,previous),'residency sources')
     need(encode([{k:e[k] for k in ('plan','lock')} for e in d['epochs']])==
          encode(pinned['input_controls']),'residency manifests')
     if d['mode']=='host':
@@ -117,11 +140,13 @@ def validate(d,rows,raw,folders,verify_source=True):
     result=dict(artifact=sha(encode(d)),tag=tag,rate=score,validated=True,device_pass=None)
     if d['mode']=='host':
         need(not any(x in d for x in ('capacity','samples','checkpoints','before','after','controls')),'host/device conflation')
+        retirement(rows)
         return result
     need(number(d['capacity']) and 1<=d['capacity']<=32,'active blocks')
     need(len(d['before'])==len(d['after'])==5,'guards')
     inputs(d,d['before']+d['after'])
     region=stream_meter.stream(d,rows)
+    retirement(rows,d)
     serial(rows)
     if d['mode']=='duration' or six or resident:
         power(d,len(rows))
