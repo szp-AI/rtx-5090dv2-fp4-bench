@@ -142,11 +142,23 @@ def check_rows(rows):
         require((r['phase'], r['tag'], *(r[k] for k in keys[:9])) ==
                 (phase, NAME, index, side, pair, rot, pos, n * 1024, 1, WORDS, 0)
                 and r['boundaries'] is True, 'row mismatch')
+        # Replay the same entry deadline as R61 Work.run. A batch may finish later.
+        require(r['include_start'] < 100_000_000_000, 'trial ceiling')
         require(last <= r['include_start'] <= r['begin_ns'] < r['end_ns'] < r['checked_ns']
                 and 0 < r['event_ns'] < 1_200_000_000
                 and r['wall_ns'] == r['end_ns'] - r['begin_ns'] < 1_400_000_000,
                 'time order')
         last = r['checked_ns']
+
+
+def disagreement(a, b, c, d):
+    """Compare the two ratios b/a and d/c with exact integer arithmetic."""
+    delta, smaller = abs(a*d - b*c), min(a*d, b*c)
+    if (a-b)*(c-d) < 0 and 100*delta >= smaller:
+        return 'opposed'
+    if 10*delta >= smaller:
+        return 'divergent'
+    return None
 
 
 def assess(rows, samples, bracket):
@@ -178,18 +190,29 @@ def assess(rows, samples, bracket):
     for index, side, pair in product((3, 4), range(2), range(2)):
         group = [r for r in rows if (r['phase'], r['index'], r['side'], r['pair'])
                  == ('score', index, side, pair)]
-        sums = []
-        for key in ('wall_ns', 'event_ns'):
-            totals = [sum(r[key] for r in group if r['shared_bytes'] == 1024*n)
-                      for n in PAIRS[pair]]
-            sums.append(totals)
+        def totals(key):
+            return [sum(r[key] for r in group if r['shared_bytes'] == 1024*n)
+                    for n in PAIRS[pair]]
+
+        sums = {key: totals(key) for key in ('wall_ns', 'event_ns')}
+        for key, times in sums.items():
             out.append(dict(index=index, side=side, pair=pair, timer=key,
-                            KiB=list(PAIRS[pair]), ns=totals, launches_each=32))
-        (a, b), (c, d) = sums
-        if (a-b)*(c-d) < 0 and 100*abs(a*d-b*c) >= min(a*d, b*c):
-            issues.append(dict(reason='opposed_clock_ratios', index=index, side=side, pair=pair))
-        elif 10*abs(a*d-b*c) >= min(a*d, b*c):
-            issues.append(dict(reason='divergent_clock_ratios', index=index, side=side, pair=pair))
+                            KiB=list(PAIRS[pair]), ns=times, launches_each=32))
+        reason = disagreement(*sums['wall_ns'], *sums['event_ns'])
+        if reason:
+            issues.append(dict(reason=reason+'_clock_ratios', index=index, side=side, pair=pair))
+            continue
+        # A delay after the start event and before submission can affect both
+        # outer measurements. Use the nested host span only as a consistency
+        # check. Compare matched group totals, never individual launch rates.
+        inner = totals('inner_ns')
+        if min(inner) > 0:
+            for timer, times in sums.items():
+                reason = disagreement(*times, *inner)
+                if reason:
+                    issues.append(dict(reason=reason+'_inner_ratios', index=index,
+                                       side=side, pair=pair, timer=timer, inner_ns=inner))
+                    break
     if not issues:
         for item in out:
             a, b = item['ns']
@@ -206,15 +229,17 @@ def header(plan):
                 separators=(',', ':')).encode('ascii')).hexdigest())
 
 
-def verify(plan, doc):
+def verify(plan, doc, *, simulation=False):
     import review
+    require(doc.get('simulation') is simulation, 'simulation marker')
     require(doc['complete'] is True and 'exception_type' not in doc
             and doc['device_capacity'] == {NAME: 6} and doc['capacity_blocks'] == CAP
             and all(doc[k] == v for k, v in header(plan).items())
             and doc['qualification'] is False, 'incomplete or changed')
     check_rows(doc['rows'])
     coverage = review.meter(doc, doc['rows'], first=6, required=('score',))
-    result = dict(**assess(doc['rows'], doc['samples'], coverage['bracket']), coverage=coverage)
+    result = dict(**assess(doc['rows'], doc['samples'], coverage['bracket']), coverage=coverage,
+                  simulation=simulation)
     if 'assessment' in doc:
         require(result == doc['assessment'], 'saved assessment differs from replay')
     return result
@@ -224,7 +249,7 @@ def acquire(target, plan, images, data):
     import device, observer
     quiet, eng = observer.dependencies()
     require(not quiet.competing(), 'busy')
-    doc = dict(**header(plan), complete=False, rows=[])
+    doc = dict(**header(plan), complete=False, rows=[], simulation=False)
     target.mkdir()
     try:
         with ExitStack() as observers:

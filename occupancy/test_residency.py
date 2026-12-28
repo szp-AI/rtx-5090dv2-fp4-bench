@@ -1,5 +1,6 @@
 """Offline fake-driver checks, no device or vendor library required."""
 import ctypes as ct
+import json
 import sys
 from pathlib import Path
 from unittest.mock import patch
@@ -8,10 +9,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import residency as t
 
 
-def rejects(fn):
+def rejects(fn, reason=None):
     try:
         fn()
-    except ValueError:
+    except ValueError as exc:
+        if reason is not None and str(exc) != reason:
+            raise
         return
     raise AssertionError('mutation passed')
 
@@ -91,9 +94,116 @@ def regressions(rows, normal):
     print('10 inconclusive traces retained, no rates emitted')
 
 
-def driver_check(root):
+def nested_checks(rows, readings):
+    # Keep just one 32-vs-32 comparison affected. Pooling both inputs and
+    # directions would dilute the discrepancy to less than ten percent.
+    def modify(r, outer, inner):
+        selected = (r['phase'], r['index'], r['side'], r['pair'], r['shared_bytes'])
+        if selected != ('score', 3, 0, 0, 29*1024):
+            outer, inner = 31, 30
+        ns = outer*1_000_000
+        return dict(replace_time(r, ns, ns), inner_ns=inner*1_000_000)
+
+    delayed = [modify(r, 39, 30) for r in rows]
+    anomalous(delayed, readings, 'divergent_inner_ratios')
+    issues = t.assess(delayed, readings, [0, 2])['issues']
+    assert len(issues) == 1
+    assert (issues[0]['index'], issues[0]['side'], issues[0]['pair']) == (3, 0, 0)
+    assert issues[0]['inner_ns'] == [32*30_000_000]*2
+    # The very same outer times are usable when the inner interval tracks them.
+    tracked = [modify(r, 39, 38) for r in rows]
+    report = t.assess(tracked, readings, [0, 2])
+    assert report['status'] == 'SCREEN_ONLY'
+    assert sum(x['rate_first_over_second'] == 39/31 for x in report['timing']) == 2
+    # A common fixed offset has no ratio effect. Keep the original boundaries.
+    assert t.disagreement(30, 33, 29, 29) == 'divergent'
+    assert t.disagreement(30000, 32999, 29000, 29000) is None
+    assert t.disagreement(1001, 1010, 1001, 1000) == 'opposed'
+    assert t.disagreement(1001, 1009, 1001, 1000) is None
+    for entry, reject in ((99_999_999_999, False), (100_000_000_000, True)):
+        shifted = dict(rows[-1])
+        offset = entry - shifted['include_start']
+        for key in ('include_start', 'begin_ns', 'end_ns', 'checked_ns'):
+            shifted[key] += offset
+        case = rows[:-1]+[shifted]
+        if reject:
+            rejects(lambda: t.check_rows(case), 'trial ceiling')
+        else:
+            t.check_rows(case)
+    print('Nested timing, matched positive control and exact entry boundary checked')
+    return delayed, tracked
+
+
+def simulated_record(plan, rows):
+    """In-memory test data only. Exercise R61 meter and checkpoint replay."""
+    doc = dict(**t.header(plan), complete=True, rows=[], simulation=True, device_capacity={t.NAME: 6},
+               capacity_blocks=list(t.CAP), seen=True, final_check=True, after_release=True,
+               samples=[], checkpoints=[], rechecks=[])
+    tick = 0
+    last = -1_000_000_000
+
+    def guard(force=False):
+        nonlocal tick, last
+        tick += 1000
+        sample = force or tick-last >= 205_000_000
+        j = len(doc['samples'])
+        doc['checkpoints'].append([tick, j if sample else -1])
+        if not sample:
+            return
+        watts = 40 if j < 12 else 355
+        energy = (doc['samples'][-1]['delta_mJ'] + (tick-last)*watts//1_000_000) if j else 0
+        last = tick
+        doc['samples'].append(dict(W=watts, limit=400., enforced=400., C=49,
+            util=2 if j < 12 else 99, clock=2850, flags=4, external=1., compute=0.,
+            new_mixed=0, retry_bad=0, start_ns=tick, e0_ns=tick+100, e1_ns=tick+120,
+            sample_ns=tick+2000, delta_mJ=energy))
+        tick += 2000
+
+    for _ in range(12):
+        tick += 1_000_000_000
+        guard(True)
+    guard(True)
+    for r in rows:
+        tick += 100
+        start = tick
+        guard()
+        begin = tick+1000
+        end = tick = begin+r['wall_ns']
+        guard()
+        tick += 3_000_000
+        doc['rows'].append(dict(r, include_start=start, begin_ns=begin, end_ns=end,
+                                checked_ns=tick))
+    guard(True)
+    guard(True)
+    doc['end_ns'] = tick+5000
+    return doc
+
+
+def replay_checks(plan, delayed, tracked):
+    for rows, expected in ((delayed, 'INCONCLUSIVE'), (tracked, 'SCREEN_ONLY')):
+        doc = simulated_record(plan, rows)
+        rejects(lambda: t.verify(plan, doc), 'simulation marker')
+        doc['assessment'] = t.verify(plan, doc, simulation=True)
+        result = t.verify(plan, json.loads(json.dumps(doc, allow_nan=False)), simulation=True)
+        assert result['simulation'] is True
+        assert result['status'] == expected and result['qualification'] is False
+        assert result['coverage']['checkpoints'] == 13+2*646+2
+        assert result['coverage']['active']['score'] > 0
+        assert all(('TOPS' in x) == ('rate_first_over_second' in x) == (expected == 'SCREEN_ONLY')
+                   for x in result['timing'])
+    late = [dict(replace_time(r, 140_000_000, 140_000_000), inner_ns=139_850_000)
+            for r in tracked]
+    doc = simulated_record(plan, late)
+    assert doc['end_ns'] < 120_000_000_000
+    assert sum(r['include_start'] >= 100_000_000_000 for r in doc['rows']) == 30
+    rejects(lambda: t.verify(plan, doc, simulation=True), 'trial ceiling')
+    print('R61 replay checked in memory, 1307 checkpoints, 30 late entries rejected')
+
+
+def driver_check(root, delayed, tracked):
     # Exercise R61's real Work.run against a fake memory buffer and fake timer.
-    t.checks(root)
+    plan = t.checks(root)
+    replay_checks(plan, delayed, tracked)
     import device as d
     import numpy as np
     from types import SimpleNamespace
@@ -124,6 +234,9 @@ def driver_check(root):
         assert t.one(w, entry)['errors'] == 0
         assert w.cu is fake
     assert calls == [0, 14336, 29696]
+    with patch.object(d, 'clock', return_value=w.watch.t0+100_000_000_000):
+        rejects(lambda: t.one(w, list(t.schedule())[0]), 'trial ceiling')
+    assert calls == [0, 14336, 29696] and w.cu is fake
     print('R61 Work.run dispatch and guarded readback checked with a fake driver')
 
 
@@ -151,5 +264,6 @@ if __name__ == '__main__':
         rejects(lambda: t.check_rows(rows[:-1] + [dict(rows[-1], **{k: v})]))
     print('646 simulated launches, 512 scored, 16 equal-time ratios, 14 rejected cases')
     regressions(rows, readings)
+    delayed, tracked = nested_checks(rows, readings)
     if len(sys.argv) == 2:
-        driver_check(Path(sys.argv[1]).resolve())
+        driver_check(Path(sys.argv[1]).resolve(), delayed, tracked)

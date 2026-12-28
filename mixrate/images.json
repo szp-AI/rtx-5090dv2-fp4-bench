@@ -1,0 +1,89 @@
+{
+  "M8w4": {
+    "OMMA": 136,
+    "QMMA": 160,
+    "grid": 2040,
+    "image": "2f04747ecbf7e77f40795d9e7398847ba4c31d44470e7152b12146008ca15e41",
+    "loads": 0,
+    "nt": 256,
+    "ptx": "c869fabf1ad3f049ea01880a1dfde59fa88084a65f396ddb44ba4d4cf9102f3e",
+    "reg": 94,
+    "source": "204997bb700c6b28c76bbccac2db941e1cf0feb5bd9ac2c77f0edf4eb5eb62ab",
+    "stack": 0,
+    "stores": 0
+  },
+  "M8w8": {
+    "OMMA": 136,
+    "QMMA": 160,
+    "grid": 2040,
+    "image": "085cd4bae4ce1e9292c2ef19cb9255bb9239e33cc67aae2b44a4088f53181435",
+    "loads": 0,
+    "nt": 256,
+    "ptx": "1999f995e0168cfaa9987d4a09d0fb3d17326be70bded86eec0594906efb2a98",
+    "reg": 94,
+    "source": "6350776aad7d628a99cd1c56e1e73744aa685dae2cc4148a59f0e27fbc927ec6",
+    "stack": 0,
+    "stores": 0
+  },
+  "O8r": {
+    "OMMA": 136,
+    "QMMA": 0,
+    "grid": 2040,
+    "image": "6505fc973297ee61919126ef55913c8293cc996db3eacfde8045afe93e6286a0",
+    "loads": 0,
+    "nt": 256,
+    "ptx": "bc2f6b23555902f49c4dc2c39c55c088f83ea55484d4d24b30053e12167d00fe",
+    "reg": 68,
+    "source": "4769daff210ca4694885ae028f216fb1703a18699fc721a902348d7e4d554560",
+    "stack": 0,
+    "stores": 0
+  },
+  "Q8": {
+    "OMMA": 0,
+    "QMMA": 144,
+    "grid": 2040,
+    "image": "cd032f8cb18020a0bbc776d145554feb16b4a87409dbaaccc22ec22434ecab26",
+    "loads": 0,
+    "nt": 256,
+    "ptx": "2a88ecd18225ee535cd0e8bba60df1c77c52e025e3654f2c147077254c100cf4",
+    "reg": 92,
+    "source": "58a414ba2bb5ecea0fb7746ce670309b5fdf1010fbb323a887d0cbd4a6f37e71",
+    "stack": 0,
+    "stores": 0
+  },
+  "selector": {
+    "OMMA": 136,
+    "QMMA": 144,
+    "grid": 2040,
+    "image": "a9ef360cfc81de6292325730c6c6a649584949a4a77911cd60cd6cdde901dfc3",
+    "loads": 0,
+    "loops": [
+      [
+        137,
+        0,
+        128
+      ],
+      [
+        25,
+        0,
+        16
+      ],
+      [
+        137,
+        128,
+        0
+      ],
+      [
+        17,
+        8,
+        0
+      ]
+    ],
+    "nt": 256,
+    "ptx": "3fb7f5654efea843d307fbd2771ee6c1389e85fabcd254462773984fb2566a37",
+    "reg": 106,
+    "source": "81d050d7d294c38e43b9416f7eab7f21e60014dbd9529fca6693da783de216dc",
+    "stack": 0,
+    "stores": 0
+  }
+}
