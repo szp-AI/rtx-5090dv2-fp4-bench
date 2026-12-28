@@ -71,9 +71,11 @@ class TestPRL(unittest.TestCase):
         self.assertRaises(ValueError,m.pair,z,0,[f,s,g])
     def test_clock_step(self):
         nv=[[i,i*m.B,i*m.B+200,i*m.B+250,i*400000,400000,400000,400000,400000,400000,49,99,2800,14000,4,t*m.B] for i,t in enumerate([0,1,2,3,2,3,4,5])]
-        api=[[t,t*m.B,t*m.B+100,t*m.B]+[0]*17 for t in [0,5]]
+        api=[[t,t*m.B,t*m.B+100,t*m.B]+[1]+[0]*16 for t in [0,5]]
         r=m.align(api,nv,0)
-        self.assertEqual((r['comparisons'],r['utc_nonincreasing_all'],r['mean_power_W']),(2,1,400.))
+        self.assertEqual((r['comparisons'],r['utc_nonincreasing_all'],r['mean_power_W']),(2,1,None))
+        self.assertFalse(r['continuous_pairing'])
+        self.assertEqual(r['whole']['mean_power_W'],400.)
         nv[6][6]=300000
         self.assertEqual(m.align(api,nv,0)['limit_deviations'],1)
 if __name__=='__main__':unittest.main()

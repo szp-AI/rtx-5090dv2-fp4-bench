@@ -21,37 +21,89 @@ def table(path,fields):
         a.append([int(x) if x else None for x in row])
     require(a and all(x[0]<y[0] for x,y in zip(a,a[1:])),'order')
     return a
-def closest(x,T):
-    k=bisect.bisect_left(T,x)
-    return min((j for j in (k-1,k) if 0<=j<len(T)),key=lambda j:abs(T[j]-x))
+RADIUS=750_000_000
+CLOCK_STEP=50_000_000
+def chronology(rows,wall,mono):
+    cuts=[];sequence=[0]
+    for k,(x,y) in enumerate(zip(rows,rows[1:]),1):
+        dt=y[mono]-x[mono];change=y[wall]-x[wall]
+        require(dt>0,'nonpositive interval')
+        if change<=0 or abs(change-dt)>CLOCK_STEP:cuts.append(k)
+        sequence.append(len(cuts))
+    return sequence,cuts
+def digest_values(rows):
+    import hashlib
+    h=hashlib.sha256()
+    for row in rows:
+        h.update((','.join(str(v) if v is not None else '' for v in row)+'\n').encode('ascii'))
+    return h.hexdigest()
+def limits(nv):
+    require(len(nv)>0,'no samples')
+    a,b=nv[0],nv[-1];d=b[1]+b[2]-a[1]-a[2];energy=b[4]-a[4]
+    return dict(first=a[0],last=b[0],samples=len(nv),missing=b[0]-a[0]+1-len(nv),
+        limit_deviations=sum(v[5]!=400000 or v[6]!=400000 for v in nv),
+        software_power_flag=sum(bool(v[14]&4) for v in nv),
+        other_flags_232=sum(bool(v[14]&232) for v in nv),duration_ns_x2=d,
+        energy_mJ=energy,mean_power_W=energy*2e6/d if d else None)
 def align(api,nv,origin):
-    require(all(r[1]<=r[2]<=r[3] and r[4]>=0 for r in nv),'power samples')
-    require(all(x[3]<y[1] and x[4]<=y[4] for x,y in zip(nv,nv[1:])),'energy order')
-    # Keep order in the primary sequence even if UTC stepped backwards.
-    times=[origin+v[-1] for v in nv]
-    idx=sorted(range(len(nv)),key=times.__getitem__);utc=[times[i] for i in idx]
-    reversals=sum(t1<=t0 for t0,t1 in zip(times,times[1:]))
-    links=[]
-    for v in api:
+    require(len(nv)>=2 and len(api)>=2 and type(origin) is int,'power scope')
+    require(all(len(v)==16 and all(type(i) is int and i>=0 for i in v) and
+                v[1]<=v[2]<=v[3] and v[11]<=100 and v[10]<200 for v in nv),'power samples')
+    require(all(x[0]<y[0] and x[3]<y[1] and x[4]<=y[4] for x,y in zip(nv,nv[1:])),'energy order')
+    require(all(len(r)==21 and all(type(x) is int for x in r[:5]) and r[4] in (0,1)
+        and 0<=r[1]<=r[2] and r[3]>=0 for r in api),'API samples')
+    require(all(x[0]<y[0] and x[2]<y[1] for x,y in zip(api,api[1:])),'API order')
+    # Whole-source limit coverage cannot be narrowed by choice of a time match.
+    whole=limits(nv)
+    epoch,cuts=chronology(nv,15,3);remote,breaks=chronology(api,3,1)
+    utc=[origin+v[15] for v in nv]
+    spans=list(zip([0]+cuts,cuts+[len(nv)]))
+    reasons=dict(bad_request=0,no_neighbor=0,ambiguous_clock=0,tied=0,reused_or_earlier=0)
+    links=[];groups=[];seen=-1;all_lo=len(nv);all_hi=-1
+    for x,v in enumerate(api):
         t=v[3]+(v[2]-v[1])//2
-        j=idx[closest(t,utc)]
-        if abs(t-times[j])<=750_000_000:links.append((v,j,(t-times[j])/1e6))
-    require(len(links)>1 and links[0][1]<links[-1][1],'no paired timebase')
-    lo,hi=links[0][1],links[-1][1];a=nv[lo];b=nv[hi]
-    region=nv[lo:hi+1]
-    duration_ns_x2=b[1]+b[2]-a[1]-a[2]
-    energy_mJ=b[4]-a[4]
-    return dict(comparisons=len(links),unmatched=len(api)-len(links),utc_nonincreasing_all=reversals,
-        max_skew_ms=max(abs(t) for _,_,t in links),mean_abs_skew_ms=sum(abs(t) for _,_,t in links)/len(links),
-        region_samples=len(region),region_missing=b[0]-a[0]+1-len(region),
-        duration_ns_x2=duration_ns_x2,energy_mJ=energy_mJ,
-        mean_power_W=2e6*energy_mJ/duration_ns_x2,
-        limit_deviations=sum(r[5]!=400000 or r[6]!=400000 for r in region),
-        software_power_flag=sum(bool(r[14]&4) for r in region),
-        other_flags_232=sum(bool(r[14]&232) for r in region),
-        sensor=dist([r[7]/1000 for r in region]),temp=dist([r[10] for r in region]),
-        abs_diff={s:dist([abs(v[i]-nv[j][k]/div) for v,j,_ in links]) for s,i,k,div in
-                 [('sm_mhz',16,12,1),('mem_mhz',17,13,1),('temp_C',14,10,1),('avg_W',13,7,1000)]})
+        # Only binary-search monotone segments. Keep the entire set of plausible
+        # samples for the outer envelope, even for ambiguous or failed requests.
+        cand=[]
+        for l,h in spans:
+            left=bisect.bisect_left(utc,t-RADIUS,l,h);right=bisect.bisect_right(utc,t+RADIUS,l,h)
+            if left<right:
+                all_lo=min(all_lo,left);all_hi=max(all_hi,right-1)
+                cand.extend(range(left,right))
+        if not v[4]:reasons['bad_request']+=1;continue
+        if not cand:reasons['no_neighbor']+=1;continue
+        if epoch[cand[0]]!=epoch[cand[-1]]:reasons['ambiguous_clock']+=1;continue
+        skew=min(abs(utc[k]-t) for k in cand)
+        best=[j for j in cand if abs(utc[j]-t)==skew]
+        if len(best)>1:reasons['tied']+=1;continue
+        j=best[0]
+        if j<=seen:reasons['reused_or_earlier']+=1;continue
+        new_run=not links
+        if links:
+            prev,m,_=links[-1]
+            new_run=(x!=prev+1 or v[0]!=api[prev][0]+1 or epoch[j]!=epoch[m] or remote[x]!=remote[prev]
+                or nv[j][0]-nv[m][0]!=j-m)
+        if new_run:groups.append([])
+        links.append((x,j,t-utc[j]));groups[-1].append(j)
+        seen=j
+    blocks=[limits(nv[g[0]:g[-1]+1]) for g in groups]
+    outer=limits(nv[max(0,all_lo-1):all_hi+2]) if all_hi>=0 else None
+    continuous=(len(blocks)==1 and len(links)==len(api) and not blocks[0]['missing']
+        and outer and not outer['missing'] and epoch[max(0,all_lo-1)]==epoch[min(len(nv)-1,all_hi+1)])
+    valid=bool(continuous)
+    active=blocks[0] if valid else None
+    require(sum(reasons.values())+len(links)==len(api),'all requests accounted')
+    return dict(version=2,comparisons=len(links),unmatched=len(api)-len(links),excluded=reasons,
+       sample_hash=digest_values(nv),api_hash=digest_values(api),links_hash=digest_values(links),
+       utc_nonincreasing_all=sum(b<=a for a,b in zip(utc,utc[1:])),clock_cuts=cuts,api_cuts=breaks,
+       max_skew_ms=max((abs(t)*1e-6 for _,_,t in links),default=None),
+       mean_abs_skew_ms=sum(abs(t) for _,_,t in links)/len(links)/1e6 if links else None,
+       whole=whole,candidate_envelope=outer,blocks=blocks,continuous_pairing=valid,
+       aligned_samples_at_400W=valid and not whole['missing'] and not whole['limit_deviations'] and nv[0][0]==api[0][0]==0,
+       limit_deviations=whole['limit_deviations'],mean_power_W=active['mean_power_W'] if active else None,
+       sensor=dist([r[7]/1000 for r in nv]),temp=dist([r[10] for r in nv]),
+       abs_diff={s:dist([abs(api[x][i]-nv[j][k]/div) for x,j,_ in links]) for s,i,k,div in
+          [('sm_mhz',16,12,1),('mem_mhz',17,13,1),('temp_C',14,10,1),('avg_W',13,7,1000)]})
 def pair(log,epoch,rows):
     require(all(x[2]<y[1] for x,y in zip(rows,rows[1:])) and all(x[1]<=x[2] and x[4] in (0,1) for x in rows),'API interval')
     api=[x for x in rows if x[4]==1]
@@ -93,10 +145,18 @@ def pair(log,epoch,rows):
         response_ms=dist([v[18] for v in api]),age_s=dist(ages),match=verification)
     return metrics,api
 def evaluate(log,epoch,trace,power,method):
-    r,api=pair(log,epoch,table(trace,FIELDS))
-    meta=json.loads(Path(method).read_bytes())
-    require(meta['step_ns']==B and type(meta['utc_origin_ns']) is int,'power timing')
-    r['power_pair']=align(api,table(power,NVML),meta['utc_origin_ns'])
+    raw=table(trace,FIELDS)
+    r,api=pair(log,epoch,raw)
+    content=Path(method).read_bytes();meta=json.loads(content)
+    require(meta['step_ns']==B and type(meta['utc_origin_ns']) is int and meta['utc_origin_ns']>0
+            and type(meta['duration']) is int and meta['duration']>0,'power timing')
+    nv=table(power,NVML)
+    require(nv[-1][0]<=meta['duration'] and nv[0][4]==0,'source extent')
+    import hashlib
+    r['power_pair']=align(raw,nv,meta['utc_origin_ns'])
+    r['power_capture']=dict(method_sha=hashlib.sha256(content).hexdigest(),
+           planned_intervals=meta['duration'],last_observed=nv[-1][0],
+           full_sequence=nv[0][0]==0 and len(nv)==meta['duration']+1)
     return r
 if __name__=='__main__':
     log=Log(read(sys.argv[1]))

@@ -7,6 +7,8 @@
 ```text
 python -I -B check.py
 python -I -B test_prl.py
+python -I -B test_prl_join.py
+python -I -B test_prl_join.py --fixtures | node prl_join.cjs --fixtures
 python -I -B prl_dist.py
 ```
 
@@ -32,10 +34,19 @@ UTC_FIRST 是首个进程第一行时间，UTC_CUTOFF 是最后纳入的日志�
 ```text
 python -I -B status_observe.py --trace stats.csv --seconds 3600
 python -I -B prl_overlap.py filtered.json.gz UNIX_FIRST stats.csv power.csv method.json paired.json
-node prl_v8.cjs filtered.json.gz summary.json UNIX_FIRST stats.csv paired.json power.csv
+node prl_v8.cjs filtered.json.gz summary.json UNIX_FIRST stats.csv paired.json power.csv method.json
 ```
 
 UNIX_FIRST 为 UTC_FIRST 的 Unix 整秒值。接口记录须在最后一个进程时段之内。power.csv 和 method.json 是独立的一秒间隔 NVML 采样，列定义见 [prl_overlap.py](prl_overlap.py)。接口和日志来自同一矿工，可检出解析错误，无法充当独立矿池证据。对每次读取，用累计接收序号定位日志，并比较最后份额时间。允许读取与回执落在同一秒，另记按整秒全计时的差异数。
 
-功耗核对按最接近接口请求中点的 UTC 采样配对，容许 750 毫秒偏差，超过范围的不配对。对匹配首末点之间的能量差，采用单调时钟计算平均功率。功耗设定与传感器读数分别统计。采样不是连续电气测量，未采时间不作保证。
+## 时钟回拨修正
+
+早期版本把所有记录按 UTC 排序取近邻。回拨 11 秒后，即使 5 个查询都有近邻，最后一个近邻也可能来自更早的位置，导致区间被缩短并漏掉一次模拟的 350 W 读数。旧版 Node 程序只复核相同时长、相同能量差的某段记录，不能排除选错首尾。该缺陷涉及两条时间序列的对齐，未改变按固定日志窗口统计份额的代码。
+
+新版复核需要同一份静态 CSV 和 method.json，正在增长的文件先复制快照再复核。Python 在每个连续区间内分别查找。Node 独立按 UTC 秒建立候选桶，使用 BigInt 保留纳秒，并逐个核对配对位置摘要、原始读数摘要、区间与能量。Node 使用支持 JSON.parse 源文本上下文的版本，已用 24 验证。
+
+- 无条件核查整张 NVML 表的两项功耗设定，主结果 `limit_deviations` 计入所有行。额外记录所有候选前后各扩一行后的范围。用于平均功率的能量差始终除以单调时钟的时长。读数与限额分别计算。
+- 两张表分别按原始采样顺序切段。UTC 非递增或某一步 UTC 与单调时钟增量之差超过 50 毫秒就分段。用请求中点前后 750 毫秒查找，拒绝跨段多解、等距、倒序或重复使用同一采样点。长间隔、漏采或分段会打断连续配对。
+- 仅在全部请求有效且配对唯一、有序、无缺号并在同一段时才报告配对范围的整体平均功率。充分条件未满足时，保留各段与整表读数，配对平均值留空。`aligned_samples_at_400W` 仅指已捕获样本，采样计划是否收齐另见 `power_capture.full_sequence`。二者均不证明采样点间的电气情况，也不能把重叠时段外推至一整天。
+- [332 个合成场景](test_prl_join.py)含回拨 11 秒、一次 350 W 偏移、时钟前跳、界限相等、查询失败、漏采、配对歧义及重复。新程序保留 350 W 偏移并拒绝该次连续配对。另有 332 次汇总篡改拒收测试。
 

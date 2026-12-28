@@ -87,7 +87,7 @@ function replay(data,report){
   return {hardware_reports:checks,groups:bins,receipts:report.fixed.accepted};
 }
 const csv = name => bytes(name).toString('ascii').trimEnd().split(/\r?\n/).slice(1).map(l=>l.split(','));
-function pairs(data, report, start, trace, power){
+function pairs(data, report, start, trace, power, method){
   const seq=csv(trace).filter(r=>r[4]==='1'), p=data.parts.at(-1);
   const ok=p.outcomes.filter(r=>r[1]==='ok').map(q=>BigInt(q[0])+start);
   let misses=0,exc=0,pre=0,post=0;
@@ -95,8 +95,8 @@ function pairs(data, report, start, trace, power){
     let a=BigInt(r[3])/1000000000n, b=(BigInt(r[3])+BigInt(r[2])-BigInt(r[1]))/1000000000n;
     let n=Number(r[6]);
     misses+=Number(ok[n-1]!==BigInt(r[20]));
-    while(pre<ok.length&&ok[pre]<a)pre++;
-    while(post<ok.length&&ok[post]<=b)post++;
+    const cut=t=>{let i=0,j=ok.length;while(i<j){let k=(i+j)>>1;if(ok[k]>=t)j=k;else i=k+1}return i};
+    pre=cut(a);post=cut(b+1n);
     exc+=Number(n<pre||n>post);
   }
   assert.equal(misses,report.match.last_share_differences);
@@ -106,28 +106,14 @@ function pairs(data, report, start, trace, power){
   const ns=BigInt(b[1])-BigInt(a[1]), n=BigInt(b[6])-BigInt(a[6]);
   assert.equal(report.accepted_delta,Number(n));assert.equal(report.monotonic_ns,Number(ns));
   near(report.effective_th,Number(n*unit)/Number(ns)/1e3);
-  const q=report.power_pair;
-  near(q.mean_power_W,q.energy_mJ*2e6/q.duration_ns_x2);
-  if(power){
-    const rows=csv(power);
-    let matched=0;
-    for(let k=0;k+q.region_samples<=rows.length;k++){
-      const r=rows[k],s=rows[k+q.region_samples-1];
-      if(+s[4]-r[4]===q.energy_mJ && +s[1]+(+s[2])-r[1]-r[2]===q.duration_ns_x2){
-        let z=rows.slice(k,k+q.region_samples);
-        assert.equal(z.filter(t=>+t[5]!==400000||+t[6]!==400000).length,q.limit_deviations);
-        assert.equal(z.filter(t=>+t[14]&232).length,q.other_flags_232);
-        matched++;
-      }
-    }
-    assert(matched>0);
-  }
-  return {trace:seq.length,misses,exc};
+  assert(power&&method,'power trace and method are required for a paired audit');
+  const energy=require('./prl_join.cjs').check(report.power_pair,trace,power,method,report.power_capture);
+  return {trace:seq.length,misses,exc,energy};
 }
 if(require.main===module){
-  const [src,summary,epoch,api,overlap,power]=process.argv.slice(2);
+  const [src,summary,epoch,api,overlap,power,method]=process.argv.slice(2);
   const d=json(src);
   console.log(replay(d,json(summary)));
-  if(api)console.log(pairs(d,json(overlap),BigInt(epoch),api,power));
+  if(api)console.log(pairs(d,json(overlap),BigInt(epoch),api,power,method));
 }
 module.exports={replay,pairs};
