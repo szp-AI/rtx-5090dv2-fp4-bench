@@ -1,0 +1,80 @@
+{
+  "offline": true,
+  "target_sha256": "31d897df10d51d44575144ae09bc6f0e20344371381ab2e694f257fc07dfad88",
+  "search": {
+    "input_pairs": 192,
+    "reversed_tails": 0,
+    "suffix_counts": {
+      "77": 16,
+      "66": 176
+    },
+    "max_D": 4,
+    "strictly_better_pairs": 56,
+    "reachable_slots": 370,
+    "covered_slots": 384
+  },
+  "original": {
+    "batches": 238,
+    "launches": 874,
+    "words": 3651502080,
+    "scored": 512,
+    "sides": [
+      {
+        "hits_q0_pick": [
+          22,
+          10
+        ],
+        "first_wall_ns": 7561562,
+        "ratios_10ms": [
+          1.0294985251,
+          1.0294987571
+        ],
+        "histories_with_both_after_first": 0
+      },
+      {
+        "hits_q0_pick": [
+          21,
+          11
+        ],
+        "first_wall_ns": 9129546,
+        "ratios_10ms": [
+          1.0245218244,
+          1.0245220168
+        ],
+        "histories_with_both_after_first": 0
+      }
+    ]
+  },
+  "proposal": {
+    "batches": 254,
+    "launches": 938,
+    "words": 3918888960,
+    "scored": 512,
+    "sides": [
+      {
+        "hits_q0_pick": [
+          16,
+          16
+        ],
+        "first_wall_ns": null,
+        "ratios_10ms": [
+          1.0,
+          1.0
+        ],
+        "histories_with_both_after_first": 8
+      },
+      {
+        "hits_q0_pick": [
+          16,
+          16
+        ],
+        "first_wall_ns": null,
+        "ratios_10ms": [
+          1.0,
+          1.0
+        ],
+        "histories_with_both_after_first": 8
+      }
+    ]
+  }
+}

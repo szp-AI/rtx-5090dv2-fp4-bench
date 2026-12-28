@@ -1,0 +1,150 @@
+{
+  "synthetic": true,
+  "device_run": false,
+  "qualification": null,
+  "cases": [
+    {
+      "lag": 0,
+      "delay_ms": 0,
+      "selected": "xh16O1",
+      "relative": {
+        "wall_ns": [
+          false,
+          false
+        ],
+        "event_ns": [
+          false,
+          false
+        ]
+      },
+      "signal": false
+    },
+    {
+      "lag": 1,
+      "delay_ms": 10,
+      "selected": "xh16O1",
+      "relative": {
+        "wall_ns": [
+          false,
+          false
+        ],
+        "event_ns": [
+          false,
+          false
+        ]
+      },
+      "signal": false
+    },
+    {
+      "lag": 2,
+      "delay_ms": 10,
+      "selected": "xh16O1",
+      "relative": {
+        "wall_ns": [
+          false,
+          false
+        ],
+        "event_ns": [
+          false,
+          false
+        ]
+      },
+      "signal": false
+    },
+    {
+      "lag": 3,
+      "delay_ms": 8,
+      "selected": "xh16O3",
+      "relative": {
+        "wall_ns": [
+          true,
+          false
+        ],
+        "event_ns": [
+          true,
+          false
+        ]
+      },
+      "signal": true,
+      "equal_weight_ratio": {
+        "wall_ns": [
+          1.0,
+          1.0
+        ],
+        "event_ns": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "lag": 3,
+      "delay_ms": 9,
+      "selected": "xh16O3",
+      "relative": {
+        "wall_ns": [
+          true,
+          false
+        ],
+        "event_ns": [
+          true,
+          false
+        ]
+      },
+      "signal": true,
+      "equal_weight_ratio": {
+        "wall_ns": [
+          1.0,
+          1.0
+        ],
+        "event_ns": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "lag": 3,
+      "delay_ms": 10,
+      "selected": "xh16O3",
+      "relative": {
+        "wall_ns": [
+          true,
+          true
+        ],
+        "event_ns": [
+          true,
+          true
+        ]
+      },
+      "signal": true,
+      "equal_weight_ratio": {
+        "wall_ns": [
+          1.0,
+          1.0
+        ],
+        "event_ns": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "lag": 4,
+      "delay_ms": 10,
+      "selected": "xh32O1",
+      "relative": {
+        "wall_ns": [
+          false,
+          false
+        ],
+        "event_ns": [
+          false,
+          false
+        ]
+      },
+      "signal": false
+    }
+  ],
+  "node_rejections": 729
+}
