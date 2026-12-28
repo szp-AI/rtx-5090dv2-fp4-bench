@@ -1,0 +1,67 @@
+{
+  "device_run": false,
+  "qualification": null,
+  "arms": {
+    "q0": {
+      "image": "65bf366cb274aedc80b4b7b8f6f62bcff6f2bbea27cff1831dff7c6a8e651f30",
+      "grid": 510,
+      "nt": 128,
+      "reg": 134,
+      "expected": 3
+    },
+    "R4": {
+      "image": "cc9d8b616fcc8c050c2412610c27360d5048e08398f1904d3101262f41853035",
+      "grid": 340,
+      "nt": 128,
+      "reg": 214,
+      "expected": 2
+    },
+    "W4": {
+      "image": "7c03a7ef1ff6f70ef8ded49058d4645f813e6f3dc15bd9f7cad55245e227ab11",
+      "grid": 340,
+      "nt": 128,
+      "reg": 214,
+      "expected": 2
+    },
+    "R2": {
+      "image": "cc9d8b616fcc8c050c2412610c27360d5048e08398f1904d3101262f41853035",
+      "grid": 680,
+      "nt": 64,
+      "reg": 214,
+      "expected": 4
+    },
+    "W2": {
+      "image": "7c03a7ef1ff6f70ef8ded49058d4645f813e6f3dc15bd9f7cad55245e227ab11",
+      "grid": 680,
+      "nt": 64,
+      "reg": 214,
+      "expected": 4
+    },
+    "R8": {
+      "image": "cc9d8b616fcc8c050c2412610c27360d5048e08398f1904d3101262f41853035",
+      "grid": 170,
+      "nt": 256,
+      "reg": 214,
+      "expected": 1
+    },
+    "W8": {
+      "image": "7c03a7ef1ff6f70ef8ded49058d4645f813e6f3dc15bd9f7cad55245e227ab11",
+      "grid": 170,
+      "nt": 256,
+      "reg": 214,
+      "expected": 1
+    }
+  },
+  "oracle": "1ab3e9df1fef90f9db8d6521b7bdf9365a4001c04ed977952f5398312fa163b8",
+  "plan_sha256": "e32702626a4cdea2e04d0142f55e63efa26220e30bf9eb763701bebdf4f7f947",
+  "planned_launches": 1454,
+  "planned_words": 6074695680,
+  "counts": {
+    "layout": 7,
+    "warm": 7,
+    "prime": 96,
+    "lead": 672,
+    "score": 672
+  },
+  "scored_per_arm_per_direction_main": 42
+}

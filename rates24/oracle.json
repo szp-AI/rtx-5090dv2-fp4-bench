@@ -1,0 +1,122 @@
+{
+  "device_result": null,
+  "device_run": false,
+  "fragments_per_warp": 24,
+  "full_logical_ops": 70093866270720,
+  "mixed_words_per_route": 8355840,
+  "probes": [
+    {
+      "golden": "1a6599871e82fc4ff9e3e88c8b3728f44d3d55de7c0ed8ab5b7fb0e3db7e94fd",
+      "index": 0,
+      "meta": "3113177e12b07b34d29f2c5358eb483dca4dd433d0010f6b03caee5867ee77dc",
+      "raw": "672eec23207af1496111fd2bb145246415b71f7a41fec049c8fa8a0d223839d0",
+      "rounds": 1,
+      "words": 4177920,
+      "wrong_scale_words_by_target_source": [
+        [
+          0,
+          581340,
+          577239
+        ],
+        [
+          581356,
+          0,
+          577254
+        ],
+        [
+          577255,
+          577265,
+          0
+        ]
+      ]
+    },
+    {
+      "golden": "ec8f80f2657c204d84b2e303c342ce190a444594917168a62cf79054030a446a",
+      "index": 1,
+      "meta": "b1d550cb2a7decdbcf3a688ae2d215bf5faba3a10bad5458eb763227431b994b",
+      "raw": "6a27a0e80e3db67f8c59cdb9e40271a80af1e2d99038ed202cf2cb414b50a05e",
+      "rounds": 32768,
+      "words": 4177920,
+      "wrong_scale_words_by_target_source": [
+        [
+          0,
+          896519,
+          896647
+        ],
+        [
+          896389,
+          0,
+          904485
+        ],
+        [
+          896807,
+          904706,
+          0
+        ]
+      ]
+    }
+  ],
+  "r61": [
+    {
+      "index": 0,
+      "output": "91242fc6ee85df89e08499e7171824a938ae79ee0b96d62d72405f08e117c403",
+      "rounds": 1,
+      "words": 4177920
+    },
+    {
+      "index": 1,
+      "output": "5dfa205dba01efabb6dbf9224d48a264ae6e49f3cef97e4c42cb39dc6bbcdf44",
+      "rounds": 32768,
+      "words": 4177920
+    },
+    {
+      "index": 2,
+      "output": "58fcd447124d2d7d4221d7c9cfacfafab3dd6f8fb28187b564a5d947468016b3",
+      "rounds": 32768,
+      "words": 4177920
+    },
+    {
+      "index": 3,
+      "output": "b3fbfe5d146e51905740b2edb3d0f85b3cf8a8ee6ae259cc25a4d509fa4ddb1d",
+      "rounds": 32768,
+      "words": 4177920
+    },
+    {
+      "index": 4,
+      "output": "1af15a606c473c58e1485bec731a16811959584513aab905396cf2d87e519974",
+      "rounds": 32768,
+      "words": 4177920
+    },
+    {
+      "index": 5,
+      "output": "b037a6c163f8fb2918a15cceaec5a69eeaa60c53679840785111fdb9b2806910",
+      "rounds": 32768,
+      "words": 4177920
+    },
+    {
+      "index": 6,
+      "output": "a3b2e0471c94e18de858459028000f3190791956c0b0d53064b3b25f26e6e6c6",
+      "rounds": 32768,
+      "words": 4177920
+    },
+    {
+      "index": 7,
+      "output": "5f2a213b4d74435adb68362feaac76df7635b3af56029dcd7dd03c86928215b6",
+      "rounds": 32768,
+      "words": 4177920
+    },
+    {
+      "index": 8,
+      "output": "edee4a577a11da4e6b9dfd49e5fdb4a131cf6bf565875cc2cb8d579dc727ed55",
+      "rounds": 32768,
+      "words": 4177920
+    }
+  ],
+  "r61_words_per_route": 37601280,
+  "routes": [
+    "split",
+    "even"
+  ],
+  "warps": 1360,
+  "words_per_launch": 4177920
+}
