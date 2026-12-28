@@ -58,4 +58,17 @@ if __name__=='__main__':
         need(protocol.sha(raw)==row['lock']['plan'],'plan checksum')
     fixtures=protocol.read(base/'fp4_inputs.json')
     need(len({r['output_sha256'] for q in fixtures.values() for r in q['samples']})==36,'separate input sets')
+    import contiguous,prl_power_pair as power
+    cpu=contiguous.check(protocol.read(base/'cpu_transport.json'))
+    need(cpu['shots']==86080 and cpu['words']==359635353600 and cpu['whole_tops'] is None and
+         cpu['gate'] is None and cpu['mode']=='host','host-only')
+    pairs,_=power.validate(protocol.read(base/'power_history.json'))
+    need([pairs[-1][s]['receipts'] for s in ('high','low')]==[2303,2207],'receipt counts')
+    probes=protocol.read(base/'warp_compile.json')
+    need(len(probes)==8,'probe count')
+    for key in ('q0','p2x4w8u32r','p4x2w8u32r','c4x64'):
+        need(probes[key]['image']==plan['arms'][key]['image'],'marker control')
+        for v in (probes[key],probes[key+'_m']):
+            need(v['stores']==v['loads']==v['stack']==0 and v['warps']*v['nt']>0 and
+                 sum(z['mma'] for z in v['loops'])==sum(z['mma'] for z in probes[key]['loops']),'marker machine code')
     print(json.dumps(verify(),indent=2))
