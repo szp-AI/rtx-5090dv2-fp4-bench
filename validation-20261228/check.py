@@ -1,0 +1,47 @@
+"""Offline reconstruction of public aggregates, compile choices and target arithmetic."""
+from pathlib import Path
+import hashlib,json,sys
+base=Path(__file__).resolve().parent
+sys.path.insert(0,str(base))
+import snapshot,k780_compile as k
+from snapshot import need
+def verify():
+    q=json.loads((base/'snapshot.json').read_bytes())
+    snapshot.verify(q)
+    d=json.loads((base/'k780_build.json').read_bytes())
+    arms=d['arms'];variants=k.spec()
+    need(set(arms)=={name+suffix for name in variants for suffix in ('','_check')},'images')
+    found={};unique=[]
+    for name,v in variants.items():
+        for suffix in ('','_check'):
+            label=name+suffix;m=arms[label]
+            need((tuple(m['args']) if m['args'] else None)==v,'knob')
+            need(m['registers']==255 and m['smem']==96272 and m['sites']['IMMA']==480,'code geometry')
+            origin=found.setdefault(m['text_sha256'],label)
+            need(m['same_code_as']==origin,'duplicate')
+            if not suffix and label==origin and not (m['stores'] or m['loads'] or m['stack']):unique.append(name)
+    need(len(unique)==9 and unique==d['eligible'] and 'fold28' in unique and arms['u6']['same_code_as']=='old','eligible')
+    need(arms['old']['text_sha256']=='3550cc679c4593494ca364e3ca521a699ed75d4f25b1344a0dbfb649432b5763','R39')
+    unit=2097152*2**32
+    req=400*10**12*86400
+    shares=(req+unit-1)//unit
+    L=510*128*64*32768*2*128*2
+    launches=(3352*10**12*1800+L-1)//L
+    need((shares-1)*unit<req<=shares*unit and shares==3837,'share arithmetic')
+    need(L==70093866270720 and launches==86079,'work arithmetic')
+    return dict(measurements={k:q[k]['limit400'] for k in ('dv2','std')},
+        eligible=unique,minimum_local_receipts=shares,sparse_logical_ops_per_launch=L,
+        launches_at_exactly_1800s=launches)
+def manifest():
+    f=base/'SHA256SUMS'
+    entries={}
+    for line in f.read_text('ascii').splitlines():
+        dig,name=line.split('  ',1);p=(base/name).resolve()
+        need(base in p.parents and not (base/name).is_symlink() and name not in entries,'path')
+        need(hashlib.sha256(p.read_bytes()).hexdigest()==dig,'changed '+name)
+        entries[name]=dig
+    need(all(n in entries for n in ['k780_compile.py','check.py','market.py','snapshot.py','snapshot.json','k780_build.json','README.md']),'manifest')
+    return len(entries)
+if __name__=='__main__':
+    print('Verified files',manifest())
+    print(json.dumps(verify(),indent=2))
