@@ -1,0 +1,199 @@
+{
+  "device_run": false,
+  "qualification": null,
+  "plan_sha256": "747add88175c89ffe3676819c59d5cc8fa574dd124c862e2125b6691c0b0141b",
+  "original": {
+    "layers": [
+      {
+        "index": 3,
+        "side": 0,
+        "pair": 0,
+        "delays": [
+          0,
+          18
+        ],
+        "matched": 4,
+        "joint": 20
+      },
+      {
+        "index": 3,
+        "side": 0,
+        "pair": 1,
+        "delays": [
+          0,
+          0
+        ],
+        "matched": 8,
+        "joint": 12
+      },
+      {
+        "index": 3,
+        "side": 1,
+        "pair": 0,
+        "delays": [
+          0,
+          20
+        ],
+        "matched": 8,
+        "joint": 12
+      },
+      {
+        "index": 3,
+        "side": 1,
+        "pair": 1,
+        "delays": [
+          0,
+          0
+        ],
+        "matched": 9,
+        "joint": 10
+      },
+      {
+        "index": 4,
+        "side": 0,
+        "pair": 0,
+        "delays": [
+          0,
+          20
+        ],
+        "matched": 7,
+        "joint": 12
+      },
+      {
+        "index": 4,
+        "side": 0,
+        "pair": 1,
+        "delays": [
+          0,
+          0
+        ],
+        "matched": 8,
+        "joint": 12
+      },
+      {
+        "index": 4,
+        "side": 1,
+        "pair": 0,
+        "delays": [
+          0,
+          22
+        ],
+        "matched": 8,
+        "joint": 12
+      },
+      {
+        "index": 4,
+        "side": 1,
+        "pair": 1,
+        "delays": [
+          0,
+          0
+        ],
+        "matched": 4,
+        "joint": 20
+      }
+    ],
+    "minimum": 4,
+    "weight_sum": 46911,
+    "tests": 960,
+    "under_32": 121,
+    "longest_run": 12
+  },
+  "alternate": {
+    "layers": [
+      {
+        "index": 3,
+        "side": 0,
+        "pair": 0,
+        "delays": [
+          18,
+          18
+        ],
+        "matched": 57,
+        "joint": 56
+      },
+      {
+        "index": 3,
+        "side": 0,
+        "pair": 1,
+        "delays": [
+          0,
+          0
+        ],
+        "matched": 57,
+        "joint": 55
+      },
+      {
+        "index": 3,
+        "side": 1,
+        "pair": 0,
+        "delays": [
+          17,
+          17
+        ],
+        "matched": 57,
+        "joint": 55
+      },
+      {
+        "index": 3,
+        "side": 1,
+        "pair": 1,
+        "delays": [
+          0,
+          0
+        ],
+        "matched": 57,
+        "joint": 59
+      },
+      {
+        "index": 4,
+        "side": 0,
+        "pair": 0,
+        "delays": [
+          18,
+          18
+        ],
+        "matched": 61,
+        "joint": 56
+      },
+      {
+        "index": 4,
+        "side": 0,
+        "pair": 1,
+        "delays": [
+          0,
+          0
+        ],
+        "matched": 58,
+        "joint": 59
+      },
+      {
+        "index": 4,
+        "side": 1,
+        "pair": 0,
+        "delays": [
+          18,
+          18
+        ],
+        "matched": 58,
+        "joint": 57
+      },
+      {
+        "index": 4,
+        "side": 1,
+        "pair": 1,
+        "delays": [
+          0,
+          0
+        ],
+        "matched": 59,
+        "joint": 56
+      }
+    ],
+    "minimum": 27,
+    "weight_sum": 46118,
+    "tests": 960,
+    "under_32": 100,
+    "longest_run": 6
+  }
+}
