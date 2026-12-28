@@ -28,7 +28,10 @@ def fixtures(release,reference,path):
     if old:need(old==out,'fixture identity')
     else:save(path,out,False)
     print('Independent fixture words',len(seen)*WORDS,flush=True)
-def checks(phase,pick=None):
+from crossed import inputs as crossover_inputs
+def checks(phase,pick=None,shift=0):
+    ids=crossover_inputs('fp4',shift)
+    need(phase!='screen' or shift==0,'fixed screen')
     if phase=='screen':
         tags=reg.pool()
         for k in tags:yield ('layout',0,-1,k,1)
@@ -42,7 +45,7 @@ def checks(phase,pick=None):
         need(phase in STAGES[1:] and pick in RULES['arms'] and pick!='q0','stage')
         for k in ('q0',pick):yield ('layout',0,-1,k,1)
         for k in (pick,'q0'):yield ('warmup',1,-1,k,1)
-        for v in matched.schedule('q0',pick,list(range(1,9))):
+        for v in matched.schedule('q0',pick,ids):
             yield ('paired',v['index'],v['side'],v['arm'],4)
 def attach(records,schedule):
     rows=[]
@@ -50,9 +53,11 @@ def attach(records,schedule):
         need((r['tag'],r['side'],r['index'])==(s['arm'],s['side'],s['index']),'assignment')
         rows.append(dict(**s,count=r['count'],wall_ns=r['wall_ns'],event_ns=r['event_ns']))
     return rows
-def result(d,phase,pick=None):
+def result(d,phase,pick=None,shift=0):
+    ids=crossover_inputs('fp4',shift)
+    need(type(d.get('shift',0)) is int and d.get('shift',0)==shift,'rotation')
     need(d['phase']==phase and d['complete'] is True and d['pick']==pick and d['input_sha256']==sha(encode(read(root/'fp4_inputs.json')[phase])),'scope')
-    plan=list(checks(phase,pick));rows=d['rows']
+    plan=list(checks(phase,pick,shift));rows=d['rows']
     keys=sorted({v[3] for v in plan})
     need(d['arms']=={k:RULES['arms'][k] for k in keys} and sorted(d['device_capacity'])==keys,'arms')
     for k in keys:
@@ -90,7 +95,7 @@ def result(d,phase,pick=None):
                   scale=next(k for k in rank if cases[k]['plan']['scale']!='e8x4'))
         out.update(rank=rank,screen=values,picks=picks)
     else:
-        args=('q0',pick,list(range(1,9)))
+        args=('q0',pick,ids)
         out.update(paired=matched.contrast(attach(groups,matched.schedule(*args)),*args))
     return out
 def nominate(scores):
@@ -107,11 +112,12 @@ def legacy(folder):
     first=read(a);second=read(b);primary=review.frozen()
     balance.validate(primary,first,sha(a.read_bytes()),balance.frozen(primary),second)
     return dict(pick=first['winner'],measured=sha(a.read_bytes()),paired=sha(b.read_bytes()))
-def stage(plan,bins,data,quiet,eng,phase,pick,where):
+def stage(plan,bins,data,quiet,eng,phase,pick,where,shift=0):
     import device,observer
-    keys=sorted({z[3] for z in checks(phase,pick)})
+    keys=sorted({z[3] for z in checks(phase,pick,shift)})
     d=dict(rows=[],arms={k:RULES['arms'][k] for k in keys},phase=phase,pick=pick,complete=False,
            input_sha256=sha(encode(plan['inputs'])))
+    if shift:d['shift']=shift
     try:
         with ExitStack() as stacks:
             watch=observer.Monitor(stacks,d,quiet,eng);watch.ready()
@@ -119,13 +125,13 @@ def stage(plan,bins,data,quiet,eng,phase,pick,where):
                 with ExitStack() as es:
                     job=device.Work(es,watch,d,d['arms'],bins,data)
                     try:
-                        for row in checks(phase,pick):d['rows'].append(job.run(*row))
+                        for row in checks(phase,pick,shift):d['rows'].append(job.run(*row))
                     finally:
                         watch.guard(True);d['final_check']=True
             finally:
                 watch.guard(True);d['after_release']=True;d['end_ns']=clock()-watch.t0
             d['complete']=True
-            score=result(d,phase,pick)
+            score=result(d,phase,pick,shift)
     except BaseException as err:
         d['complete']=False;d['exception_type']=type(err).__name__
         raise
