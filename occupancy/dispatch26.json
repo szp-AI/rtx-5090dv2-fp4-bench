@@ -1,0 +1,51 @@
+{
+  "device_run": false,
+  "qualification": null,
+  "model": "CPU substitute",
+  "input_arm_pairs_per_scheme": 63,
+  "words_per_scheme": 263208960,
+  "bytes_per_DtoH": 16744448,
+  "byte_69_hex_r61": [
+    1702,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "byte_69_hex_mixed": [
+    1702,
+    0
+  ],
+  "repeated_input_cases": [
+    "R61_3",
+    "mixed_0",
+    "mixed_1"
+  ],
+  "skipped_byte_is_0x69": [
+    false,
+    true,
+    false
+  ],
+  "changed_input_original_no_copy": "FP32 result",
+  "second_copy": [
+    "no_copy",
+    "guards_only",
+    "one_byte"
+  ],
+  "status_each_case": {
+    "original": [
+      "accepted",
+      "accepted",
+      "accepted"
+    ],
+    "invert": [
+      "boundary",
+      "FP32 result",
+      "FP32 result"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "device_run": false,
+  "qualification": null,
+  "domain": {
+    "wire_bytes": 26,
+    "result_bytes": 102,
+    "safe_fills": 140,
+    "selected": 165,
+    "additional_bytes_written_per_shot": 29263800,
+    "bytes_at_exactly_86080_shots": 2519027904000
+  },
+  "native": {
+    "model": "offline CPU decoder and Slot checks",
+    "ring": 6,
+    "distinct_ids": [
+      0,
+      6
+    ],
+    "outcomes": {
+      "guards": {
+        "complete": "accepted",
+        "echo_all": "input/output boundary",
+        "echo_prefix": "input/output boundary",
+        "echo_suffix": "input/output boundary",
+        "echo_one_equal_byte": "accepted",
+        "output_all": "input/output boundary",
+        "output_prefix": "input/output boundary",
+        "output_suffix": "input/output boundary",
+        "output_one_equal_byte": "accepted"
+      },
+      "full": {
+        "complete": "accepted",
+        "echo_all": "input/output boundary",
+        "echo_prefix": "input/output boundary",
+        "echo_suffix": "input/output boundary",
+        "echo_one_equal_byte": "GPU input readback",
+        "output_all": "input/output boundary",
+        "output_prefix": "input/output boundary",
+        "output_suffix": "input/output boundary",
+        "output_one_equal_byte": "compare"
+      }
+    }
+  }
+}
