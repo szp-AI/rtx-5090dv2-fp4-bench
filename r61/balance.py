@@ -111,6 +111,35 @@ def analyze(rows):
     return dict(timers=results,signal=any(t['signal'] for t in tests),all_directions=all(t['signal'] for t in tests),
         target_all=all(t['at_target'] for t in tests),qualification=False,words=sum(r['words'] for r in rows),
         scored_launches=sum(r['count'] for r in part),launches=sum(r['count'] for r in rows))
+def lag_table(rows):
+    """Match actual implementations within input and direction after identical histories.
+    Include preceding primers and the earlier direction. Do not connect different inputs.
+    """
+    out=[]
+    for depth in range(1,6):
+        by_side=[]
+        for s in (0,1):
+            cells={};frequencies=Counter()
+            for j,r in enumerate(rows):
+                if r['phase']!='paired' or r['side']!=s:continue
+                # '-' means a position before the first batch on this input.
+                seq=''.join(str(kind(v['label'])) if v['index']==r['index'] else '-'
+                            for v in rows[max(0,j-depth):j]).rjust(depth,'-')
+                arm=kind(r['label'])
+                frequencies[seq+str(arm)]+=1
+                a=cells.setdefault((r['index'],seq),[None,None])
+                need(a[arm] is None and r['count']==4,'duplicate matched arm')
+                a[arm]=r
+            overlap=[v for v in cells.values() if all(v)]
+            total={}
+            for t in p.TIMERS:
+                ns=[sum(v[k][t] for v in overlap) for k in (0,1)]
+                total[t]=dict(ns=ns,ratio=ns[0]/ns[1] if overlap else None)
+            by_side.append(dict(side=s,patterns=dict(frequencies),cells=len(cells),pairs=len(overlap),
+                 batches_outside_pairs=32-2*len(overlap),timers=total))
+        need(tuple(v['pairs'] for v in by_side)==[(16,16),(0,8),(0,4),(0,4),(0,0)][depth-1],'support')
+        out.append(dict(depth=depth,sides=by_side))
+    return out
 def validate(primary,primary_record,screen_hash,proof,doc):
     old=review.validate(primary,primary_record)
     pick=old['result']['selected']
@@ -133,7 +162,7 @@ def validate(primary,primary_record,screen_hash,proof,doc):
     v=analyze(rows)
     need(doc['summary']==v and v['scored_launches']==256 and v['launches']==322 and v['words']==p.WORDS*322,'counts')
     return dict(pick=pick,summary=v,coverage=review.meter(doc,rows,first=2,required=('paired',)),
-                primary_signal=old['result']['heldout_signal'],diagnostic_only=True)
+                history=lag_table(rows),primary_signal=old['result']['heldout_signal'],diagnostic_only=True)
 def verify_files(first,second):
     plan=review.frozen();extra=frozen(plan)
     raw=first.read_bytes()

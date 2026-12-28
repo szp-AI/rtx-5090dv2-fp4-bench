@@ -43,6 +43,71 @@ def build(mode=0):
     mock.inject_retry(doc)
     doc['end_ns']=stop+200_000_000
     return primary,first,link,proof,doc
+def history_controls():
+    # Synthetic delayed cost. Preserve all labels and exact order, including primers.
+    rows=copy.deepcopy(build()[-1]['rows'])
+    for i,r in enumerate(rows):
+        delayed=i>=2 and rows[i-2]['index']==r['index'] and b.kind(rows[i-2]['label'])
+        r['wall_ns']=r['event_ns']=(124+9*int(delayed))*10**6
+    z=b.analyze(rows)
+    need(z['signal'] and z['all_directions'],'second predecessor control')
+    for side,v in enumerate(z['timers']['wall_ns'][:2]):
+        need(v['all']['ns']==[2092000000,[1984000000,2020000000][side]]
+             and v['q0_ratio']==v['pick_ratio']==1,'delayed effect')
+    lag=b.lag_table(rows)
+    for timer in ['wall_ns','event_ns']:
+        for v in lag[1:]:
+            for m in v['sides']:
+                need(m['timers'][timer]['ratio']==(1 if m['pairs'] else None),'history matching')
+    # Offline design check only. At least eight scored positions are necessary.
+    # A cyclic sequence preceded by its last two symbols attains this lower bound.
+    triples={format(i,'03b') for i in range(8)}
+    def patterns(s):
+        seq=s[-2:]+s
+        return [seq[i:i+3] for i in range(len(s))]
+    cycles=[bits for bits in map(lambda i:format(i,'08b'),range(256)) if set(patterns(bits))==triples]
+    need(len(cycles)==16 and cycles[0]=='00010111','cycle enumeration')
+    for cycle in cycles:
+        for backwards in [False,True]:
+            by_position=[set() for _ in range(8)]
+            for turn in range(8):
+                seq=cycle[turn:]+cycle[:turn]
+                obs=patterns(seq[::-1] if backwards else seq)
+                need(set(obs)==triples,'all histories')
+                for j,t in enumerate(obs):by_position[j].add(t)
+                # Equal cost for both implementations for every two-batch history.
+                for prefix in ['00','01','10','11']:
+                    need([sum(1 for t in obs if t==prefix+k) for k in '01']==[1,1],'strata')
+            need(all(v==triples for v in by_position),'rotations')
+    return dict(mock_ns=[s['all']['ns'] for s in z['timers']['wall_ns'][:2]],
+         matched_by_direction=[[m['pairs'] for m in v['sides']] for v in lag],offline_cycles=len(cycles))
+def check_meter():
+    args=build()
+    rejected=0
+    for d,first,require in [(args[1],20,('screen','holdout')),(args[-1],2,('paired',))]:
+        def meter():
+            return review.meter(d,d['rows'],first=first,required=require)
+        x=d['samples'][14]
+        x['W']=456.25
+        ref=meter()
+        need(ref['peak_software']==456.25 and ref['above_threshold']==2,'ordinary peak')
+        for z in (x,d['rechecks'][0][3],d['rechecks'][0][4]):
+            for k in list(z):
+                old=z.pop(k)
+                rejected+=mock.invalid(meter)
+                for wrong in [None,'0',False,-1]:
+                    z[k]=wrong
+                    rejected+=mock.invalid(meter)
+                z[k]=old
+            for k,value in [('unexpected',0),('C',62.5),('util',1.5),('clock',100000),('flags',2**53),
+                      ('new_mixed',.1),('W',2000),('flags',64),('compute',.5),('external',36)]:
+                saved=dict(z)
+                z[k]=value
+                rejected+=mock.invalid(meter)
+                z.clear();z.update(saved)
+        need(meter()==ref,'meter fixture restoration')
+    need(rejected==500,'sensor cases')
+    return rejected
 def main():
     n=0
     for mode in range(4):
@@ -79,5 +144,11 @@ def main():
     for pick in args[0]['arms']:
         if pick!='q0':
             need(all(q['ratio']>1.02244 for q in b.old_control(args[0],pick)),'old example')
-    print(json.dumps(dict(device_run=False,order_controls=4,rejected=n,first_order_balanced=True)))
-if __name__=='__main__':main()
+    print(json.dumps(dict(device_run=False,order_controls=4,rejected=n,meter_rejections=check_meter(),first_order_balanced=True,history=history_controls())))
+if __name__=='__main__':
+    if sys.argv[1:]==['--meter-cases']:
+        a=build()
+        print(json.dumps(dict(synthetic=True,cases=[a[1],a[-1]]),allow_nan=False))
+    else:
+        need(len(sys.argv)==1,'arguments')
+        main()

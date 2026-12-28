@@ -62,6 +62,8 @@ def positions(rows,pick):
                     above_both=z>max(q,dup),relative_line=z>q*p.Fraction(25561,25000))
             groups[str(side)+'-'+str(t+1)]=record
     return groups
+def exact_fields(x,keys):
+    need(all(type(x[k]) is int and 0<=x[k]<2**53 for k in keys) and x['clock']<100000,'integer sensor fields')
 def retries(samples,records):
     need([v[0] for v in records]==[i for i,z in enumerate(samples) if z['retry_bad']],'recheck index')
     readouts=list(samples)
@@ -74,7 +76,7 @@ def retries(samples,records):
         loads='compute external new_mixed'.split()
         for v in (initial,final):
             need(set(v)==set(common+spans+loads) and all(type(x) in (float,int) and math.isfinite(x) and x>=0 for x in v.values()),'recheck fields')
-            need(all(type(v[k]) is int for k in spans+['C','util','clock','flags','new_mixed']),'recheck types')
+            exact_fields(v,spans+['C','util','clock','flags','new_mixed'])
             verify_sample(v)
             need(v['compute']<=v['external'] and v['W']<2000 and v['util']<=100 and
                  v['census0_ns']<=v['census1_ns']<=v['power0_ns']<=v['power1_ns'],'recheck order')
@@ -87,6 +89,7 @@ def retries(samples,records):
 def meter(d,rows,first=20,required=('screen','holdout')):
     m=d['samples']
     need(len(m)>=15 and d['final_check'] is d['after_release'] is d['seen'] is True,'monitor coverage')
+    need(type(d['end_ns']) is int,'monitor end')
     need(m[0]['delta_mJ']==0 and m[0]['start_ns']>0 and m[-1]['sample_ns']<d['end_ns']<120*10**9,'monitor span')
     need(m[12]['sample_ns']<rows[0]['include_start'] and rows[-1]['checked_ns']<m[-2]['start_ns'],'bracket')
     need(m[11]['start_ns']>=11_900_000_000 and all(
@@ -94,7 +97,7 @@ def meter(d,rows,first=20,required=('screen','holdout')):
     for i,x in enumerate(m):
         need(set(x)==set('W limit enforced C util clock flags start_ns e0_ns e1_ns sample_ns delta_mJ external compute new_mixed retry_bad'.split()),'sensor columns')
         need(all(type(v) in (float,int) and math.isfinite(v) and v>=0 for v in x.values()),'sensor range')
-        need(all(type(x[k]) is int for k in 'C util clock flags start_ns e0_ns e1_ns sample_ns delta_mJ new_mixed retry_bad'.split()),'sensor types')
+        exact_fields(x,'C util clock flags start_ns e0_ns e1_ns sample_ns delta_mJ new_mixed retry_bad'.split())
         verify_sample(x)
         need(x['start_ns']<=x['e0_ns']<=x['e1_ns']<=x['sample_ns'] and
              0<=x['util']<=100 and 0<=x['W']<2000 and x['C']>=0 and 0<=x['compute']<=x['external'],'fields')

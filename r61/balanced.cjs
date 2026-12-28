@@ -90,10 +90,75 @@ function verify(primary,link,secondary){
   assert.equal(z.signal,clockTests.some(w=>w.signal));assert.equal(z.all_directions,clockTests.every(w=>w.signal));
   assert.equal(z.target_all,clockTests.every(w=>w.at_target));
   const {active,monitor}=auditMeter(d,['paired']);
-  return {selected:d.pick,signal:z.signal,all_directions:z.all_directions,qualified:false,active,monitor}
+  return {selected:d.pick,signal:z.signal,all_directions:z.all_directions,qualified:false,active,monitor,history:lagTable(d.rows)}
+}
+function lagTable(rows){
+  const all=[];
+  for(let depth=1;depth<=5;depth++){
+    const sides=[];
+    for(const side of [0,1]){
+      const groups=new Map(),patterns={};
+      const recent=new Map();
+      for(const r of rows){
+        const tag=Number(cand(r.label));
+        const past=recent.get(r.index)??'-'.repeat(depth);
+        recent.set(r.index,(past+tag).slice(-depth));
+        if(r.phase!=='paired'||r.side!==side)continue;
+        const name=past+tag;
+        patterns[name]=(patterns[name]??0)+1;
+        const key=r.index+':'+past;
+        if(!groups.has(key))groups.set(key,new Map());
+        const g=groups.get(key);
+        assert(!g.has(tag));g.set(tag,r);
+      }
+      const pairs=[...groups.values()].filter(g=>g.size===2);
+      const timers={};
+      for(const timer of ['wall_ns','event_ns']){
+        const ns=[0,1].map(k=>pairs.reduce((a,g)=>a+g.get(k)[timer],0));
+        timers[timer]={ns,ratio:pairs.length?ns[0]/ns[1]:null};
+      }
+      sides.push({side,patterns,cells:groups.size,pairs:pairs.length,
+        batches_outside_pairs:32-2*pairs.length,timers});
+    }
+    assert.deepEqual(sides.map(v=>v.pairs),[[16,16],[0,8],[0,4],[0,4],[0,0]][depth-1]);
+    all.push({depth,sides});
+  }
+  return all
+}
+function checkMeter(){
+  const fixture=JSON.parse(fs.readFileSync(0,'utf8'));
+  assert.equal(fixture.synthetic,true);assert.equal(fixture.cases.length,2);
+  let rejected=0;
+  for(const [i,d] of fixture.cases.entries()){
+    assert.equal(d.checkpoints.length,i?179:215);
+    const measure=()=>auditMeter(d,i?['paired']:['screen','holdout']).monitor;
+    const reject=()=>{assert.throws(measure);rejected++};
+    const x=d.samples[14];
+    x.W=456.25;
+    const ref=measure();
+    assert.equal(ref.peak_software,456.25);assert.equal(ref.above_threshold,2);
+    for(const obj of [x,d.rechecks[0][3],d.rechecks[0][4]]){
+      for(const key of Object.keys(obj)){
+        const saved=obj[key];
+        delete obj[key];reject();
+        for(const bad of [null,'0',false,-1]){obj[key]=bad;reject()}
+        obj[key]=saved;
+      }
+      for(const [key,bad] of [['unexpected',0],['C',62.5],['util',1.5],['clock',100000],['flags',2**53],
+        ['new_mixed',.1],['W',2000],['flags',64],['compute',.5],['external',36]]){
+        const saved={...obj};
+        obj[key]=bad;reject();
+        delete obj[key];Object.assign(obj,saved);
+      }
+    }
+    assert.deepEqual(measure(),ref);
+  }
+  assert.equal(rejected,500);
+  console.log('Synthetic monitor cases rejected:',rejected);
 }
 if(require.main===module){
-  if(process.argv.length===2)console.log('Plan only. 16 primer batches, 64 scored, two layout checks.');
+  if(process.argv.length===3&&process.argv[2]==='--test-meter')checkMeter();
+  else if(process.argv.length===2)console.log('Plan only. 16 primer batches, 64 scored, two layout checks.');
   else{
     assert.equal(process.argv.length,4);
     const a=fs.readFileSync(process.argv[2]),b=fs.readFileSync(process.argv[3]);

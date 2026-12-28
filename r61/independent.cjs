@@ -141,15 +141,37 @@ if(require.main===module){
 }
 module.exports={replay,auditMeter};
 
+// Validate the actual shape before arithmetic, comparisons, bit masks or aggregation.
+// The NVML reader reports integer flags and clock fields and real-valued loads.
+function sampleFields(x,recheck,id){
+  const numeric=['limit','enforced','W','external','compute'];
+  const ints=['C','util','clock','flags','new_mixed',...(recheck?
+    ['census0_ns','census1_ns','power0_ns','power1_ns']:
+    ['start_ns','e0_ns','e1_ns','sample_ns','delta_mJ','retry_bad'])];
+  assert(x!==null&&typeof x==='object'&&!Array.isArray(x));
+  assert.deepEqual(Object.keys(x).sort(),[...numeric,...ints].sort());
+  assert(Object.values(x).every(v=>Number.isFinite(v)&&v>=0));
+  assert(ints.every(k=>Number.isSafeInteger(x[k])));
+  assert(x.clock<100000&&x.W<2000&&x.util<=100&&x.C<63);
+  assert(x.limit===400&&x.enforced===400&&(BigInt(x.flags)&232n)===0n);
+  assert(x.compute<=x.external&&x.external<35&&x.compute<.5);
+  if(id<12)assert(x.C<60&&x.util<25&&x.W<170);
+}
 function auditMeter(d,required){
+  assert(d.final_check===true&&d.after_release===true&&d.seen===true);
+  assert([d.samples,d.rows,d.checkpoints,d.rechecks].every(Array.isArray));
+  assert(Number.isSafeInteger(d.end_ns)&&d.end_ns>0&&d.end_ns<120000000000);
   const m=d.samples;
+  for(const [i,x] of m.entries())sampleFields(x,false,i);
+  assert(m[0].start_ns>0&&m[0].delta_mJ===0);
+  for(const r of d.rows){
+    for(const k of ['include_start','begin_ns','end_ns','checked_ns','wall_ns','event_ns'])
+      assert(Number.isSafeInteger(r[k])&&r[k]>=0);
+    assert(r.wall_ns>0&&r.event_ns>0);
+  }
   assert(m.length>=15&&m[12].sample_ns<d.rows[0].include_start);
   assert(m.at(-2).start_ns>d.rows.at(-1).checked_ns&&d.end_ns>m.at(-1).sample_ns);
   for(const [i,s] of m.entries()){
-    assert(Number.isSafeInteger(s.retry_bad)&&s.retry_bad>=0);
-    assert.equal(s.limit,400);assert.equal(s.enforced,400);
-    assert(s.external<35&&s.compute<0.5&&s.C<63&&(s.flags&232)===0);
-    if(i<12)assert(s.C<60&&s.util<25&&s.W<170);
     if(i>=4)assert(m.slice(i-4,i+1).some(y=>y.external<15));
     assert(s.start_ns<=s.e0_ns&&s.e0_ns<=s.e1_ns&&s.e1_ns<=s.sample_ns);
     if(i)assert(m[i-1].sample_ns<s.start_ns&&s.delta_mJ>=m[i-1].delta_mJ);
@@ -160,7 +182,7 @@ function auditMeter(d,required){
   const active=Object.fromEntries(d.rows.map(r=>[r.phase,0]));
   let cur=0,prev=0;
   for(const [i,point] of d.checkpoints.entries()){
-    assert.equal(point.length,2);
+    assert(Array.isArray(point)&&point.length===2&&point.every(Number.isSafeInteger));
     const [start,id]=point;
     assert(Number.isSafeInteger(start)&&start>=prev);
     const live=i>=13&&i<d.checkpoints.length-2;
@@ -183,18 +205,13 @@ function auditMeter(d,required){
   const bad=m.flatMap((s,i)=>s.retry_bad?[i]:[]);
   assert.deepEqual(d.rechecks.map(q=>q[0]),bad);
   for(const item of d.rechecks){
-    assert.equal(item.length,5);
+    assert(Array.isArray(item)&&item.length===5);
     const [id,delay,missing,p,q]=item,r=m[id];
     assert([id,delay,missing].every(Number.isSafeInteger));
     assert(id>0&&id<m.length&&missing===r.retry_bad&&delay>=88000000&&delay<350000000);
     for(const a of [p,q]){
-      assert.deepEqual(Object.keys(a).sort(),['W','C','clock','util','flags','limit','enforced','external','compute','new_mixed',
-        'census0_ns','census1_ns','power0_ns','power1_ns'].sort());
-      assert(Object.values(a).every(v=>Number.isFinite(v)&&v>=0));
+      sampleFields(a,true,id);
       assert(a.census0_ns<=a.census1_ns&&a.census1_ns<=a.power0_ns&&a.power0_ns<=a.power1_ns);
-      assert(a.limit===400&&a.enforced===400&&a.external>=a.compute&&a.external<35&&a.compute<.5);
-      assert(a.C<63&&a.W<2000&&a.util<=100&&(a.flags&232)===0);
-      if(id<12)assert(a.C<60&&a.util<25&&a.W<170);
     }
     assert(p.census0_ns===r.start_ns&&q.census0_ns>=p.power1_ns+delay);
     assert(q.census1_ns<=r.e0_ns&&r.e1_ns<=q.power0_ns&&q.power1_ns<=r.sample_ns);
