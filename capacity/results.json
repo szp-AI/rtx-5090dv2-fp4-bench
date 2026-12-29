@@ -1,0 +1,40 @@
+{
+  "synthetic": true,
+  "driver_stub": true,
+  "device_run": false,
+  "qualification": null,
+  "original": {
+    "r61": {
+      "tested": 75,
+      "admitted": 75,
+      "rejected": 0
+    },
+    "r62": {
+      "tested": 96,
+      "admitted": 96,
+      "rejected": 0
+    },
+    "r63": {
+      "tested": 84,
+      "admitted": 84,
+      "rejected": 0
+    }
+  },
+  "revised": {
+    "r61": {
+      "tested": 75,
+      "admitted": 66,
+      "rejected": 9
+    },
+    "r62": {
+      "tested": 96,
+      "admitted": 31,
+      "rejected": 65
+    },
+    "r63": {
+      "tested": 84,
+      "admitted": 15,
+      "rejected": 69
+    }
+  }
+}
