@@ -81,13 +81,20 @@ def reachable_seconds(steps, labels):
 
 
 def check_snapshot_order(v, epoch, w, ended_v, ended_w):
-    """One closed copy bounds every still-open observation of the same process."""
-    if not (ended_v or ended_w):
-        return None
+    """Compare prefixes of the same append-only process, including open copies."""
     a, b = v["last"]+epoch, w["z"]
     u = [(t+epoch, NAMES[k]) for t, k, *_ in v["outcomes"]]
     z = [tuple(e) for e in w["events"]]
     nr, ns = len(v["reports"]), len(w["reports"])
+
+    if not (ended_v or ended_w):
+        # The instant of each read is unknown. At least one read order
+        # must preserve the event stream and the number of visible reports.
+        def earlier(x, y, n, m, stop, later):
+            return (stop <= later and n <= m and x == y[:len(x)] and
+                    (len(x) == len(y) or y[len(x)][0] >= stop))
+        need(earlier(u,z,nr,ns,a,b) or earlier(z,u,ns,nr,b,a), "open snapshot conflict")
+        return min(len(u),len(z))
 
     def prefix(partial, complete, count, full, offset, stamp, end):
         need(stamp <= end and count <= len(full) and partial == complete[:len(partial)],
@@ -148,8 +155,7 @@ def paired(doc, epoch, series, left, right):
         # columns. Match them only over the common part of the event stream.
         if "latency_ms" in w or "reasons" in w:
             times, reasons = iter(w["latency_ms"]), iter(w["reasons"])
-            count = len(x) if common_events is None else common_events
-            for _, k, ms, _ in v["outcomes"][:count]:
+            for _, k, ms, _ in v["outcomes"][:common_events]:
                 if k in ("closed", "error"):
                     need(next(reasons) == ("closed" if k == "closed" else "other"), "error kind")
                 else:

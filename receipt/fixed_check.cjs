@@ -120,7 +120,7 @@ function projection(parts, relative, epoch, left, right) {
   }
   const first = all[0].reports[0][0], end = all[final].reports.at(-1)[0];
   need(first <= left && end >= right, 'incomplete fixed day');
-  return {first, end, selected:all.filter(s => s.start <= right && s.stop > left)};
+  return {first, end, all, selected:all.filter(s => s.start <= right && s.stop > left)};
 }
 function clockCoverage(clock, first, end) {
   need(clock.ticks_per_second === TICKS && nat(clock.span_ticks) &&
@@ -143,7 +143,16 @@ function common(a,b,right) {
          'closed session changed');
   } else {
     need(Math.min(a.stop,b.stop) >= right, 'truncated session');
-    if (a.closed !== b.closed) {
+    if (!a.closed && !b.closed) {
+      // All three order constraints must agree. Ties impose no direction.
+      const signs = new Set([Math.sign(a.stop-b.stop),Math.sign(r.length-s.length),
+                             Math.sign(a.events.length-b.events.length)]);
+      signs.delete(0);
+      const [short,long] = a.events.length<=b.events.length ? [a,b] : [b,a];
+      const next=long.events[short.events.length];
+      need(signs.size<=1 && same(short.events,long.events.slice(0,short.events.length)) &&
+           (!next || next[0]>=short.stop), 'open snapshot conflict');
+    } else {
       const [open, closed] = a.closed ? [b,a] : [a,b];
       need(open.stop <= closed.stop && open.reports.length <= closed.reports.length &&
            same(open.events,closed.events.slice(0,open.events.length)), 'not an open prefix');
@@ -168,7 +177,7 @@ function common(a,b,right) {
   need(same(prefix, b.events.filter(before)), 'event disagreement');
   const {latency_ms, reasons} = b.source;
   if (latency_ms !== undefined || reasons !== undefined) {
-    const commonCount = a.closed || b.closed ? Math.min(a.events.length,b.events.length) : prefix.length;
+    const commonCount = Math.min(a.events.length,b.events.length);
     const commonRows = a.source.outcomes.slice(0,commonCount);
     const time = commonRows.filter(e => names.get(e[1]) !== 'ERROR').map(e => e[2]);
     const why = commonRows.filter(e => names.get(e[1]) === 'ERROR')
@@ -178,6 +187,94 @@ function common(a,b,right) {
   }
   return final;
 }
+// Work in integer 100 ns ticks. Integrate physical time on successive
+// visits to the civil clock, including repeated visits after a backstep.
+const H = BigInt(TICKS);
+function timeline(clock,origin,left,right) {
+  const span = BigInt(clock.span_ticks);
+  const lo = BigInt(left-origin)*H, hi = BigInt(right-origin)*H;
+  let cursor = 0n, elapsed = 0n;
+  const visits = [], jumps = [];
+  function visit(stop) {
+    const x = cursor > lo ? cursor : lo;
+    const y = stop < hi ? stop : hi;
+    if (x < y) elapsed += y-x;
+    const begin = cursor > 0n ? cursor : 0n;
+    const end = stop < span+H ? stop : span+H;
+    if (begin < end) visits.push([begin,end]);
+  }
+  for (const step of clock.steps) {
+    const [from,to] = step.map(BigInt);
+    if (from === to) continue;
+    visit(from);
+    jumps.push(from < to ? [from,to] : [to,from]);
+    cursor = to;
+  }
+  visit(span+H);
+  const projected = hi + (hi-lo) - elapsed;
+  const lower = hi < projected ? hi : projected;
+  const upper = hi > projected ? hi : projected;
+  if (projected <= lo || projected+H > span ||
+      jumps.some(([x,y]) => (x<=lo+H && y>=lo-H) || (x<=upper+H && y>=lower-H)))
+    return null;
+  // Match the latest observation first, retaining the original visit order.
+  function reachable(labels) {
+    let j = visits.length-1;
+    for (const t of [...labels].sort((x,y)=>y-x)) {
+      const start = BigInt(t-origin)*H;
+      while (j>=0 && (start>=visits[j][1] || start+H<=visits[j][0])) j--;
+      if (j<0) return false;
+    }
+    return true;
+  }
+  return {elapsed,reachable,projected,until:Math.max(right,origin+Number(projected/H)+1)};
+}
+
+function sensitivity(a,b,clock,epoch,left,right,lastReport) {
+  const omit = clock_status => ({clock_status,clock_sensitivity:null});
+  const line = timeline(clock,b.first,left,right);
+  if (!line) return omit('boundary_or_coverage');
+  const hi = line.until;
+  if (hi>Math.min(a.end,b.end) || !lastReport || lastReport[0]<hi)
+    return omit('no_padding');
+  const extra = p => p.all.filter(q=>q.start<=hi && q.stop>=left);
+  const x = extra(a), y = extra(b);
+  const labels = new Set();
+  function mark(t) { if (left<=t && t<=hi) labels.add(t); }
+  let low=0, high=0, final=null;
+  try {
+    need(x.length===y.length,'padding processes');
+    for (const [i,p] of x.entries()) {
+      const q=y[i];
+      final=common(p,q,hi);
+      if (!p.closed || !q.closed) need(final && final[0]>=hi,'padding report');
+      mark(p.start);
+      if (p.stop===q.stop) mark(p.stop);
+      for (const job of p.source.jobs) mark(job+epoch);
+      for (let k=0;k<Math.min(p.reports.length,q.reports.length);k++) mark(p.reports[k][0]);
+      let seen=0;
+      for (const [t,kind] of p.events) {
+        mark(t);
+        if (kind!=='accepted') continue;
+        seen++;
+        const tick=BigInt(t-b.first)*H;
+        if (t>=left && tick<=line.projected+H) high++;
+        if (t>left+1 && tick<=line.projected-H && seen<=final[1]) low++;
+      }
+    }
+  } catch (e) {
+    if (e instanceof Rejected) return omit('padding_disagreement');
+    throw e;
+  }
+  if (!final || final[0]<hi) return omit('no_padding');
+  if (!line.reachable(labels)) return omit('unreachable_label');
+  need(low<=high && line.elapsed>0n,'time bounds');
+  const work=line.elapsed*400000000000000n;
+  const minimum=1n+(work-1n)/(H*UNIT);
+  return {clock_status:'conditional',clock_sensitivity:{same_labels_minimum:Number(minimum),
+          elapsed_receipt_range:[low,high],calibrated:false}};
+}
+
 function blank() { return Object.fromEntries(fields.map(k => [k,0])); }
 function audit(doc,epoch,series,clock,left) {
   const right = left+DAY;
@@ -192,10 +289,12 @@ function audit(doc,epoch,series,clock,left) {
   // Slot 0 denotes the elapsed second ending at left+1. A session marks
   // active slots, then each usable trailing display report marks coverage.
   const state = new Uint8Array(DAY);
-  let beforeRestart = 0, sameTick = 0;
+  let beforeRestart = 0, sameTick = 0, lastReport=null, common_reports=0;
   const owners = new Map(), shared = new Set();
   for (const [i,p] of a.selected.entries()) {
     const q = b.selected[i], report = common(p,q,right);
+    lastReport=report;
+    common_reports+=Math.min(p.reports.length,q.reports.length);
     if (!p.closed || !q.closed) need(report && report[0] >= right, 'missing common day endpoint');
     // A restart tail is known only when both snapshots include the
     // final report of a process already closed in at least one projection.
@@ -233,6 +332,8 @@ function audit(doc,epoch,series,clock,left) {
   const rate = n => Number(BigInt(n)*UNIT)/Number(DEN);
   return {seconds:DAY,scope:'fixed_day',...totals,unresolved:totals.accepted-totals.supported,
           unconfirmed_before_restart:beforeRestart, unconfirmed_in_final_report_second:sameTick,
+          sessions:a.selected.length,common_reports,
+          ...sensitivity(a,b,clock,epoch,left,right,lastReport),
           shared_seconds:shared.size,
           local_th:rate(totals.accepted), supported_th:rate(totals.supported),
           nominal_minimum:Number((400n*DEN+UNIT-1n)/UNIT), pool_verified:null,qualified:null,hourly};
@@ -240,7 +341,9 @@ function audit(doc,epoch,series,clock,left) {
 function compare(result,expected) {
   for (const [key,value] of Object.entries(result)) {
     const v = expected[key];
-    if (key === 'hourly') {
+    if (key === 'clock_status' || key === 'clock_sensitivity') {
+      need(same(value,v), 'clock disagreement');
+    } else if (key === 'hourly') {
       need(same(value,v), 'hourly disagreement');
     } else if (key === 'local_th' || key === 'supported_th') {
       need((typeof v === 'number' || v instanceof Number) &&
