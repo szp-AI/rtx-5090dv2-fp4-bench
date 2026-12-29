@@ -16,6 +16,8 @@
 
 容量假设参考 NVIDIA 的 [Blackwell 调优指南](https://docs.nvidia.com/cuda/blackwell-tuning-guide/) 和 [驱动占用率接口](https://docs.nvidia.com/cuda/cuda-driver-api/group__CUDA__OCCUPANCY.html)。不设置共享内存划分偏好，不提高每块的动态内存上限。按字节将同一个数值传给占用率查询和 [cuLaunchKernel](https://docs.nvidia.com/cuda/cuda-driver-api/group__CUDA__EXEC.html)。实机容量不符时直接中止。
 
+[保持最少波数相同的补充设计](ladder.md)在满容量合计 90 KiB 的简化模型下找到三个两波档位，并给出整 KiB 取整后容量不变的反例。只作离线复核，原设备入口仍使用上表三档。
+
 ## 计量
 
 每组先各做一次布局和一次预热。两对比较各自使用 R61 的 3、4 号输入，这些输入已经公开。每个输入、方向、比较组合都执行 00010111 正序或反序的八种循环移位。每组十次启动，先执行环末两项建立前序，再计八次成绩。每个位置与前两项组合中两臂各有一次。更长的状态依赖和随时间变化的干扰仍可能存在。
