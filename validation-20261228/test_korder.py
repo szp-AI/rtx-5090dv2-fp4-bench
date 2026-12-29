@@ -26,7 +26,7 @@ def fake(gain=0):
                 else:
                     q=x['side']+x['index']+x['position']
                     ns+=int(q%2==0)*1_000_000
-                    ns+=x['ordinal']*(q+2)*432
+                    ns+=x['ordinal']*(q+2)*58
                     ns-=gain*x['bit']
                 d[phase].append(dict(**x,count=4,begin=a,end=a+ns,event_ns=ns-10000,wall_ns=ns,
                         selected=4*r['selections'],pre=[399.,50,2820,99,4,400.]))
@@ -40,9 +40,9 @@ class Ordering(unittest.TestCase):
         for tag in t.TAGS:
             if tag=='cc':continue
             entries=t.flat(tag)
-            self.assertEqual(len(entries),640)
-            self.assertEqual(len(t.cells(entries)),128)
-            self.assertEqual(len({(x['history'],x['position'],x['index'],x['side'],x['half'],x['arm']) for x in entries if x['position']>=0}),512)
+            self.assertEqual(len(entries),4816)
+            self.assertEqual(len(t.cells(entries)),384)
+            self.assertEqual(len({(x['history'],x['position'],x['index'],x['side'],x['half'],x['arm']) for x in entries if x['position']>=0}),1536)
     def test_sequences(self):
         b=t.build
         self.assertEqual(len({b.checked(b.order(k))['order'] for k in b.CASES}),16)
@@ -54,7 +54,7 @@ class Ordering(unittest.TestCase):
     def test_replay(self):
         a=t.replay(fake())
         self.assertFalse(a['direction_repeated'])
-        self.assertEqual((a['checked_lanes'],a['distinct_cpu_lanes'],a['timed_launches']),(33423360,2785280,2880))
+        self.assertEqual((a['checked_lanes'],a['distinct_cpu_lanes'],a['timed_launches']),(33423360,2785280,19584))
         self.assertIsNone(a['sustained_mining'])
         self.assertEqual(a['order'][0],'pp')
         for x in a['trial']['clocks'].values():
@@ -63,7 +63,7 @@ class Ordering(unittest.TestCase):
         self.assertTrue(t.replay(fake(5_000_000))['direction_repeated'])
         self.assertFalse(t.replay(fake(-5_000_000))['direction_repeated'])
     def test_changes(self):
-        d=fake();self.assertEqual(len(d['checkpoints']),889)
+        d=fake();self.assertEqual(len(d['checkpoints']),5065)
         for key,v in [('contract','mismatch'),('complete',1),('pick','ii'),('seen',False),
                       ('bench_start_ns',0),('capacity',{}),('rechecks',[[1]])]:
             self.assertRaises(ValueError,t.replay,dict(d,**{key:v}))

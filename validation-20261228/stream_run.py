@@ -11,7 +11,7 @@ import sys,os,hashlib,json,argparse,gzip,shutil
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 from stream_protocol import *
-import stream_device as sd
+import stream_device as sd, client_watch,pdh_pair,precheck,policy_meter,pdh_spacing
 import fp4_registry as registry
 class Lane:
     def __init__(self,es,batched):
@@ -63,7 +63,10 @@ def measure(driver,watch,engines,meta,log,count):
         commit=es.enter_context(ThreadPoolExecutor(1))
         commit.submit(lambda:None).result()
         if watch:watch.guard(True)
+        policy=getattr(watch,'policy_capture',None)
+        if policy:policy.sample()
         origin=clock()
+        if policy:policy.sample()
         meta['origin_ns']=origin-watch.t0 if watch else 0
         def tm():return clock()-origin
         def collect():
@@ -101,7 +104,11 @@ def measure(driver,watch,engines,meta,log,count):
         meta['before_join_ns']=tm()
     meta['after_join_ns']=tm()
     if watch:watch.guard(True)
+    if policy:policy.sample()
     meta['elapsed_ns']=tm()
+    if policy:
+        policy.sample()
+        meta['clock_events']=policy.finish()
     need(0<meta['before_join_ns']<=meta['after_join_ns']<=meta['elapsed_ns'],'join')
     meta['score']=summary(log.rows,meta['mode'],meta['elapsed_ns'])
     receipts_ok(log.raw,log.epochs,log.leaves,log.roots,i)
@@ -120,9 +127,10 @@ def hardware(meta,log,engines,mods,args,contract,count):
     if args.preflight:
         print('HOST preflight only, modules',len(bins),'control words',len(mat)*WORDS,flush=True)
         return
-    sd.wait_idle(quiet,args.wait)
+    precheck.wait_idle(quiet,args.wait)
     with ExitStack() as monitoring:
-        watch=observer.Monitor(monitoring,meta,quiet,eng)
+        watch=pdh_spacing.monitor(observer,monitoring,meta,quiet,policy_meter.Trace(eng,meta))
+        watch.policy_capture=policy_meter.Capture(watch)
         try:
             watch.ready()
             try:
@@ -166,6 +174,9 @@ def run(args):
               sources={f:sha((root/f).read_bytes()) for f in ['stream_protocol.py','stream_device.py','stream_run.py','fp4_registry.py','fp4_choices.py']},
               columns=COLUMNS,lanes=LANES,rule=RULE,fixture=MODE,ring=RING,flight=FLIGHT,limit=n,
               attempted_gpu=(args.mode!='host' and not args.preflight),negative_controls=13*len(epochs))
+    if args.mode!='host':
+        for key in ('client_watch.py','pdh_pair.py','precheck.py','pdh_spacing.py',*policy_meter.FILES):
+            meta['sources'][key]=sha((root/key).read_bytes())
     if args.preflight:
         need(args.mode!='host' and args.target is None,'preflight scope')
         hardware(meta,log,engines,mods,args,contract,n)
@@ -178,6 +189,11 @@ def run(args):
     try:
         if args.mode=='host':measure(sd.CPU(engines),None,engines,meta,log,n)
         else:hardware(meta,log,engines,mods,args,contract,n)
+        if args.mode!='host':
+            client_watch.audit(meta)
+            pdh_spacing.audit(meta)
+            need('unreadable' not in meta,'unreadable PDH counter')
+            policy_meter.audit(dict(meta,shots_saved=len(log.rows)))
         meta['complete']=True
     except BaseException as e:
         meta['exception_type']=type(e).__name__

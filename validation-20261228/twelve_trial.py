@@ -7,16 +7,17 @@ import argparse,sys
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 from stream_protocol import OPS,NS,WORDS,sha,number,need,read,encode,save,least_ps
+import precheck,client_watch,pdh_pair,section_limits as limits
 import fp4_trial as primary,fp4_registry as reg,stream_device as sd,stream_meter as meter
 import matched,mirror,twelve_build as build,twelve_inputs
-SOURCE='twelve_trial.py twelve_build.py twelve_inputs.py mirror.py matched.py stream_device.py stream_meter.py stream_protocol.py fp4_choices.py fp4_registry.py fp4_trial.py'.split()
+SOURCE='twelve_trial.py section_limits.py pdh_pair.py precheck.py client_watch.py balanced_history.py twelve_build.py twelve_inputs.py mirror.py matched.py stream_device.py stream_meter.py stream_protocol.py fp4_choices.py fp4_registry.py fp4_trial.py'.split()
 FILES='twelve_build.json twelve_route.json twelve_inputs.json stream_plan.json fp4_inputs.json fp4_compile.json'.split()
 BASE=mirror.BASE
 AUX=mirror.AUX
 PHASE=('screen','placebo','twelve','original')
 SALT='fp4-twelve-27/1'
 SCREEN=[2,3]
-MARKER='12-mirrored-v1'
+MARKER='12-mirrored-v2'
 SPEC=read(root/'twelve_build.json')
 ARMS={**primary.RULES['arms'],**{k:{attr:SPEC['cases'][k][attr] for attr in ('grid','nt','reg','source','image','ptx')}
                                 for k in SPEC['selected']}}
@@ -37,13 +38,15 @@ def plan():
     need(build.report(SPEC['cases'])==SPEC and route['negative']==18,'build')
     need(sorted(route['images'])==SPEC['selected'] and all(route['images'][k]['source']==ARMS[k]['source'] for k in SPEC['selected']),'routes')
     need(len(ARMS)==79 and len({v['image'] for v in ARMS.values()})==len(ARMS),'binaries')
-    need(len(mirror.cells(mirror.plan(AUX)))==64,'placebo')
+    need(len(mirror.cells(mirror.plan(AUX)))==512,'placebo')
     return dict(format=MARKER,dependencies={k:sha((root/k).read_bytes()) for k in SOURCE+FILES},
                 tags=TAGS,screen=sha(encode(list(records()))),
                 mirrored=sha(encode(mirror.plan(AUX))),phases=list(PHASE),salt=SALT,screen_inputs=SCREEN,
-                scored_per_arm=512,initial_repeats=4,device_run=False)
+                scored_per_arm=4096,joint_history=5,marginal_lags=20,initial_repeats=4,device_run=False)
 def pin():
-    return sha(encode(plan()))
+    current=plan()
+    need(encode(current)==encode(read(root/'twelve_plan.json')),'registered schedule')
+    return sha(encode(current))
 
 def select_original(scores):
     selected=scores['duration_choice']
@@ -70,9 +73,9 @@ def validate(d,phase,pick,parent):
     need(encode(meta)==encode({k:d[k] for k in meta}),'trial identity')
     caps=d['device_capacity'];need(sorted(caps)==sorted(meta['arms']),'function set')
     for tag,n in caps.items():
-        need(number(n) and 0<n*ARMS[tag]['nt']<=1536,'driver capacity')
+        primary.require_capacity(n,ARMS[tag]['nt'],ARMS[tag]['reg'])
     seq=list(records(pick));r=d['rows'];n=len(r)
-    need(n==len(seq) and len(d['checkpoints'])==2*n+15 and 0<d['end_ns']<120*NS,'size')
+    need(n==len(seq) and len(d['checkpoints'])==2*n+15 and 0<d['end_ns']<(120 if not pick else 900)*NS,'size')
     cp=meter.replay(d,set(range(13))|{2*n+13,2*n+14})
     last=cp[12][1];timed=[]
     keys=set('phase index side tag count words errors boundaries include_start begin_ns end_ns checked_ns event_ns wall_ns'.split())
@@ -81,8 +84,10 @@ def validate(d,phase,pick,parent):
         need((x['phase'],x['index'],x['side'],x['tag'],x['count'])==target,'assignment')
         need(x['words']==x['count']*WORDS and x['errors']==0,'output errors')
         a,b,c,e=(x[t] for t in ('include_start','begin_ns','end_ns','checked_ns'))
-        need(last<=a<100*NS and a<=cp[13+2*j][0]<=cp[13+2*j][1]<=b<c<=
+        need(last<=a<(100 if not pick else 870)*NS and a<=cp[13+2*j][0]<=cp[13+2*j][1]<=b<c<=
              cp[14+2*j][0]<=cp[14+2*j][1]<=e<=cp[15+2*j][0],'time bounds')
+        start=r[j-j%limits.FP_BLOCK]['include_start']
+        limits.check_time(start,e,limits.FP_LIMIT)
         need(0<x['wall_ns']==c-b<1_400_000_000 and 0<x['event_ns']<1_200_000_000 and
              least_ps(x['event_ns'])<=(c-b+1_000_000)*1000,'CUDA event duration')
         if x['phase'] in ('screen','paired'):timed.append(x)
@@ -120,7 +125,11 @@ def run_all(original,fn):
     return finish(out,original)
 def review(folder,original):
     prior=primary.audit(original)
-    def check(phase,pick,parent):return validate(read(folder/(phase+'.json.gz')),phase,pick,parent)
+    def check(phase,pick,parent):
+        record=read(folder/(phase+'.json.gz'))
+        client_watch.audit(record)
+        pdh_pair.audit(record)
+        return validate(record,phase,pick,parent)
     out=run_all(prior,check)
     need(encode(out)==encode(read(folder/'result.json')),'changed results')
     return out
@@ -142,23 +151,27 @@ def hardware(release,nv,ref,target,orig,wait):
     if target is None:return
     need(previous is not None,'original screen required')
     target.mkdir()
-    sd.wait_idle(q,wait)
+    precheck.wait_idle(q,wait)
     def record(phase,pick,parent):
         d=dict(**identity(phase,pick,parent),complete=False,rows=[])
+        if phase!='screen':primary.sleep(4)
         print('BEGIN',phase,pick,flush=True)
         try:
             with ExitStack() as level:
-                obs=observer.Monitor(level,d,q,eng)
+                obs=pdh_pair.monitor(observer,level,d,q,eng)
                 obs.ready()
                 try:
                     with ExitStack() as es:
                         task=device.Work(es,obs,d,d['arms'],bins,data['screen' if not pick else 'test'])
                         try:
-                            for x in records(pick):d['rows'].append(task.run(*x))
+                            for j,x in enumerate(records(pick)):
+                                d['rows'].append(limits.fp_batch(device,task,j,*x))
+                                if (j+1)%limits.FP_BLOCK==0:print(phase,j+1,'batches',flush=True)
                         finally:
                             obs.guard(True);d['final_check']=True
                 finally:
                     obs.guard(True);d['after_release']=True;d['end_ns']=primary.clock()-obs.t0
+            client_watch.audit(d);pdh_pair.audit(d)
             d['complete']=True
             score=validate(d,phase,pick,parent)
         except BaseException as exc:

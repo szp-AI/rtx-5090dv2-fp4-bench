@@ -10,8 +10,9 @@ import sys,argparse,json
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 from stream_protocol import need,read,save,sha,encode,number,NS,least_ps
-import k780_compile as build,matched,stream_meter
-from stream_device import fixed,wait_idle,R61
+import k780_compile as build,matched,stream_meter,client_watch,pdh_pair
+from stream_device import fixed,R61
+from precheck import wait_idle
 STATIC=read(root/'k780_build.json')
 TAGS=STATIC['eligible']
 COUNT=2720*256
@@ -134,7 +135,7 @@ def measured(modules,values,manifest,bins,where,seconds):
     try:
         wait_idle(q,seconds)
         with ExitStack() as watch_stack:
-            watch=observer.Monitor(watch_stack,d,q,eng)
+            watch=pdh_pair.monitor(observer,watch_stack,d,q,eng)
             watch.ready()
             try:
                 with ExitStack() as es:
@@ -151,6 +152,8 @@ def measured(modules,values,manifest,bins,where,seconds):
                     watch.guard(True);d['final_check']=True
             finally:
                 watch.guard(True);d['after_release']=True;d['end_ns']=clock()-watch.t0
+        client_watch.audit(d)
+        pdh_pair.audit(d)
         d['complete']=True
         results=checked(d,manifest)
     except BaseException as err:

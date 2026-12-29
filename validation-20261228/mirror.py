@@ -7,7 +7,7 @@ from collections import defaultdict
 import sys
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
-import matched
+import matched,balanced_history as design
 from stream_protocol import OPS,NS,need,number,encode
 BASE='q0'
 AUX='q0_repeat'
@@ -15,27 +15,29 @@ INDEX=(1,2,4,7,3,8,6,5)
 CLOCKS=('wall_ns','event_ns','checked_span_ns')
 def plan(challenger):
     need(type(challenger) is str and challenger!=BASE,'comparison')
-    groups=[(s,k) for s in (0,1) for k in (range(8) if not s else reversed(range(8)))]
     rows=[]
     for mirror in (0,1):
-        for side,k in (groups[::-1] if mirror else groups):
-            v=matched.order(k,side)
-            for pos,bit in enumerate(v,-2):
-                rows.append(dict(side=side,mirror=mirror,rotation=k,position=pos,
-                     index=INDEX[(pos+side*3)%8],arm=(BASE,challenger)[int(bit)],bit=int(bit),
-                     history=None if pos<0 else v[pos:pos+2],ordinal=len(rows)))
+        for side in ([1,0] if mirror else [0,1]):
+            for q in design.section(8,side,mirror):
+                pos=q['position']
+                rows.append(dict(**q,side=side,mirror=mirror,index=INDEX[(pos+side*3)%8],
+                                 arm=(BASE,challenger)[q['bit']],ordinal=len(rows)))
     return rows
 def cells(rows):
+    step=design.length(8)
+    need(len(rows)==4*step,'comparison size')
+    for j in range(2):
+        design.require_mirrors(rows[j*step:(j+1)*step],rows[(3-j)*step:(4-j)*step],8)
     groups=defaultdict(lambda:[[],[]])
     for i,r in enumerate(rows):
         j=r['position']
         if j<0:continue
-        recent=rows[i-2:i]
-        need([q['position'] for q in recent]==[j-2,j-1] and
+        recent=rows[i-design.DEPTH:i]
+        need([q['position'] for q in recent]==list(range(j-design.DEPTH,j)) and
              ''.join(str(q['bit']) for q in recent)==r['history'],'physical prefix')
         key=(r['side'],j,r['index'],r['history'],tuple(t['index'] for t in recent))
         groups[key][r['bit']].append(r)
-    need(len(rows)==320 and len(groups)==64,'coverage')
+    need(len(rows)==3688 and len(groups)==512,'coverage')
     for a,b in groups.values():
         need([x['mirror'] for x in a]==[0,1]==[x['mirror'] for x in b],'two visits')
         need(sum(x['ordinal'] for x in a)==sum(x['ordinal'] for x in b),'linear drift balance')
@@ -61,11 +63,11 @@ def verify(challenger,records):
         def group(key,values,drop=False):
             return [pair([x for x in scored if (x[key]==i)!=drop],k) for i in values]
         out[k]=dict(joint=pair(scored,k),direction=group('side',range(2)),half=group('mirror',range(2)),
-                    input=group('index',range(1,9)),previous=group('history',matched.CONTEXTS),
+                    input=group('index',range(1,9)),previous=group('history',design.CONTEXTS),
                     worst_delete_one_input_pct=min(z['gain_pct'] for z in group('index',range(1,9),True)),
                     faster_cells=sum(sum(x[k] for x in a)>sum(x[k] for x in b) for a,b in sets.values()))
-    return dict(arm=challenger,control=BASE,matched_cells=len(sets),prefix_launches=256,
-                scored_launches=1024,clocks=out,sustained_pass=None)
+    return dict(arm=challenger,control=BASE,matched_cells=len(sets),prefix_launches=6560,
+                scored_launches=8192,clocks=out,sustained_pass=None)
 def screen_signal(candidate,control):
     need(control['arm']==AUX and candidate['arm'] not in [BASE,AUX],'placebo comparison')
     # One independent check. No short score can replace the 1800 s record.
@@ -76,8 +78,10 @@ def screen_signal(candidate,control):
         error=max(abs(y['gain_pct']) for s in ('direction','half') for y in null[s])
         margin=max(2.244,error)
         lower=min(y['gain_pct'] for s in ('direction','half') for y in real[s])
+        prior=[x['gain_pct'] for x in real['previous']]
         by_clock[key]=dict(noise_pct=error,minimum_pct=lower,criterion_pct=margin,
-              repeatable=lower>margin and real['worst_delete_one_input_pct']>0 and
+              min_history_pct=min(prior),nonpositive_histories=sum(x<=0 for x in prior),
+              repeatable=lower>margin and min(prior)>0 and real['worst_delete_one_input_pct']>0 and
                          sum(y['gain_pct']>0 for y in real['input'])>=6)
     return dict(checks=by_clock,repeatable=all(x['repeatable'] for x in by_clock.values()),
                 goal_reached=None)
@@ -86,7 +90,7 @@ def simulated(rows,gain=0,drift=False):
     for j,x in enumerate(rows):
         q=x['side']+x['index']+x['position']-1
         ns=124_000_000+6_000_000*int(q%2==0)-x['bit']*gain
-        if drift:ns+=j*(500+17*x['index']+int(x['history'] or '00',2)*3000+x['position']*96)
+        if drift:ns+=j*(200+17*x['index']+int(x['history'] or '00',2)*130+x['position']*9)
         yield dict(**x,count=4,wall_ns=ns,event_ns=ns-15000,checked_span_ns=ns+4_000_000)
 def demo():
     orig=list(matched.schedule(BASE,'probe',list(range(1,9))))

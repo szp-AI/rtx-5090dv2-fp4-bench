@@ -58,6 +58,15 @@ def k780():
         d[part]=rows
     s.finish(d);return d,plan
 class Trials(unittest.TestCase):
+    def test_register_ceiling(self):
+        f.require_capacity(3,128,134)
+        f.require_capacity(4,128,128)
+        self.assertRaises(ValueError,f.require_capacity,4,128,134)
+        for args in [(True,128,134),(3,128,0),(1,1025,12),(1,32,256),(13,128,32)]:
+            self.assertRaises(ValueError,f.require_capacity,*args)
+        doc=simulate('r61','c8x64')
+        doc['device_capacity']['q0']=4
+        self.assertRaisesRegex(ValueError,'occupancy',f.result,doc,'r61','c8x64')
     def test_screen(self):
         d=simulate('screen')
         r=f.result(d,'screen')
@@ -67,6 +76,16 @@ class Trials(unittest.TestCase):
         for key,val in [('side',8),('words',1),('count',0),('errors',1),('event_ns',True),('event_ns',140_000_000),('tag','x')]:
             b=copy.deepcopy(d);b['rows'][-3][key]=val
             self.assertRaises(ValueError,f.result,b,'screen')
+    def test_all_batches_obey_event_budget(self):
+        # Including non-scored geometry and warm-up calls.
+        for phase,t in zip(f.STAGES,[None,'c8x64','p2x4w4u16z','q0_e4x4'],strict=True):
+            d=simulate(phase,t)
+            for pos in [0,next(i for i,z in enumerate(d['rows']) if z['phase']=='warmup'),-1]:
+                v=copy.deepcopy(d)
+                q=v['rows'][pos]
+                q['event_ns']=100_000_000 if q['count']==1 else q['wall_ns']+2_000_000
+                with self.subTest(phase=phase,pos=pos):
+                    self.assertRaisesRegex(ValueError,'event outside',f.result,v,phase,t)
     def test_second(self):
         choices={};picks=['c8x64','p2x4w4u16z','q0_e4x4']
         for name,tag in zip(f.STAGES[1:],picks,strict=True):

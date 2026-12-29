@@ -77,7 +77,8 @@ def verify(doc,trace):
         need(least_ps(e)<=(t-b+1_000_000)*1000,'event outside synchronization')
         last=z
         arm=arms[tag];cap=doc['capacity'][tag]*arm['nt']//32
-        need(number(cap) and 0<cap<=48,'capacity')
+        need(number(doc['capacity'][tag]) and number(cap) and 0<cap<=48 and
+            0<arm['reg']<=255 and 32*cap*arm['reg']<=65536,'capacity')
         active=phase in ('forward','reverse')
         if active:values[tag].append(e)
         if tag.endswith('_m'):
@@ -105,7 +106,10 @@ def verify(doc,trace):
         out[tag]=z
     return dict(diagnostic=True,qualification=False,measured_pairs=32,unscored=16,words=WORDS*len(rows),cases=out)
 def audit(folder):
+    import client_watch,pdh_pair
     doc=read(folder/'markers.json.gz')
+    client_watch.audit(doc)
+    pdh_pair.audit(doc)
     r=verify(doc,cut(folder/'warps.bin.gz'))
     need(encode(r)==encode(read(folder/'marker-results.json')),'reported summary')
     return r

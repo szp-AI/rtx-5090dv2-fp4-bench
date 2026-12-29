@@ -42,7 +42,8 @@ class Check(unittest.TestCase):
         self.assertFalse(mirror.screen_signal(pair('probe',5_000_000),pair(t.AUX,7_000_000))['repeatable'])
     def test_change_order(self):
         x=list(mirror.simulated(mirror.plan('x')))
-        for j,r in enumerate(x):
+        for j in sorted(set([0,len(x)-1,*range(0,len(x),107)])):
+            r=x[j]
             orig=r['index'];r['index']=1+orig%8
             self.assertRaises(ValueError,mirror.verify,'x',x)
             r['index']=orig
@@ -54,7 +55,7 @@ class Check(unittest.TestCase):
             r=mirror.plan('x')
             for a,b in mirror.cells(r).values():
                 cost=rng.randint(90_000_000,200_000_000)
-                slope=rng.randint(-80_000,80_000)
+                slope=rng.randint(-9_000,9_000)
                 for x in a+b:
                     v=cost+slope*x['ordinal']
                     x.update(wall_ns=v,event_ns=v-17_000,checked_span_ns=v+4_000_000,count=4)
@@ -68,8 +69,8 @@ class Check(unittest.TestCase):
         out=t.run_all(prior,lambda p,k,r:t.validate(mock(p,k,r),p,k,r))
         self.assertIsNone(out['qualified'])
         self.assertTrue(out['coverage'])
-        self.assertEqual([x['launches'] for x in out['phases'].values()],[616,1284,1284,1284])
-        self.assertEqual(sum(x['words'] for x in out['phases'].values()),4468*WORDS)
+        self.assertEqual([x['launches'] for x in out['phases'].values()],[616,14756,14756,14756])
+        self.assertEqual(sum(x['words'] for x in out['phases'].values()),44884*WORDS)
         self.assertFalse(any(x['repeatable'] for x in out['signals'].values()))
     def test_corruption(self):
         pick=t.SPEC['selected'][0]

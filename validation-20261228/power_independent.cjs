@@ -6,7 +6,7 @@ const fs=require('node:fs'),zlib=require('node:zlib'),assert=require('node:asser
 const B=1000000000n, day=86400n*B, guard=50000000n, near=750000000n,abs=v=>v<0n?-v:v;
 const take=p=>p.endsWith('.gz')?zlib.gunzipSync(fs.readFileSync(p)):fs.readFileSync(p);
 const json=p=>JSON.parse(take(p).toString('utf8'),(k,v,c)=>k==='utc_origin_ns'?BigInt(c.source):v);
-function load(dir,s){
+function load(dir,s,incomplete=false){
   const q=json(path.join(dir,'method.json'));
   assert.equal(q.step_ns,s);
   assert.equal(q.reader_sha256,'e8ff2b96aa69f6765651378983805fb358351a941c5f0cffec41da8a72dfd143');
@@ -16,10 +16,13 @@ function load(dir,s){
   assert.equal(v.shift(),'index,enter_ns,energy_ns,exit_ns,delta_mJ,limit_mW,enforced_mW,avg_mW,instant_mW,usage_mW,C,util,sm_mhz,mem_mhz,flags,wall_delta_ns');
   const t=v.map(r=>r.split(',').map(BigInt));
   assert.equal(t[0][0],0n);assert.equal(t[0][4],0n);
-  assert.equal(t.at(-1)[0],BigInt(q.duration));
+  assert(Number.isSafeInteger(q.duration)&&q.duration>0);
+  if(incomplete)assert(t.at(-1)[0]<BigInt(q.duration));
+  else assert.equal(t.at(-1)[0],BigInt(q.duration));
   for(const a of t){
     const skew=a[1]-a[0]*BigInt(s);
     assert(skew>=0n&&skew<2n*B);
+    assert(a.slice(5,10).every(n=>n<2000000n)&&a[12]<100000n&&a[13]<100000n);
   }
   return [t,t.map(a=>a[15]+q.utc_origin_ns)];
 }
@@ -67,7 +70,8 @@ function endpoints(t,utc,q){
   for(let k=i;k<j;k++)assert(utc[k]<utc[k+1]&&abs(utc[k+1]-utc[k]-(q[k+1][3]-q[k][3]))<=guard);
   return [i,j];
 }
-function verify(x,y,a,b,z,start){
+function verify(x,y,a,b,z,start,seconds=86400){
+  assert(Number.isSafeInteger(seconds)&&seconds>0&&seconds<=86400);
   const u=profile(x),v=profile(y);
   assert.equal(z.version,1);
   assert.deepEqual(z.hashes,[u.hash,v.hash]);assert.deepEqual(z.whole,[block(x),block(y)]);
@@ -111,13 +115,18 @@ function verify(x,y,a,b,z,start){
        lower_constraints:lc,upper_constraints:hc,width_mJ:Number(e1-e0)});
   if(start==null){assert.equal(z.requested_anchor_ns,undefined);return}
   assert.equal(z.requested_anchor_ns,start.toString());
-  const ll=endpoints(start,a,x),rr=endpoints(start+day,b,y),[l,h]=ll,[m,n]=rr;
+  const ll=endpoints(start,a,x),rr=endpoints(start+BigInt(seconds)*B,b,y),[l,h]=ll,[m,n]=rr;
   assert(x[h][2]<low+y[0][1]&&high+y[0][2]<x.at(-1)[1]&&x.at(-1)[2]<low+y[m][1]);
   assert.deepEqual(z.region,[block(x.slice(l)),block(y.slice(0,n+1))]);
   const elapsed_ns=[Number(low+y[m][1]-x[h][2]),Number(high+y[n][2]-x[l][1])];
   let energy_mJ=[Number(e0+y[m][4]-x[h][4]),Number(e1+y[n][4]-x[l][4])];
-  assert.deepEqual(z.utc_window,{utc_seconds:86400,first:ll,second:rr,elapsed_ns,energy_mJ,
+  assert.deepEqual(z.utc_window,{utc_seconds:seconds,first:ll,second:rr,elapsed_ns,energy_mJ,
     mean_W:[energy_mJ[0]*1e6/elapsed_ns[1],energy_mJ[1]*1e6/elapsed_ns[0]],board_kWh:energy_mJ.map(k=>k/3.6e9)});
+  if(seconds<86400){
+    assert.equal(z.all_limits_sampled_400,false);
+    assert(!Object.hasOwn(z,'elapsed_day'));
+    return;
+  }
   assert.equal(z.all_limits_sampled_400,z.whole.every(k=>!k.missing&&!k.limit_deviations&&k.max_gap_ns<2e9));
   const r0=y.findLastIndex(k=>high+k[2]<x[h][1]+day),r1=y.findIndex(k=>low+k[1]>x[h][2]+day);
   assert(r0>=0&&r1>r0&&y[r1][2]-y[r0][1]<4n*B);

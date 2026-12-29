@@ -32,6 +32,70 @@ def verify():
     return dict(measurements={k:q[k]['limit400'] for k in ('dv2','std')},
         eligible=unique,minimum_local_receipts=shares,sparse_logical_ops_per_launch=L,
         launches_at_exactly_1800s=launches)
+def evidence():
+    import prl_day,field_evidence,prl_headroom,stage_balance,contiguous
+    from stream_protocol import read,WORDS
+    load=lambda name:read(base/(name+'.json'))
+    days=load('production_days')
+    fixed=prl_day.verify(days)['fixed']
+    main=field_evidence.validate(load('field_summary'))
+    ops=prl_headroom.verify(load('prl_headroom'),days)
+    import window_counts
+    rolling=window_counts.verify(load('window_counts'),days)
+    q=ops['fixed']
+    need(q['confirmed']==fixed['confirmed'] and
+         q['target_shares']-q['confirmed']==main['shortfall'] and
+         q['confirmed_th']==main['confirmed_th'],'fixed day relation')
+    trials=main['short_trials']
+    old=load('stage_basic')
+    short=stage_balance.check(old)
+    need(set(short)==set(trials['comparisons']) and
+         all(t['tag']==trials['comparisons'][k]['arm'] and
+             t['all']['base']['batches']==t['all']['candidate']['batches']==64 for k,t in short.items()),'short strata')
+    out=dict(confirmed=q['confirmed'],local_th=q['confirmed_th'],
+         local_400=fixed['passed_day'],settlement=None,power_complete=False,
+         confirmed_windows=rolling['confirmed']['windows'],best_confirmed_th=rolling['confirmed']['maximum_th'],
+         best_all_replies_th=rolling['all_replies']['maximum_th'],
+         days_with_credits_at_400=sum(v['reaches_plus_job'] for v in ops['days']),
+         fp4_candidate=trials['tag'],fp4_screen_launches=trials['launches'])
+    if (base/'stage_all.json').exists():
+        all_stages=stage_balance.check(load('stage_all'))
+        need(all(short[k]==all_stages[k] for k in short) and len(all_stages)==6,'cross-trial')
+        out['mirrored_comparisons']=3
+    if (base/'gpu_run.json').exists():
+        import duration_profile,work_envelope,energy_sweep,watt_cross
+        run=load('gpu_run');r=contiguous.check(run)
+        need(r['mode']=='duration' and run['tag']==trials['tag'] and r['words']==r['shots']*WORDS,'stream choice')
+        periods=load('duration_profile');summary=duration_profile.summary(periods,run)
+        env=work_envelope.verify(load('work_envelope'),run)
+        scope=load('energy_sweep');e=energy_sweep.verify(scope,run)
+        need([scope['endpoints'][k] for k in ('lower_mJ','upper_mJ')]==periods['energy_mJ'] and
+             summary['achieved']==r['gate'],'periods')
+        watts=watt_cross.verify(load('watt_cross'),run,periods)
+        need(all(e['windows'][-1]['mean_W'][0]<=x<=e['windows'][-1]['mean_W'][1]
+                 for x in watts['counter_W']),'energy coverage')
+        out.update(tops=r['whole_tops'],seconds=r['seconds'],passed_3352=r['gate'],
+            optimistic_1s_tops=env[0]['upper_tops'][0],
+            energy_60s=next(v['progress'] for v in e['windows'] if v['seconds']==60),
+            all_choices_5pct_1800=watts['ranges'][-1]['all_choices_ok']==1,
+            counter_mismatch=e['flag_without_counter_progress'])
+    else:
+        need(not any((base/(k+'.json')).exists() for k in
+                ('work_envelope','energy_sweep','duration_profile','watt_cross')),'unbound stream data')
+    if (base/'warp_cycles.json').exists():
+        import warp_cycles
+        out['marker_sets']=len(warp_cycles.verify(load('warp_cycles')))
+    if (base/'transfer_summary.json').exists():
+        import transfer_plan
+        tx=transfer_plan.summarize(load('transfer_summary'))
+        need(tx['device_pass'] is None,'transport')
+        out['transport_tests']=tx['shots']
+    if (base/'extra_summary.json').exists():
+        import extra_plan
+        m=extra_plan.verify(load('extra_summary'))
+        need(m['pool_th'] is None,'matrix')
+        out['extra_layout_tests']=m['launches']
+    return out
 def manifest():
     f=base/'SHA256SUMS'
     entries={}
@@ -77,3 +141,4 @@ if __name__=='__main__':
     need([first['receipts'],first['close_spans'],first['time_to_job'],s['eligible'],u['total_low'],u['near_low'],u['shift_max']]
          ==[1308,4,27,255,207,179,22] and abs(s['equivalent_J']-6.90722542346)<1e-8,'first half')
     print(json.dumps(verify(),indent=2))
+    print(json.dumps(evidence(),indent=2,allow_nan=False))

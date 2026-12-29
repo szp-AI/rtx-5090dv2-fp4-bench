@@ -112,15 +112,24 @@ def pair(log,epoch,rows):
     require(len(api)>=2 and all(all(type(v)==int for v in row) for row in api),'no valid API series')
     require(all(a[5]<=b[5] and a[6]<=b[6] and a[7]<=b[7] for a,b in zip(api,api[1:])),'counter reset')
     require(all(r[9]==WORK and r[8]>0 and abs(r[8]*r[10]-WORK*1000)<2*WORK for r in api),'ETA/difficulty')
-    p=log.parts[-1]
-    require(p['first']<=api[0][3]//B-epoch and api[-1][3]//B-epoch<=p['last']+2,'outside session')
+    # The read-only API sampler may have ended before a restart of the miner.
+    # Match the entire valid trace, never stitch reset counters across sessions.
+    left=min(x[3]//B-epoch for x in api)
+    right=max(x[3]//B-epoch for x in api)
+    matches=[part for part in log.parts if part['first']<=left and right<=part['last']+2]
+    require(len(matches)==1,'no unique session for API samples')
+    p=matches[0]
     ok=[t+epoch for t,k,*_ in p['outcomes'] if k=='ok']
     invalid=[t+epoch for t,k,*_ in p['outcomes'] if k=='invalid']
+    joint=[0]
+    for _,k,*_ in p['outcomes']:
+        if k in ('ok','invalid'):joint.append(joint[-1]+int(k=='ok'))
     miss=early=outside=ambiguous=neq=bad=0;offsets=[];ages=[]
     for r in api:
         t=r[3]//B;end=(r[3]+r[2]-r[1])//B
         i=r[6];j=r[7]
         require(0<i<=len(ok),'receipt index')
+        require(0<=j<=len(invalid) and joint[i+j]==i,'API counters incompatible with log order')
         delta=r[-1]-ok[i-1];offsets.append(delta)
         ages.append(t-r[-1])
         miss+=delta!=0

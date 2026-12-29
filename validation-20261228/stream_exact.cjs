@@ -73,8 +73,9 @@ function fifo(rows,d=null){
     last=r[5]
   }
 }
-function controls(d,n,nt){
-  assert(exact(d.capacity)&&d.capacity>0&&d.capacity*nt<=1536);
+function controls(d,n,nt,reg){
+  assert(exact(d.capacity)&&d.capacity>0&&d.capacity<=32&&d.capacity*nt<=1536);
+  assert(exact(reg)&&reg>0&&reg<=255&&d.capacity<=Math.floor(65536/(nt*reg)));
   const m=d.controls,q=m.samples;
   assert.equal(m.device_run,false);
   assert.equal(m.seeds.length,9);assert.equal(new Set(m.seeds).size,9);
@@ -139,6 +140,41 @@ function guard(d,r){
   assert(d.origin_ns+d.after_join_ns<=d.samples[to].start_ns);
   return gapBound(d.samples.slice(from,to+1),finish)
 }
+function clientEvidence(d){
+  const evidence=d.gpu_clients;
+  assert.deepEqual(Object.keys(evidence).sort(),['policy','records','source']);
+  assert.equal(evidence.policy,'nvml-compute-graphics-and-pdh/2');
+  assert.equal(evidence.source,d.sources['client_watch.py']);
+  assert(evidence.records.length===d.samples.length&&d.samples.length>12);
+  let known=0,engines=0,own=0;
+  for(const [i,q] of evidence.records.entries()){
+    assert(q.length===8&&q.every(v=>Number.isSafeInteger(v)&&v>=0));
+    const [j,c,p,m,t,me,e,hits]=q;
+    assert(j===i&&p===c&&c===(d.samples[i].retry_bad?2:1)&&hits===0);
+    assert(e>0&&e>=engines&&me<=1&&t>=known&&t>=m&&t-known<=p*m);
+    known=t;engines=e;own+=me;
+  }
+  assert(own>0);
+}
+function counterEvidence(d){
+  const raw=d.pdh_pair;
+  assert.deepEqual(Object.keys(raw).sort(),['reads','schema','source']);
+  assert.equal(raw.schema,'paired-pdh/1');
+  assert.equal(raw.source,d.sources['pdh_pair.py']);
+  let pos=0;
+  for(const [i,v] of d.samples.entries()){
+    let elapsed=0;
+    for(let t=0;t<(v.retry_bad?2:1);t++){
+      const row=raw.reads[pos++];
+      assert(row.length===5&&row.every(x=>Number.isSafeInteger(x)&&x>=0));
+      const [k,a,b,n,dt]=row;
+      assert(k===i&&n>=Math.max(a,b)&&n<=a+b&&n>0&&n<1000000&&dt>0&&dt<250000000);
+      elapsed+=dt;
+    }
+    assert(elapsed<=v.sample_ns-v.start_ns);
+  }
+  assert(pos>0&&pos===raw.reads.length);
+}
 function inspect(folder,inputs){
   const meta=z.gunzipSync(read(folder,'run.json.gz')),d=JSON.parse(meta),host=d.mode==='host';
   const rel=z.gunzipSync(read(folder,'times.json.gz')),r=JSON.parse(rel),done=read(folder,'receipts.bin');
@@ -148,8 +184,33 @@ function inspect(folder,inputs){
   assert.equal(d.attempted_gpu,!host);assert(['host','pilot','duration'].includes(d.mode));
   assert.equal(d.contract.image,frozen.arms[d.contract.tag].image);
   const old='bb60b1f6ee5c6b8955e02e80b1dfa157ba25af164ebe75295c42ee00d6bbb006';
-  assert.deepEqual(Object.keys(d.sources).sort(),['fp4_choices.py','fp4_registry.py','stream_device.py','stream_protocol.py','stream_run.py']);
+  const sources=['fp4_choices.py','fp4_registry.py','stream_device.py','stream_protocol.py','stream_run.py'];
+  const legacy=d.sources['stream_run.py']==='58f794673abf8a30a03be6a4e77efa496ae1bfe9db0077563f2a6fba514a01a9';
+  const two=d.sources['stream_run.py']==='45a973f383e9bca9026b2761355698ad1782a33d00f2f7ae292fdae6a98fbb0d';
+  const four=d.sources['stream_run.py']==='ec47aa84b34c2f3c60c8bc4dd20e0b133798fd720266c62a6d760d4b7f22e80e';
+  if(four)assert(d.mode==='pilot'&&hex(meta)==='796051a88cd928e7de48a4ed4c4c889fadf9550b9e1693abcbdac490187d7486');
+  const three=d.sources['stream_run.py']==='5606c992adb69bb2f020ae79fa803b9ed3dfd8a4dd9d4c9a7b13ec5b727d6df0';
+  if(three)assert(d.mode==='pilot'&&hex(meta)==='d109da9b26eeb670649ba962aead0ac27716afa31b62f3178d386baf416304a6');
+  if(two)assert(d.mode==='pilot'&&hex(meta)==='59804845395f86f7b3bbe35bd54fb2ca2c2dbf21a285889dc9df418a0d259cd8');
+  if(legacy){
+    const bound={host:'61efcc2285fb68ea70953e937ccae9c3194a669b6e4daa76fb44793218149369',pilot:'597d4a56f28001593cb14a0239db48483a62eb9e051aede891ee3622e1a95d4e'};
+    assert.equal(bound[d.mode],hex(meta));
+  }else if(!host){
+    sources.unshift('client_watch.py');
+    clientEvidence(d);
+    if(!two&&!three){
+      sources.push('nvml_observe.py','policy_probe.py','policy_meter.py');
+      require('./policy_meter.cjs').check(d);
+      if(!four){sources.push('pdh_spacing.py');require('./pdh_spacing.cjs').validate(d)}
+    }
+    if(!two){sources.push('pdh_pair.py','precheck.py');sources.sort();counterEvidence(d)}
+  }
+  assert.deepEqual(Object.keys(d.sources).sort(),sources);
   for(let [name,id] of Object.entries(d.sources)){
+    if(name==='stream_run.py'&&legacy)name='stream_entry_v1.txt';
+    if(name==='stream_run.py'&&two)name='stream_entry_v2.txt';
+    if(name==='stream_run.py'&&three)name='stream_entry_v3.txt';
+    if(name==='stream_run.py'&&four)name='stream_entry_v4.txt';
     if(name==='stream_protocol.py'&&id===old){
       assert(host&&hex(meta)==='61efcc2285fb68ea70953e937ccae9c3194a669b6e4daa76fb44793218149369');
       name='host_protocol_v1.txt'
@@ -231,7 +292,7 @@ function inspect(folder,inputs){
     assert(d.seen&&d.after_release&&d.final_check);
     assert.equal(schedule(r,d.elapsed_ns),ev);
     bound=guard(d,r);
-    controls(d,hits,frozen.arms[d.contract.tag].nt);
+    controls(d,hits,frozen.arms[d.contract.tag].nt,frozen.arms[d.contract.tag].reg);
     if(d.mode==='duration'){
       assert(elapsed>=minimum&&BigInt(r.at(-4)[4])>=minimum&&BigInt(r.at(-20)[4])<minimum);
       assert.deepEqual(d.score.minute_shots,mins);
@@ -242,4 +303,4 @@ function inspect(folder,inputs){
     device_pass:d.mode!=='duration'?null:counted>=3352000n*elapsed&&bound<=1e9&&d.checkpoints[19+hits][1]-d.checkpoints[18][1]>1};
 }
 if(require.main===module)console.log(inspect(process.argv[2],process.argv.slice(3)));
-module.exports={inspect,schedule,gapBound,guard,fifo,controls};
+module.exports={counterEvidence,clientEvidence,inspect,schedule,gapBound,guard,fifo,controls};

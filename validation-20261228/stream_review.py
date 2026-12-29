@@ -7,7 +7,7 @@ import argparse,sys,re,math
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 from stream_protocol import *
-import stream_meter
+import stream_meter,client_watch,pdh_pair,policy_meter,pdh_spacing
 PLAN_DIGEST='026b48198432649d820859fcbca4f4bd1d1a1bf397c47959773ce3c47bddd170'
 
 def guarded_end(d,k):
@@ -44,7 +44,9 @@ def ordered_streams(rows):
         need(received<=(r[4]+1_000_000)*1000,'download stream order')
 
 def controls_fit(d,n,nt):
-    need(0<nt*d['capacity']<=1536,'capacity exceeds thread count')
+    regs=read(root/'stream_plan.json')['arms'][d['contract']['tag']]['reg']
+    need(number(d['capacity']) and 0<d['capacity']<=32 and 0<nt*d['capacity']<=1536 and
+         0<regs<=255 and nt*d['capacity']*regs<=65536,'capacity exceeds SM resources')
     ctrl=d['controls']
     need(len({tuple(t['input_sha256']) for t in ctrl['samples']})==9,'duplicate control input')
     need(all(type(s) is str and re.fullmatch(r'[1-9][0-9]{18,19}',s) and
@@ -70,10 +72,42 @@ def validate(d,rows,raw,folders,verify_source=True):
     need(d['mode'] in ('host','pilot','duration') and (d['mode']!='host') is d['attempted_gpu'],'device flag')
     need((d['columns'],d['lanes'],d['rule'],d['fixture'],d['ring'],d['flight'])==(COLUMNS,LANES,RULE,MODE,RING,FLIGHT),'contract')
     if verify_source:
-        need(set(d['sources'])=={'stream_protocol.py','stream_device.py','stream_run.py','fp4_registry.py','fp4_choices.py'},'source list')
+        legacy_entry=d['sources']['stream_run.py']=='58f794673abf8a30a03be6a4e77efa496ae1bfe9db0077563f2a6fba514a01a9'
+        second=d['sources']['stream_run.py']=='45a973f383e9bca9026b2761355698ad1782a33d00f2f7ae292fdae6a98fbb0d'
+        fourth=d['sources']['stream_run.py']=='ec47aa84b34c2f3c60c8bc4dd20e0b133798fd720266c62a6d760d4b7f22e80e'
+        third=d['sources']['stream_run.py']=='5606c992adb69bb2f020ae79fa803b9ed3dfd8a4dd9d4c9a7b13ec5b727d6df0'
+        expected={'stream_protocol.py','stream_device.py','stream_run.py','fp4_registry.py','fp4_choices.py'}
+        if legacy_entry:
+            trusted={'host':'61efcc2285fb68ea70953e937ccae9c3194a669b6e4daa76fb44793218149369',
+                     'pilot':'597d4a56f28001593cb14a0239db48483a62eb9e051aede891ee3622e1a95d4e'}
+            need(trusted.get(d['mode'])==sha(encode(d)),'unknown legacy trial')
+        elif d['mode']!='host':
+            expected.add('client_watch.py')
+            client_watch.audit(d)
+            if second:
+                need(d['mode']=='pilot' and sha(encode(d))=='59804845395f86f7b3bbe35bd54fb2ca2c2dbf21a285889dc9df418a0d259cd8','unknown v2 pilot')
+            else:
+                expected.update(['pdh_pair.py','precheck.py'])
+                pdh_pair.audit(d)
+                if third:
+                    need(d['mode']=='pilot' and sha(encode(d))=='d109da9b26eeb670649ba962aead0ac27716afa31b62f3178d386baf416304a6','unknown v3 pilot')
+                else:
+                    expected.update(policy_meter.FILES)
+                    need('unreadable' not in d,'unreadable engine')
+                    policy_meter.audit(d)
+                    if fourth:
+                        need(d['mode']=='pilot' and sha(encode(d))=='796051a88cd928e7de48a4ed4c4c889fadf9550b9e1693abcbdac490187d7486','unknown v4 pilot')
+                    else:
+                        expected.add('pdh_spacing.py')
+                        pdh_spacing.audit(d)
+        else:need(not fourth and not second and not third,'unexpected old host')
+        need(set(d['sources'])==expected,'source list')
         for file,digest in d['sources'].items():
-            source=file
-            # V1 is only for one historical, immutable CPU-only rehearsal.
+            source='stream_entry_v1.txt' if legacy_entry and file=='stream_run.py' else file
+            if second and file=='stream_run.py':source='stream_entry_v2.txt'
+            if third and file=='stream_run.py':source='stream_entry_v3.txt'
+            if fourth and file=='stream_run.py':source='stream_entry_v4.txt'
+            # The old CPU transport protocol belongs to a single immutable rehearsal.
             if file=='stream_protocol.py' and digest=='bb60b1f6ee5c6b8955e02e80b1dfa157ba25af164ebe75295c42ee00d6bbb006':
                 need(d['mode']=='host' and sha(encode(d))=='61efcc2285fb68ea70953e937ccae9c3194a669b6e4daa76fb44793218149369','obsolete protocol for device')
                 source='host_protocol_v1.txt'

@@ -61,7 +61,14 @@ def load(source,start,until):
     ok=[t for t,k,_,_ in receipts if k=='ok']
     invalid=[t for t,k,_,_ in receipts if k=='invalid']
     require(all(0<b[0]-a[0]<=70 and a[2]<=b[2] and a[3]<=b[3] for a,b in zip(reports,reports[1:])),'counter order/gap')
+    prefixes={(0,0)}
+    good=wrong=0
+    for _,kind,*_ in receipts:
+        good+=kind=='ok'
+        wrong+=kind=='invalid'
+        prefixes.add((good,wrong))
     for t,_,n,bad,*_ in reports:
+        require((n,bad) in prefixes,'incompatible cumulative counters')
         for vec,h in ((ok,n),(invalid,bad)):
             require(bisect.bisect_left(vec,t)<=h<=bisect.bisect_right(vec,t),'unmatched counter')
     return dict(first=first-start,last=prev-start,version=versions[0] if versions else None,

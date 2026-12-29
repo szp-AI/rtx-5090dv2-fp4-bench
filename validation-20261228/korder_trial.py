@@ -9,13 +9,14 @@ import sys,argparse
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 from stream_protocol import sha,read,encode,need,save,NS,number,least_ps
+import precheck,client_watch,pdh_pair,balanced_history as design,section_limits as limits
 import k780_trial as k, korder_build as build,matched,stream_meter,stream_device
 BUILD=read(root/'korder_build.json')
 TAGS=BUILD['kept']
 BASE=build.CONTROL
 PARAMS=(TAGS,BASE,[0,1],'K780-16-order/1')
 RECORDS=read(root/'k780_inputs.json')['records']
-PINNED='korder_trial.py korder_build.py korder_route.py korder_build.json korder_route.json k780_compile.py k780_inputs.json k780_trial.py k780_build.json matched.py stream_meter.py stream_protocol.py stream_device.py'.split()
+PINNED='korder_trial.py section_limits.py pdh_pair.py precheck.py client_watch.py balanced_history.py korder_build.py korder_route.py korder_build.json korder_route.json k780_compile.py k780_inputs.json k780_trial.py k780_build.json matched.py stream_meter.py stream_protocol.py stream_device.py'.split()
 
 def groups(pick):
     if pick is None:
@@ -27,27 +28,28 @@ def groups(pick):
     seq=0
     for half in [0,1]:
         for idx,side in (sections[::-1] if half else sections):
-            a=[q for q in matched.schedule(BASE,pick,[idx]*8) if q['side']==side]
-            blocks=[a[i:i+10] for i in range(0,80,10)]
             out=[]
-            for block in (blocks[::-1] if half else blocks):
-                for q in block:
-                    out.append(dict(**q,half=half,ordinal=seq))
-                    seq+=1
+            for q in design.section(3,side,half):
+                out.append(dict(**q,index=idx,side=side,arm=(BASE,pick)[q['bit']],half=half,ordinal=seq))
+                seq+=1
             yield out
 def flat(pick):
     return [r for g in groups(pick) for r in g]
 
 def cells(rows):
+    step=design.length(3)
+    need(len(rows)==step*8,'section count')
+    for j in range(4):
+        design.require_mirrors(rows[j*step:(j+1)*step],rows[(7-j)*step:(8-j)*step],3)
     pairs=defaultdict(lambda:[[],[]])
     for i,r in enumerate(rows):
         if r['position']<0:continue
-        p=rows[i-2:i]
+        p=rows[i-design.DEPTH:i]
         need(''.join(str(x['bit']) for x in p)==r['history'] and
              all(x['index']==r['index'] and x['block']==r['block'] for x in p),'previous batches')
         key=tuple(r[x] for x in ('index','side','position','history'))
         pairs[key][r['bit']].append(r)
-    need(len(pairs)==128 and len(rows)==640,'full crossing')
+    need(len(pairs)==384 and len(rows)==4816,'full crossing')
     for a,b in pairs.values():
         need([v['half'] for v in a]==[0,1]==[v['half'] for v in b],'mirrors')
         need(sum(x['ordinal'] for x in a)==sum(x['ordinal'] for x in b),'linear trend')
@@ -62,10 +64,10 @@ def contract():
     need(all(BUILD['variants'][t]['source_order']==build.checked(build.order(t)) for t in TAGS),'declared order')
     need(all(not any(BUILD['variants'][t][z] for z in ('stack','loads','stores')) for t in TAGS),'spill')
     need(len({BUILD['variants'][t]['text_sha256'] for t in TAGS})==16,'aliases')
-    need(len(cells(flat('ii')))==128,'holdout coverage')
-    return dict(format='k780-matrix-order-1',sources={p:sha((root/p).read_bytes()) for p in PINNED},
+    need(len(cells(flat('ii')))==384,'holdout coverage')
+    return dict(format='k780-matrix-order-2',sources={p:sha((root/p).read_bytes()) for p in PINNED},
                 control=BASE,tags=TAGS,screen=sha(encode(flat(None))),tests={p:sha(encode(flat(p))) for p in TAGS if p!=BASE},
-                matrix_macs=k.MAC,scored_launches=2048,all_timed_launches=2880,device_run=False)
+                matrix_macs=k.MAC,scored_launches=6144,all_timed_launches=19584,joint_history=5,marginal_lags=20,device_run=False)
 def sealed():
     q=contract()
     need(q==read(root/'korder_plan.json'),'plan changed')
@@ -82,10 +84,13 @@ def pair(rows,pick):
         def slice_by(k,labels,exclude=False):
             return [compare([x for x in valid if (x[k]==q)!=exclude],key) for q in labels]
         result=dict(all=compare(valid,key),sides=slice_by('side',(0,1)),inputs=slice_by('index',(2,3)),
-                    halves=slice_by('half',(0,1)),previous=slice_by('history',matched.CONTEXTS),
-                    min_remove_position=min(z['change_pct'] for z in slice_by('position',range(8),True)),
+                    halves=slice_by('half',(0,1)),previous=slice_by('history',design.CONTEXTS),
+                    min_remove_position=min(z['change_pct'] for z in slice_by('position',range(3),True)),
                     wins=sum(sum(x[key] for x in a)>sum(x[key] for x in b) for a,b in table.values()))
-        result['consistent']=result['min_remove_position']>0 and all(v['change_pct']>0
+        prior=[q['change_pct'] for q in result['previous']]
+        result['nonpositive_histories']=sum(x<=0 for x in prior)
+        result['min_history_pct']=min(prior)
+        result['consistent']=result['nonpositive_histories']==0 and result['min_remove_position']>0 and all(v['change_pct']>0
                                                 for x in ['inputs','sides','halves'] for v in result[x])
         return result
     return dict(pick=pick,control=BASE,cells=len(table),clocks={name:view(name) for name in matched.CLOCKS},
@@ -96,7 +101,7 @@ def replay(d):
     need(encode(d['capacity'])==encode({t+s:1 for t in TAGS for s in ('','_check')}),'resident blocks')
     order,rank=matched.rank(d['screen'],*PARAMS,k.MAC)
     other=order[0];need(other==d['pick'],'screen decision')
-    shift=d['bench_start_ns'];need(number(shift) and d['end_ns']<190*NS,'duration')
+    shift=d['bench_start_ns'];need(number(shift) and d['end_ns']<900*NS,'duration')
     n=15
     for pick in (None,other):
         for batch in groups(pick):n+=1+3*(2 if pick else len(TAGS))+len(batch)
@@ -108,6 +113,7 @@ def replay(d):
     for part,pick in [('screen',None),('paired',other)]:
         j=0
         for batch in groups(pick):
+            section=cp[cursor][0]
             record=RECORDS[batch[0]['index']]
             cursor+=1
             for name in ([BASE,pick] if pick else TAGS):
@@ -124,13 +130,14 @@ def replay(d):
                 a,b=shift+x['begin'],shift+x['end']
                 need(cp[cursor][1]<=a<b<=cp[cursor+1][0] and 0<x['event_ns']<800_000_000 and
                      (b-a)==x['wall_ns']<NS and least_ps(x['event_ns'])<=1000*(b-a+1_000_000),'batch clock')
-                need(x['begin']<160*NS,'finite test')
+                need(x['begin']<870*NS,'finite test')
                 watt,temp,hz,u,flags,limit=x['pre']
                 need(all(type(v) in (int,float) and 0<=v<1e15 for v in x['pre']) and
                      watt<2000 and temp<63 and u<=100 and number(flags) and not flags&232 and limit==400,'guard')
+                limits.check_time(section,b,limits.K_LIMIT)
                 runs.append((a,b));cursor+=1
         need(j==len(d[part]),'trailing record')
-    need(len(runs)==720 and cursor==n-2 and checks==len(d['checks'])==48,'trial size')
+    need(len(runs)==4896 and cursor==n-2 and checks==len(d['checks'])==48,'trial size')
     samples=d['samples']
     first=max(i for i,q in enumerate(samples) if q['sample_ns']<=runs[0][0])
     last=min(i for i,q in enumerate(samples) if q['start_ns']>=runs[-1][1])
@@ -143,7 +150,9 @@ def replay(d):
                 sustained_mining=None)
 
 def review(dir):
-    val=replay(read(dir/'samples.json.gz'))
+    d=read(dir/'samples.json.gz')
+    client_watch.audit(d);pdh_pair.audit(d)
+    val=replay(d)
     need(encode(val)==encode(read(dir/'result.json')),'score')
     return val
 def device(mods,values,bins,dir,wait):
@@ -153,13 +162,13 @@ def device(mods,values,bins,dir,wait):
     d=dict(complete=False,checks=[],screen=[],paired=[],contract=sealed())
     dir.mkdir()
     try:
-        stream_device.wait_idle(q,wait)
+        precheck.wait_idle(q,wait)
         with ExitStack() as main:
-            watch=observer.Monitor(main,d,q,eng)
+            watch=pdh_pair.monitor(observer,main,d,q,eng)
             watch.ready()
             try:
                 with ExitStack() as es:
-                    b=trial.Benchmark(es,watch,bins,d)
+                    b=limits.matrix(trial)(es,watch,bins,d)
                     d['bench_start_ns']=b.t0-watch.t0
                     d['capacity']={name:m['resident_ctas'] for name,m in b.meta.items()}
                     watch.guard(True)
@@ -169,6 +178,7 @@ def device(mods,values,bins,dir,wait):
                             print('Holdout',d['pick'],flush=True)
                         pick=d.get('pick')
                         for g in groups(pick):
+                            b.begin_section()
                             with ExitStack() as stage:
                                 b.bind(stage,values[g[0]['index']])
                                 for name in ([BASE,pick] if pick else TAGS):b.verify(name)
@@ -176,10 +186,12 @@ def device(mods,values,bins,dir,wait):
                                     a,z,e,pre,hits=b.batch(p['arm'],4)
                                     d[part].append(dict(**p,count=4,begin=a,end=z,wall_ns=z-a,event_ns=e,
                                                         pre=pre,selected=hits))
+                            b.check_section()
                             print(part,len(d[part]),'batches',flush=True)
                     watch.guard(True);d['final_check']=True
             finally:
                 watch.guard(True);d['after_release']=True;d['end_ns']=k.clock()-watch.t0
+        client_watch.audit(d);pdh_pair.audit(d)
         d['complete']=True
         out=replay(d)
     except BaseException as exc:

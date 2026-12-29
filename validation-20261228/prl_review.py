@@ -50,17 +50,20 @@ def validate(d):
             require(all(type(t)==int and a<=t<=z for t in series) and series==sorted(series),'time scope')
         require(all(0<b[0]-a[0]<=70 for a,b in zip(p['reports'],p['reports'][1:])),'report gap')
         require(all(x[2]<=y[2] and x[3]<=y[3] for x,y in zip(p['reports'],p['reports'][1:])),'counter decrease')
-        ok=[];bad=[]
+        ok=[];bad=[];prefix=[0]
         for t,k,lat,effort in p['outcomes']:
             require(k in ('ok','invalid','stale','closed','error'),'outcome')
             if k=='ok':
                 require(type(lat)==int and lat>=0 and p['jobs'][0]<=t,'accepted')
                 ok.append(t)
             if k=='invalid':bad.append(t)
+            if k in ('ok','invalid'):prefix.append(len(ok))
         for r in p['reports']:
             require(len(r)==10 and (r[1] is None or 0<=r[1]<50000),'meter scope')
             for h,v in ((r[2],ok),(r[3],bad)):
                 require(type(h) is int and bisect.bisect_left(v,r[0])<=h<=bisect.bisect_right(v,r[0]),'cumulative counter')
+            # Both counters must be attainable at one point in the ordered log.
+            require(prefix[r[2]+r[3]]==r[2],'incompatible cumulative counters')
     require(parts and parts[0]['first']==0,'start')
 def rolling(parts,L,R):
     # Each accepted share is present in every window ending during [t,t+DAY).

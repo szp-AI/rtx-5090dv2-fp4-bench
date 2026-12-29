@@ -3,7 +3,7 @@
 """
 from pathlib import Path
 from contextlib import ExitStack
-from time import perf_counter_ns as clock
+from time import perf_counter_ns as clock,sleep
 import sys,argparse
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
@@ -50,6 +50,11 @@ def attach(records,schedule):
         need((r['tag'],r['side'],r['index'])==(s['arm'],s['side'],s['index']),'assignment')
         rows.append(dict(**s,count=r['count'],wall_ns=r['wall_ns'],event_ns=r['event_ns']))
     return rows
+def require_capacity(blocks,threads,registers):
+    # SM 12.0 necessary bounds. Actual allocations can be more restrictive.
+    need(all(number(v) and v>0 for v in (blocks,threads,registers)) and
+         threads<=1024 and blocks<=32 and registers<=255 and
+         blocks*threads<=1536 and blocks*threads*registers<=65536,'occupancy')
 def result(d,phase,pick=None):
     need(d['phase']==phase and d['complete'] is True and d['pick']==pick and d['input_sha256']==sha(encode(read(root/'fp4_inputs.json')[phase])),'scope')
     plan=list(checks(phase,pick));rows=d['rows']
@@ -57,7 +62,7 @@ def result(d,phase,pick=None):
     need(d['arms']=={k:RULES['arms'][k] for k in keys} and sorted(d['device_capacity'])==keys,'arms')
     for k in keys:
         n=d['device_capacity'][k];nt=d['arms'][k]['nt']
-        need(number(n) and 0<n*nt<=1536,'occupancy')
+        require_capacity(n,nt,d['arms'][k]['reg'])
     need(len(plan)==len(rows) and 0<d['end_ns']<120*NS,'trial volume')
     forced=set(range(13))|{13+2*len(rows),14+2*len(rows)}
     cp=stream_meter.replay(d,forced)
@@ -159,6 +164,7 @@ def hardware(args,release,nv,ref):
     for phase in STAGES:
         pick=None if phase=='screen' else previous['pick'] if phase=='r61' else scores['screen']['picks'][phase]
         print('STAGE',phase,pick,flush=True)
+        if phase!='screen':sleep(4)  # settle before all twelve original idle checks
         q=stage(batches[phase][0],bins,batches[phase][1],quiet,eng,phase,pick,where)
         scores[phase]=q
         del batches[phase]

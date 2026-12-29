@@ -36,7 +36,7 @@ def controls():
     a=20*MS
     # Synthetic guard endpoints for this test only, not a power record.
     origin=19*a
-    doc=dict(capacity=3,origin_ns=origin,samples=[],checkpoints=[[i*a,-1] for i in range(len(rows)+27)])
+    doc=dict(contract=dict(tag='c8x64'),capacity=3,origin_ns=origin,samples=[],checkpoints=[[i*a,-1] for i in range(len(rows)+27)])
     samples=[dict(words=p.WORDS,rounds=1 if i==0 else 32768,errors=0,
                   input_sha256=['%064x'%i,'%064x'%(i+11)],output_sha256='%064x'%(i+21)) for i in range(9)]
     doc['controls']=dict(device_run=False,samples=samples,seeds=[str((1<<63)+i) for i in range(9)])
@@ -49,6 +49,7 @@ const assert=require('node:assert/strict'),v=require('./stream_exact.cjs');
 const [name,cases]=JSON.parse(require('node:fs').readFileSync(0));
 for(const [args,expected] of cases){
   let ok=true;
+  if(name==='controls')args.push(({c8x64:40,q0:134})[args[0].contract.tag]);
   try{v[name](...args)}catch(e){if(e.code!=='ERR_ASSERTION')throw e;ok=false}
   assert.equal(ok,expected,name)
 }
@@ -121,5 +122,8 @@ class Pipeline(unittest.TestCase):
         bad=copy.deepcopy(d)
         bad['controls']['samples'][1]['input_sha256']=bad['controls']['samples'][0]['input_sha256']
         cases.append(([bad,n,256],False))
+        for capacity,ok in [(3,True),(4,False),(0,False)]:
+            probe=copy.deepcopy(d);probe['contract']['tag']='q0';probe['capacity']=capacity
+            cases.append(([probe,n,128],ok))
         dual('controls',cases)
 if __name__=='__main__':unittest.main()

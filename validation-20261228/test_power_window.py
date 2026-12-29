@@ -48,6 +48,28 @@ class Coverage(unittest.TestCase):
             self.assertLessEqual(a,400);self.assertGreaterEqual(b,400)
             self.assertLess(b-a,.1)
         self.assertTrue(z['all_limits_sampled_400'])
+    def test_prefix(self):
+        import partial_power as partial
+        n=partial.portion(W,W+73405*B)
+        self.assertEqual(n,73200)
+        self.assertEqual(partial.portion(W,W+1204*B-1),600)
+        self.assertEqual(partial.portion(W,W+1204*B),1200)
+        self.assertRaises(ValueError,partial.portion,W,W+603*B)
+        self.assertRaises(ValueError,partial.portion,W,W+86404*B)
+        x,a=source(520,p.STEPS[0],0)
+        y,b=source(500,p.STEPS[1],257*B+236000000)
+        z=p.calculate(x,y,a,b,W+B+300000000,600)
+        trial=dict(left=10,right=610,seconds=600,accepted=20,confirmed=19)
+        q=partial.summarize(z,0,10,trial)
+        self.assertIsNone(q['daily_board_kWh'])
+        self.assertIsNone(q['daily_pass'])
+        self.assertEqual(sum(q['primary_missing']),86400-600)
+        self.assertFalse(z['all_limits_sampled_400'])
+        self.assertNotIn('elapsed_day',z)
+        for bad in [dict(z,elapsed_day={}),dict(z,all_limits_sampled_400=True)]:
+            self.assertRaises(ValueError,partial.summarize,bad,0,10,trial)
+        for k in ['seconds','left','right','confirmed','accepted']:
+            self.assertRaises(ValueError,partial.summarize,z,0,10,dict(trial,**{k:0}))
     def test_corruption(self):
         x,y,a,b=example(0)
         with self.assertRaises(ValueError):p.calculate(x,y,a,b,W,86400)

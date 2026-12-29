@@ -112,18 +112,32 @@ const csv = name => bytes(name).toString('ascii').trimEnd().split(/\r?\n/).slice
 function pairs(data, report, start, trace, power, method){
   const sealed=source.checked(data,start);
   assert.deepEqual(report.plan,sealed.plan);assert.equal(report.source_hash,sealed.hash);
-  const seq=csv(trace).filter(r=>r[4]==='1'), p=data.parts.at(-1);
+  const seq=csv(trace).filter(r=>r[4]==='1');
+  const times=seq.map(r=>BigInt(r[3])/1000000000n-start);
+  const fits=data.parts.filter(s=>times.every(t=>BigInt(s.first)<=t&&t<=BigInt(s.last)+2n));
+  assert.equal(fits.length,1,'API trace must belong to exactly one process');
+  const p=fits[0];
   const ok=p.outcomes.filter(r=>r[1]==='ok').map(q=>BigInt(q[0])+start);
-  let misses=0,exc=0,pre=0,post=0;
+  let misses=0,exc=0,pre=0,post=0,violation=0,u=0,v=0;
+  const seen=new Set(['0,0']), invalid=[];
+  for(const [t,k] of p.outcomes){
+    if(k==='ok')u++;
+    else if(k==='invalid'){v++;invalid.push(BigInt(t)+start)}
+    else continue;
+    seen.add([u,v].join(','));
+  }
   for(const r of seq){
     assert.equal(BigInt(r[9]),unit);
     let a=BigInt(r[3])/1000000000n, b=(BigInt(r[3])+BigInt(r[2])-BigInt(r[1]))/1000000000n;
-    let n=Number(r[6]);
+    let n=Number(r[6]),m=Number(r[7]);
+    assert(n>0&&seen.has([r[6],r[7]].join(',')),'API incompatible prefix');
+    violation+=Number((m>0&&invalid[m-1]>b)||(m<invalid.length&&invalid[m]<a));
     misses+=Number(ok[n-1]!==BigInt(r[20]));
     const cut=t=>{let i=0,j=ok.length;while(i<j){let k=(i+j)>>1;if(ok[k]>=t)j=k;else i=k+1}return i};
     pre=cut(a);post=cut(b+1n);
     exc+=Number(n<pre||n>post);
   }
+  assert.equal(violation,report.match.invalid_disagreement);
   assert.equal(misses,report.match.last_share_differences);
   assert.equal(exc,report.match.counter_outside_request_second);
   const a=seq[0],b=seq.at(-1);

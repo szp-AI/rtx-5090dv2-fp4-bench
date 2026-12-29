@@ -6,8 +6,8 @@ import argparse,sys,ctypes as c
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 from stream_protocol import *
-import warp_build as build,warp_summary as audit
-from stream_device import wait_idle
+import warp_build as build,warp_summary as audit,client_watch,pdh_pair
+from precheck import wait_idle
 P,U,F=c.c_void_p,c.c_size_t,c.c_float
 MAX=8160*48+2*PAD
 def relative(t):
@@ -69,7 +69,7 @@ def measure(arms,bins,data,inputs,args):
     try:
         wait_idle(q,args.wait)
         with ExitStack() as monitor:
-            w=observer.Monitor(monitor,d,q,eng)
+            w=pdh_pair.monitor(observer,monitor,d,q,eng)
             w.ready()
             try:
                 with ExitStack() as es:
@@ -82,6 +82,7 @@ def measure(arms,bins,data,inputs,args):
                     w.guard(True);d['final_check']=True
             finally:
                 w.guard(True);d['after_release']=True;d['end_ns']=now()-w.t0
+        client_watch.audit(d);pdh_pair.audit(d)
         d.update(complete=True,trace=sha(trace))
         out=audit.verify(d,trace)
     except BaseException as e:

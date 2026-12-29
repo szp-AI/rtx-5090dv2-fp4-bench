@@ -34,13 +34,14 @@ function checked(d,epoch,synthetic=false){
             let last=p.first;
             for(let t of row){assert(num(t)&&last<=t&&t<=end);last=t}
         }
-        const yes=[],bad=[];
+        const yes=[],bad=[],stream=[];
         for(const [t,k,lat] of p.outcomes){
+            if(k==='ok'||k==='invalid')stream.push(k);
             if(k==='ok'){assert(t>=p.jobs[0]&&num(lat));yes.push(t)}
             else if(k==='invalid')bad.push(t);
             else assert(['closed','error','stale'].includes(k))
         }
-        let lastTime=null,n=0,m=0;
+        let lastTime=null,n=0,m=0,seen=0,accepted=0;
         for(const report of p.reports){
             const [t,h,u,v]=report;
             assert(report.length===10&&(h===null||(num(h)&&h<50000)));
@@ -50,6 +51,8 @@ function checked(d,epoch,synthetic=false){
             for(const [idx,ts] of [[u,yes],[v,bad]]){
                 assert(idx<=ts.length&&(idx===0||ts[idx-1]<=t)&&(idx===ts.length||ts[idx]>=t))
             }
+            while(seen<u+v)if(stream[seen++]==='ok')accepted++;
+            assert.equal(accepted,u,'counters must describe one prefix');
             n=u;m=v;
         }
         for(let k=0;k<yes.length;k++){all.push(yes[k]);(k<n?included:tail).push(yes[k])}
