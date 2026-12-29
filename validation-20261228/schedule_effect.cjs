@@ -117,5 +117,5 @@ if(require.main===module){
  }
  console.log(res.reference,res.bundles)
 }
-module.exports={audit,replay};
+module.exports={audit,replay,fromRelease};
 
