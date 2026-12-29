@@ -152,6 +152,12 @@ def evidence():
         records=board_windows.describe(load('board_windows'))
         out['board_trials']=len(records)
         out['over_by_energy_lower']=[q['test'] for q in records if q['settled']['over']]
+    if (base/'session_extension.json').exists():
+        import session_extension as ext
+        out['rolling_through_last_report']=ext.verify(load('session_extension'))['confirmed']['total']
+    if (base/'schedule_effect.json').exists():
+        import schedule_effect as se
+        out['best_observed_selection_estimate']=se.verify(load('schedule_effect'))['bundles']['all']['best_input']
     return out
 def manifest():
     f=base/'SHA256SUMS'
