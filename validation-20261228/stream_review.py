@@ -75,6 +75,39 @@ def power(d,n):
     need(0<=a<b<len(p) and p[b]['delta_mJ']>p[a]['delta_mJ'] and
          any(s['W']>0 for s in p[a+1:b]),'no in-window power evidence')
 
+def covered(intervals,elapsed,width):
+    """Sorted complete witnesses. Cover all real starts of a closed window."""
+    reach=0
+    for left,right in intervals:
+        # This witness works for starts in [right-width, left].
+        if right-width>reach:return False
+        reach=left
+        if reach>=elapsed-width:return True
+    return False
+
+def progress(d,n):
+    """After stream_meter.stream. Ignore both forced boundary samples for liveness."""
+    first,last=(d['checkpoints'][k][1] for k in (18,19+n))
+    block=d['samples'][first:last+1]
+    origin=d['origin_ns']
+    elapsed=d['elapsed_ns']
+    # As in the validation branch, bound the separation of actual reads,
+    # not just successive entries to guard(). Include the closing tail.
+    bound=max(origin+elapsed-block[-1]['start_ns'],
+              max(y['sample_ns']-x['start_ns'] for x,y in zip(block,block[1:])))
+    need(bound<=NS,'unresolved monitor interval')
+    inside=block[1:-1]
+    need(len(inside)>=2 and origin<=inside[0]['start_ns'] and
+         inside[-1]['sample_ns']<=origin+d['before_join_ns'],'interior readings')
+    width=min(elapsed,60*NS)
+    watts=[(s['start_ns']-origin,s['sample_ns']-origin) for s in inside if s['W']>0]
+    increments=[(a['start_ns']-origin,b['sample_ns']-origin)
+                for a,b in zip(inside,inside[1:]) if a['delta_mJ']<b['delta_mJ']]
+    need(covered(watts,elapsed,width),'missing interior power coverage')
+    need(covered(increments,elapsed,width),'missing interior energy progress')
+    return dict(max_gap_ns=bound,positive_reads=len(watts),energy_steps=len(increments),
+                interior_energy_mJ=inside[-1]['delta_mJ']-inside[0]['delta_mJ'])
+
 def inputs(d,order):
     c=d['controls']
     need(c['device_run'] is False and len(c['samples'])==len(set(c['seeds']))==len(c['seeds'])==9,'control data')
@@ -115,7 +148,10 @@ def resident_record(d,pinned):
     guards['occupancy/residency.py']='90739eff8ec55fe8bb2ee8350700e745a078eba8333d8f0bc7b6d099f930639c'
     balanced=dict(guards)
     balanced['occupancy/residency.py']='650ff35f0697e970ca7f8b920259860daf80272f8e9914ca30466ef65934d401'
-    need(d['plan']==BASE_PIN and d['sources'] in (current,guards,balanced,previous),'residency sources')
+    prior=dict(current)
+    prior['validation-20261228/stream_review.py']='5285415e2aec0b1c8293a45aa51e80db5de21673c97922f6f08eba8e4b93e0b1'
+    prior['validation-20261228/stream_exact.cjs']='8aa3b1533ca8fe0220b16e011b7ca8a9b56ac2a40fe220536e0f305ca7bfe5c6'
+    need(d['plan']==BASE_PIN and d['sources'] in (current,prior,guards,balanced,previous),'residency sources')
     need(encode([{k:e[k] for k in ('plan','lock')} for e in d['epochs']])==
          encode(pinned['input_controls']),'residency manifests')
     if d['mode']=='host':
@@ -186,6 +222,8 @@ def validate(d,rows,raw,folders,verify_source=True):
     serial(rows)
     if d['mode']=='duration' or six or resident:
         power(d,len(rows))
+        region['entry_gap_ns']=region['max_gap_ns']
+        region.update(progress(d,n))
     result.update(telemetry=region,capacity=d['capacity'],control_words=10*WORDS)
     if d['mode']=='duration':
         need(d['elapsed_ns']>=DURATION and region['n']>2,'duration')

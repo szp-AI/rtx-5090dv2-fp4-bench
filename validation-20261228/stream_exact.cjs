@@ -140,6 +140,44 @@ function checkControls(d,arm){
     assert(exact(row[4])&&row[4]>0&&row[4]<1e9);
   }
 }
+// Sweep backwards. The last window must contain a complete witness.
+// The preceding witness must still fit when the later one first fits.
+function covered(ranges,elapsed,width){
+  let latestStart=elapsed-width;
+  for(let j=ranges.length-1;j>=0;j--){
+    const [a,b]=ranges[j];
+    if(a<latestStart)return false;
+    if(b<=width)return true;
+    latestStart=b-width;
+  }
+  return false;
+}
+function progress(d,n){
+  const from=d.checkpoints[18][1],to=d.checkpoints[n+19][1],t=d.origin_ns;
+  assert(exact(from)&&exact(to)&&from+3<=to&&to<d.samples.length);
+  assert(exact(t)&&exact(d.elapsed_ns)&&exact(d.before_join_ns)&&d.before_join_ns<=d.elapsed_ns);
+  const watt=[],step=[],width=Math.min(60e9,d.elapsed_ns);
+  let gap=t+d.elapsed_ns-d.samples[to].start_ns;
+  for(let k=to;k>=from;k--){
+    const s=d.samples[k],next=d.samples[k+1];
+    assert(exact(s.start_ns)&&exact(s.sample_ns)&&s.start_ns<=s.sample_ns&&exact(s.delta_mJ));
+    if(k<to){
+      assert(next.start_ns>s.sample_ns&&s.delta_mJ<=next.delta_mJ);
+      gap=Math.max(gap,next.sample_ns-s.start_ns);
+    }
+    if(k===to||k===from)continue;
+    assert(t<=s.start_ns&&s.sample_ns<=t+d.before_join_ns);
+    assert(Number.isFinite(s.W)&&s.W>=0);
+    if(s.W>0)watt.push([s.start_ns-t,s.sample_ns-t]);
+    if(k+1<to&&next.delta_mJ>s.delta_mJ)step.push([s.start_ns-t,next.sample_ns-t]);
+  }
+  assert(d.samples[from].sample_ns<=t&&d.samples[to].start_ns>=t+d.before_join_ns&&
+         d.samples[to].sample_ns<=t+d.elapsed_ns&&gap<=1e9,'unresolved monitor interval');
+  assert(covered(watt.reverse(),d.elapsed_ns,width),'missing interior power coverage');
+  assert(covered(step.reverse(),d.elapsed_ns,width),'missing interior energy progress');
+  return {max_gap_ns:gap,positive_reads:watt.length,energy_steps:step.length,
+    interior_energy_mJ:d.samples[to-1].delta_mJ-d.samples[from+1].delta_mJ};
+}
 function inspect(folder,inputs){
   const meta=z.gunzipSync(read(folder,'run.json.gz')),d=JSON.parse(meta),host=d.mode==='host';
   const rel=z.gunzipSync(read(folder,'times.json.gz')),r=JSON.parse(rel),done=read(folder,'receipts.bin');
@@ -246,6 +284,7 @@ function inspect(folder,inputs){
     controlTiming(d,hits);
     serial(r);
     if(six||resident||d.mode==='duration'){
+      progress(d,hits);
       const a=d.checkpoints[18][1],b=d.checkpoints[19+hits][1];
       assert(exact(a)&&exact(b)&&a<b&&b<d.samples.length);
       assert(d.samples[b].delta_mJ>d.samples[a].delta_mJ&&d.samples.slice(a+1,b).some(s=>s.W>0));
@@ -268,4 +307,4 @@ function inspect(folder,inputs){
     device_rate:host?null:d.score.full_rate,threshold:host?null:counted>=3352000n*elapsed};
 }
 if(require.main===module)console.log(inspect(process.argv[2],process.argv.slice(3)));
-module.exports={inspect,serial,retirement,controlTiming,checkControls};
+module.exports={inspect,progress,covered,serial,retirement,controlTiming,checkControls};

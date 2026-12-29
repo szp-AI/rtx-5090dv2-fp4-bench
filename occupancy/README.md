@@ -82,7 +82,7 @@ python -I -B test_handoff.py --host H0 H14 H29 --locks LOCK1 LOCK2
 
 ### 设备阶段
 
-仅在生产与其他采集结束、同卡独占空闲、原安全条件均满足时执行。先复核短测的输入与位置轮换，选定一档，K 取 0、14 或 29，SCREEN 是本机的 residency.json.gz。程序拒绝模拟、未完成和无法评价的短测。不会自动选取最快档。驱动报告的容量不合、争用、超温或错算都应中止当次试验。先运行有限试测并复核，再决定是否开启连续窗口。PILOT 和 LONG 各自使用新目录。
+仅在生产与其他采集结束、同卡独占空闲、原安全条件均满足时执行。先复核短测的输入与位置轮换，选定一档，K 取 0、14 或 29，SCREEN 是本机的 residency.json.gz。程序拒绝模拟、未完成和无法评价的短测。不会自动选取最快档。驱动报告的容量不合、争用、超温或错算都应中止当次试验。先运行有限试测并复核，再决定是否开启连续窗口。两个阶段都要通过[计分期间的电表复核](../six/progress.md)。PILOT 和 LONG 各自使用新目录。
 
 ```text
 python -I -B resident_stream.py ROOT BUILD LOCK1 LOCK2 --mode pilot --kib K --screen SCREEN --reference REF --compiler NVRTC --target PILOT

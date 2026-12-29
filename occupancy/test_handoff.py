@@ -50,6 +50,21 @@ class Handoff(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     rs.admission(args, meta.copy())
 
+    def test_prior_review_pair(self):
+        rule = rs.review.plan()
+        sources = rs.review.resident_sources()
+        d = dict(contract=rs.contract(29), mode="host", plan=rs.review.BASE_PIN,
+                 sources=sources, epochs=rule["input_controls"])
+        prior = {"validation-20261228/stream_review.py":
+                 "5285415e2aec0b1c8293a45aa51e80db5de21673c97922f6f08eba8e4b93e0b1",
+                 "validation-20261228/stream_exact.cjs":
+                 "8aa3b1533ca8fe0220b16e011b7ca8a9b56ac2a40fe220536e0f305ca7bfe5c6"}
+        with patch.dict(sources, prior):
+            rs.review.resident_record(d, rule)
+        for key, value in prior.items():
+            with patch.dict(sources, {key: value}), self.assertRaises(ValueError):
+                rs.review.resident_record(d, rule)
+
     def test_residency_meta(self):
         rule = rs.review.plan()
         for k in (0, 14, 29):

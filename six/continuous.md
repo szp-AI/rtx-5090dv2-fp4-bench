@@ -44,4 +44,4 @@ python -I -B six/continuous.py ROOT BUILD LOCK1 LOCK2 --reference REF --compiler
 python -I -B six/verify_run.py LONG LOCK1 LOCK2 --release ROOT --screen SCREEN --pilot PILOT
 ```
 
-[最终复核](verify_run.py) 重开短测、试跑与长测原件，核对镜像、输入、输出、监控和文件间引用。设备长测要求最大监控间隔不超过 1 秒，且区间内有正功率读数与正能量增量。单跑通用复算器只给出本候选的中间结果。混合缩放、驱动容量或时钟不满足预设时保留原件，不能据此宣告通过。
+[最终复核](verify_run.py) 重开短测、试跑与长测原件，核对镜像、输入、输出、监控和文件间引用。设备试跑和长测均检查[窗口内电表进度](progress.md)与 1 秒监控间隔上界。单跑通用复算器只给出本候选的中间结果。混合缩放、驱动容量或时钟不满足预设时保留原件，不能据此宣告通过。
