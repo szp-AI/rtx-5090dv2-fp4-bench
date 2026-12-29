@@ -170,13 +170,46 @@ def hardware(args,release,nv,ref):
     scores['duration_choice']=nominate(scores)
     save(where/'result.json',scores,False)
     print('DURATION CHOICE',scores['duration_choice'],flush=True)
+def bounded_telemetry(d,summary):
+    """Rebuild the alternate validation branch's four gap bounds from the original.
+    Only called after result() has checked the full schedule, outputs and guards.
+    """
+    for arm,blocks in d['device_capacity'].items():
+        nt,reg=(d['arms'][arm][x] for x in ('nt','reg'))
+        need(0<nt<=1024 and 0<reg<=255 and 0<blocks<=32 and
+             blocks*nt<=1536 and blocks*nt*reg<=65536,'capacity bound')
+    for r in d['rows']:
+        need(999*r['event_ns']-2_000_000<=1000*(r['wall_ns']+1_000_000),'event span')
+    scored=[r for r in d['rows'] if r['phase'] in ('screen','paired')]
+    left=scored[0]['include_start']
+    right=scored[-1]['checked_ns']
+    # Keep exactly the adjacent sample pairs intersecting this bracket.
+    gaps=dict(entry_gap_ns=0,energy_gap_bound_ns=0,power_gap_bound_ns=0,sample_gap_bound_ns=0)
+    count=1
+    for a,b in zip(d['samples'],d['samples'][1:]):
+        if b['sample_ns']<=left or a['start_ns']>=right:
+            continue
+        count+=1
+        for key,lo,hi in (('entry_gap_ns','start_ns','start_ns'),
+                          ('energy_gap_bound_ns','e0_ns','e1_ns'),
+                          ('power_gap_bound_ns','e1_ns','sample_ns'),
+                          ('sample_gap_bound_ns','start_ns','sample_ns')):
+            gaps[key]=max(gaps[key],b[hi]-a[lo])
+    need(count==summary['n'] and gaps['entry_gap_ns']==summary['max_gap_ns'],'sample bracket')
+    return dict(summary,**gaps,max_gap_ns=max(gaps.values()))
+
 def audit(where):
     d=read(where/'legacy.json');z={}
+    saved=read(where/'result.json')
+    bounded='entry_gap_ns' in saved['screen']['telemetry']
     for stage in STAGES:
         pick=None if stage=='screen' else d['pick'] if stage=='r61' else z['screen']['picks'][stage]
-        z[stage]=result(read(where/(stage+'.json.gz')),stage,pick)
+        doc=read(where/(stage+'.json.gz'))
+        z[stage]=result(doc,stage,pick)
+        if bounded:
+            z[stage]['telemetry']=bounded_telemetry(doc,z[stage]['telemetry'])
     z['duration_choice']=nominate(z)
-    need(encode(z)==encode(read(where/'result.json')),'results')
+    need(encode(z)==encode(saved),'results')
     return z
 def main():
     a=argparse.ArgumentParser(description=__doc__)
