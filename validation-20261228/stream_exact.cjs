@@ -49,6 +49,28 @@ function serial(rows){
     assert(upload>=101n*BigInt(row[1]),'serial timeline at row '+j);
   }
 }
+// Reverse scan with latest allowable endpoints on each of three streams.
+// Scaled integer ticks match the original host window. A start-of-read
+// timestamp belongs to the compute stream and need not follow prior reads.
+function orderedDownloads(rows, relaxed=false) {
+  const min = (a,b) => a===null || a>b ? b : a;
+  const low = x => relaxed ? (x*99n>100000000n ? x*99n-100000000n : 0n) : 100n*x;
+  let up=null, core=null, down=null;
+  for (let i=rows.length-1; i>=0; --i) {
+    const r=rows[i], w=BigInt(r[9]);
+    down=min(down, 101n*BigInt(r[4])+100000000n);
+    const latestStop=min(core, down-low(w));
+    down=min(down, latestStop+(relaxed ? 101n*w+100000000n : 100n*w));
+    core=latestStop-low(BigInt(r[8]));
+    up=min(up,core)-low(BigInt(r[7]));
+    if (up<101n*BigInt(r[1])) return false;
+  }
+  return true;
+}
+function requireOrderedDownloads(rows) {
+  if (!orderedDownloads(rows))
+    assert.fail(orderedDownloads(rows,true) ? 'download order: nominal' : 'download order: both');
+}
 // Replay the producer loop. Collect one item from a full queue after the
 // submission guard, then drain any outstanding items in order.
 function retirement(rows,doc=null){
@@ -283,6 +305,7 @@ function inspect(folder,inputs){
     checkControls(d,frozen.arms[d.contract.tag]);
     controlTiming(d,hits);
     serial(r);
+    requireOrderedDownloads(r);
     if(six||resident||d.mode==='duration'){
       progress(d,hits);
       const a=d.checkpoints[18][1],b=d.checkpoints[19+hits][1];
@@ -307,4 +330,4 @@ function inspect(folder,inputs){
     device_rate:host?null:d.score.full_rate,threshold:host?null:counted>=3352000n*elapsed};
 }
 if(require.main===module)console.log(inspect(process.argv[2],process.argv.slice(3)));
-module.exports={inspect,progress,covered,serial,retirement,controlTiming,checkControls};
+module.exports={inspect,progress,covered,serial,orderedDownloads,requireOrderedDownloads,retirement,controlTiming,checkControls};

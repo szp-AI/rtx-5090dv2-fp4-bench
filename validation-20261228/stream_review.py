@@ -26,6 +26,37 @@ def serial(rows):
         kernel=max(kernel,up)+100*r[8]
         need(kernel+100*r[9]<=101*r[4]+100_000_000,'serial timeline at row '+str(i))
 
+def ordered_downloads(rows, relaxed=False):
+    """Earliest feasible completion in 0.01 ns. Keep state across all batches.
+
+    The return event starts at the compute stop. Only its endpoint has
+    FIFO order on the download stream. Never sum the return durations.
+    """
+    release = compute = returned = 0
+    for i, row in enumerate(rows):
+        stage, core, span = (100*x for x in row[7:10])
+        upper = span
+        if relaxed:
+            upper += row[9] + 100_000_000
+            stage, core, span = (max(0, 99*x - 100_000_000) for x in row[7:10])
+        release = max(release, 101*row[1]) + stage
+        earliest = max(release, compute) + core
+        # A short return span can force this kernel to finish later.
+        compute = max(earliest, returned - upper)
+        returned = max(returned, compute + span)
+        if returned > 101*row[4] + 100_000_000:
+            return i
+    return None
+
+
+def require_ordered_downloads(rows):
+    conflict = ordered_downloads(rows)
+    if conflict is not None:
+        other = ordered_downloads(rows, relaxed=True)
+        note = 'relaxed feasible' if other is None else 'relaxed row '+str(other)
+        raise ValueError('download order at row '+str(conflict)+', '+note)
+
+
 def retirement(rows,doc=None):
     """Check when the single producer can collect a completed transfer."""
     n=len(rows)
@@ -148,10 +179,13 @@ def resident_record(d,pinned):
     guards['occupancy/residency.py']='90739eff8ec55fe8bb2ee8350700e745a078eba8333d8f0bc7b6d099f930639c'
     balanced=dict(guards)
     balanced['occupancy/residency.py']='650ff35f0697e970ca7f8b920259860daf80272f8e9914ca30466ef65934d401'
+    before_fifo=dict(current)
+    before_fifo['validation-20261228/stream_review.py']='54f1c21dade725c81dbb56f3fd5a95edfe7a91b1e7016c15e753327ec6daef9a'
+    before_fifo['validation-20261228/stream_exact.cjs']='d19905d944ffc9a8d832ec483bd887becf1de9ce80d57e947143e6dba502db7a'
     prior=dict(current)
     prior['validation-20261228/stream_review.py']='5285415e2aec0b1c8293a45aa51e80db5de21673c97922f6f08eba8e4b93e0b1'
     prior['validation-20261228/stream_exact.cjs']='8aa3b1533ca8fe0220b16e011b7ca8a9b56ac2a40fe220536e0f305ca7bfe5c6'
-    need(d['plan']==BASE_PIN and d['sources'] in (current,prior,guards,balanced,previous),'residency sources')
+    need(d['plan']==BASE_PIN and d['sources'] in (current,before_fifo,prior,guards,balanced,previous),'residency sources')
     need(encode([{k:e[k] for k in ('plan','lock')} for e in d['epochs']])==
          encode(pinned['input_controls']),'residency manifests')
     if d['mode']=='host':
@@ -220,6 +254,7 @@ def validate(d,rows,raw,folders,verify_source=True):
     control_timing(d,n)
     retirement(rows,d)
     serial(rows)
+    require_ordered_downloads(rows)
     if d['mode']=='duration' or six or resident:
         power(d,len(rows))
         region['entry_gap_ns']=region['max_gap_ns']
