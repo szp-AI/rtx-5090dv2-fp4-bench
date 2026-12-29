@@ -7,10 +7,10 @@ import argparse,sys
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 from stream_protocol import OPS,NS,WORDS,sha,number,need,read,encode,save,least_ps
-import precheck,client_watch,pdh_pair,section_limits as limits
+import precheck,client_watch,pdh_spacing,section_limits as limits
 import fp4_trial as primary,fp4_registry as reg,stream_device as sd,stream_meter as meter
 import matched,mirror,twelve_build as build,twelve_inputs
-SOURCE='twelve_trial.py section_limits.py pdh_pair.py precheck.py client_watch.py balanced_history.py twelve_build.py twelve_inputs.py mirror.py matched.py stream_device.py stream_meter.py stream_protocol.py fp4_choices.py fp4_registry.py fp4_trial.py'.split()
+SOURCE='twelve_trial.py section_limits.py pdh_pair.py pdh_spacing.py precheck.py client_watch.py balanced_history.py twelve_build.py twelve_inputs.py mirror.py matched.py stream_device.py stream_meter.py stream_protocol.py fp4_choices.py fp4_registry.py fp4_trial.py'.split()
 FILES='twelve_build.json twelve_route.json twelve_inputs.json stream_plan.json fp4_inputs.json fp4_compile.json'.split()
 BASE=mirror.BASE
 AUX=mirror.AUX
@@ -128,7 +128,7 @@ def review(folder,original):
     def check(phase,pick,parent):
         record=read(folder/(phase+'.json.gz'))
         client_watch.audit(record)
-        pdh_pair.audit(record)
+        pdh_spacing.audit(record)
         return validate(record,phase,pick,parent)
     out=run_all(prior,check)
     need(encode(out)==encode(read(folder/'result.json')),'changed results')
@@ -158,7 +158,7 @@ def hardware(release,nv,ref,target,orig,wait):
         print('BEGIN',phase,pick,flush=True)
         try:
             with ExitStack() as level:
-                obs=pdh_pair.monitor(observer,level,d,q,eng)
+                obs=pdh_spacing.monitor(observer,level,d,q,eng)
                 obs.ready()
                 try:
                     with ExitStack() as es:
@@ -171,7 +171,7 @@ def hardware(release,nv,ref,target,orig,wait):
                             obs.guard(True);d['final_check']=True
                 finally:
                     obs.guard(True);d['after_release']=True;d['end_ns']=primary.clock()-obs.t0
-            client_watch.audit(d);pdh_pair.audit(d)
+            client_watch.audit(d);pdh_spacing.audit(d)
             d['complete']=True
             score=validate(d,phase,pick,parent)
         except BaseException as exc:

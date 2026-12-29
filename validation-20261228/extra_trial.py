@@ -10,7 +10,7 @@ root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 from stream_protocol import need,save,read,encode,sha,NS,number,least_ps
 import extra_plan as plan,extra_layout as build,section_limits as limits
-import k780_trial as k,stream_meter as meter,client_watch,pdh_pair,precheck
+import k780_trial as k,stream_meter as meter,client_watch,pdh_spacing,precheck
 def validate(d):
     need(d['complete'] is True and 'exception_type' not in d and d['binding']==plan.sealed(),'trial binding')
     rule=plan.contract();tags=rule['eligible']
@@ -58,7 +58,7 @@ def validate(d):
                 measurements=q,telemetry=stats),compact
 def review(folder):
     d=read(folder/'samples.json.gz')
-    client_watch.audit(d);pdh_pair.audit(d)
+    client_watch.audit(d);pdh_spacing.audit(d)
     out,aggregate=validate(d)
     need(encode(read(folder/'result.json'))==encode(out),'replayed result')
     return out,aggregate
@@ -72,7 +72,7 @@ def collect(mods,values,bins,folder,wait):
     try:
         precheck.wait_idle(quiet,wait)
         with ExitStack() as stack:
-            watch=pdh_pair.monitor(observer,stack,d,quiet,eng)
+            watch=pdh_spacing.monitor(observer,stack,d,quiet,eng)
             watch.ready()
             try:
                 with ExitStack() as es:
@@ -94,7 +94,7 @@ def collect(mods,values,bins,folder,wait):
                     watch.guard(True);d['final_check']=True
             finally:
                 watch.guard(True);d['after_release']=True;d['end_ns']=clock()-watch.t0
-        client_watch.audit(d);pdh_pair.audit(d)
+        client_watch.audit(d);pdh_spacing.audit(d)
         d['complete']=True
         out,aggregate=validate(d)
     except BaseException as exc:

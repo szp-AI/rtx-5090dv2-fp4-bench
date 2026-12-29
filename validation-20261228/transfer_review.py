@@ -4,7 +4,7 @@ import sys,json,argparse
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 from stream_protocol import NS,N,EPOCH,need,number,read,sha,encode,save,image_contract,locks,summary,receipts_ok
-import transfer_plan as plan,stream_review as audit,stream_meter as meter,client_watch,pdh_pair
+import transfer_plan as plan,stream_review as audit,stream_meter as meter,client_watch,pdh_spacing
 from transfer_plan import SIZE,ORDER,RUNS,TAG
 START=18
 WIDTH=SIZE+2
@@ -44,7 +44,7 @@ def derive(d,raw,folders):
     need(len(d['checkpoints'])==END+7 and len(d['before'])==len(d['after'])==5,'checkpoint count')
     checks=meter.replay(d,forced)
     client_watch.audit(d)
-    pdh_pair.audit(d)
+    pdh_spacing.audit(d)
     audit.inputs(d,d['before']+d['after'])
     audit.controls_fit(d,END-20,read(root/'stream_plan.json')['arms'][TAG]['nt'])
     region=meter.region(d,d['checkpoints'][START][1],d['checkpoints'][END-1][1])

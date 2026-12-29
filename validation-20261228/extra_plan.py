@@ -11,7 +11,7 @@ from stream_protocol import read,sha,save,encode,need,NS,number
 import extra_layout as layout
 from extra_layout import CONTROL,OLD
 MAC=2720*160*256*65536
-FILES='extra_plan.py extra_layout.py extra_trial.py extra_build.json k780_trial.py k780_compile.py k780_build.json k780_inputs.json section_limits.py precheck.py client_watch.py pdh_pair.py matched.py stream_device.py stream_meter.py stream_protocol.py'.split()
+FILES='extra_plan.py extra_layout.py extra_trial.py extra_build.json k780_trial.py k780_compile.py k780_build.json k780_inputs.json section_limits.py precheck.py client_watch.py pdh_pair.py pdh_spacing.py matched.py stream_device.py stream_meter.py stream_protocol.py'.split()
 PREFIX=5
 def actual(tag):return CONTROL if tag in ('same','repeat') else tag
 def labels(kept):

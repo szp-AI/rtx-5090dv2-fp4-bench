@@ -82,6 +82,9 @@ def evidence():
     if (base/'cycle_budget.json').exists():
         import cycle_budget
         c=cycle_budget.verify(load('cycle_budget'))
+        import position_transfer
+        split=position_transfer.verify(load('position_transfer'))
+        out['slower_again_plain']=split['event']['same_plain']['up']
         out['counter_launches']=c['event']['n']
         out['model_only_mixed_maxima']=c['event']['marginal_full']
     if (base/'gpu_run.json').exists():
@@ -98,6 +101,9 @@ def evidence():
         need([scope['endpoints'][k] for k in ('lower_mJ','upper_mJ')]==periods['energy_mJ'] and
              summary['achieved']==r['gate'],'periods')
         watts=watt_cross.verify(load('watt_cross'),run,periods)
+        import flag_windows
+        arms=flag_windows.check(load('flag_windows'),run,scope)
+        out['fully_clear_30s_windows']=arms[-1]['windows']['clear']
         need(all(e['windows'][-1]['mean_W'][0]<=x<=e['windows'][-1]['mean_W'][1]
                  for x in watts['counter_W']),'energy coverage')
         out.update(tops=r['whole_tops'],seconds=r['seconds'],passed_3352=r['gate'],

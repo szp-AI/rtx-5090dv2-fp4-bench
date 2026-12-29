@@ -9,14 +9,14 @@ import sys,argparse
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 from stream_protocol import sha,read,encode,need,save,NS,number,least_ps
-import precheck,client_watch,pdh_pair,balanced_history as design,section_limits as limits
+import precheck,client_watch,pdh_spacing,balanced_history as design,section_limits as limits
 import k780_trial as k, korder_build as build,matched,stream_meter,stream_device
 BUILD=read(root/'korder_build.json')
 TAGS=BUILD['kept']
 BASE=build.CONTROL
 PARAMS=(TAGS,BASE,[0,1],'K780-16-order/1')
 RECORDS=read(root/'k780_inputs.json')['records']
-PINNED='korder_trial.py section_limits.py pdh_pair.py precheck.py client_watch.py balanced_history.py korder_build.py korder_route.py korder_build.json korder_route.json k780_compile.py k780_inputs.json k780_trial.py k780_build.json matched.py stream_meter.py stream_protocol.py stream_device.py'.split()
+PINNED='korder_trial.py section_limits.py pdh_pair.py pdh_spacing.py precheck.py client_watch.py balanced_history.py korder_build.py korder_route.py korder_build.json korder_route.json k780_compile.py k780_inputs.json k780_trial.py k780_build.json matched.py stream_meter.py stream_protocol.py stream_device.py'.split()
 
 def groups(pick):
     if pick is None:
@@ -151,7 +151,7 @@ def replay(d):
 
 def review(dir):
     d=read(dir/'samples.json.gz')
-    client_watch.audit(d);pdh_pair.audit(d)
+    client_watch.audit(d);pdh_spacing.audit(d)
     val=replay(d)
     need(encode(val)==encode(read(dir/'result.json')),'score')
     return val
@@ -164,7 +164,7 @@ def device(mods,values,bins,dir,wait):
     try:
         precheck.wait_idle(q,wait)
         with ExitStack() as main:
-            watch=pdh_pair.monitor(observer,main,d,q,eng)
+            watch=pdh_spacing.monitor(observer,main,d,q,eng)
             watch.ready()
             try:
                 with ExitStack() as es:
@@ -191,7 +191,7 @@ def device(mods,values,bins,dir,wait):
                     watch.guard(True);d['final_check']=True
             finally:
                 watch.guard(True);d['after_release']=True;d['end_ns']=k.clock()-watch.t0
-        client_watch.audit(d);pdh_pair.audit(d)
+        client_watch.audit(d);pdh_spacing.audit(d)
         d['complete']=True
         out=replay(d)
     except BaseException as exc:

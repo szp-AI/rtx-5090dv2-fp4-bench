@@ -10,7 +10,7 @@ import ctypes as c,sys,argparse,shutil
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 from stream_protocol import need,read,save,sha,image_contract,locks,NS,I,B,PAD,EPOCH,N,RULE
-import stream_run as run,stream_device as sd,client_watch,precheck,pdh_pair
+import stream_run as run,stream_device as sd,client_watch,precheck,pdh_spacing
 from stream_device import P,U,F,ref
 import transfer_plan as plan
 from transfer_plan import ARMS,TAG,ORDER,BLOCK,SIZE
@@ -118,7 +118,7 @@ def execute(args):
     try:
         precheck.wait_idle(quiet,args.wait)
         with ExitStack() as main:
-            watch=pdh_pair.monitor(observer,main,d,quiet,eng)
+            watch=pdh_spacing.monitor(observer,main,d,quiet,eng)
             try:
                 watch.ready()
                 try:
@@ -147,7 +147,7 @@ def execute(args):
                     watch.guard(True)
                     d['after_release']=True
             finally:d['end_ns']=clock()-watch.t0
-        client_watch.audit(d);pdh_pair.audit(d)
+        client_watch.audit(d);pdh_spacing.audit(d)
         need(binding==plan.sealed(),'source changed')
         d['complete']=True
     except BaseException as exc:
