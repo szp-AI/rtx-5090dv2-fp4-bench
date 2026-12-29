@@ -1,0 +1,283 @@
+{
+  "c16x128": {
+    "carry": 4,
+    "changed": 0,
+    "extra": 0,
+    "grid_chains": 32640,
+    "instruction_distance": {
+      "10": 2,
+      "12": 1,
+      "3": 1,
+      "4": 504,
+      "5": 2,
+      "6": 1,
+      "9": 1
+    },
+    "matrix": 512,
+    "missing": 0,
+    "output_scalars": 16,
+    "pairs": 4,
+    "repeats": 128,
+    "reuse": [
+      0,
+      255,
+      0,
+      0,
+      510
+    ],
+    "stores_exact": true
+  },
+  "c16x32": {
+    "carry": 4,
+    "changed": 0,
+    "extra": 0,
+    "grid_chains": 32640,
+    "instruction_distance": {
+      "10": 2,
+      "12": 1,
+      "3": 1,
+      "4": 120,
+      "5": 2,
+      "6": 1,
+      "9": 1
+    },
+    "matrix": 128,
+    "missing": 0,
+    "output_scalars": 16,
+    "pairs": 4,
+    "repeats": 32,
+    "reuse": [
+      0,
+      63,
+      0,
+      0,
+      126
+    ],
+    "stores_exact": true
+  },
+  "c16x64": {
+    "carry": 4,
+    "changed": 0,
+    "extra": 0,
+    "grid_chains": 32640,
+    "instruction_distance": {
+      "10": 2,
+      "12": 1,
+      "3": 1,
+      "4": 248,
+      "5": 2,
+      "6": 1,
+      "9": 1
+    },
+    "matrix": 256,
+    "missing": 0,
+    "output_scalars": 16,
+    "pairs": 4,
+    "repeats": 64,
+    "reuse": [
+      0,
+      127,
+      0,
+      0,
+      254
+    ],
+    "stores_exact": true
+  },
+  "c4x128": {
+    "carry": 4,
+    "changed": 0,
+    "extra": 0,
+    "grid_chains": 32640,
+    "instruction_distance": {
+      "10": 2,
+      "12": 1,
+      "3": 1,
+      "4": 504,
+      "5": 2,
+      "6": 1,
+      "9": 1
+    },
+    "matrix": 512,
+    "missing": 0,
+    "output_scalars": 16,
+    "pairs": 4,
+    "repeats": 128,
+    "reuse": [
+      0,
+      255,
+      0,
+      0,
+      510
+    ],
+    "stores_exact": true
+  },
+  "c4x32": {
+    "carry": 4,
+    "changed": 0,
+    "extra": 0,
+    "grid_chains": 32640,
+    "instruction_distance": {
+      "10": 2,
+      "12": 1,
+      "3": 1,
+      "4": 120,
+      "5": 2,
+      "6": 1,
+      "9": 1
+    },
+    "matrix": 128,
+    "missing": 0,
+    "output_scalars": 16,
+    "pairs": 4,
+    "repeats": 32,
+    "reuse": [
+      0,
+      63,
+      0,
+      0,
+      126
+    ],
+    "stores_exact": true
+  },
+  "c4x64": {
+    "carry": 4,
+    "changed": 0,
+    "extra": 0,
+    "grid_chains": 32640,
+    "instruction_distance": {
+      "10": 2,
+      "12": 1,
+      "3": 1,
+      "4": 248,
+      "5": 2,
+      "6": 1,
+      "9": 1
+    },
+    "matrix": 256,
+    "missing": 0,
+    "output_scalars": 16,
+    "pairs": 4,
+    "repeats": 64,
+    "reuse": [
+      0,
+      127,
+      0,
+      0,
+      254
+    ],
+    "stores_exact": true
+  },
+  "c8x128": {
+    "carry": 4,
+    "changed": 0,
+    "extra": 0,
+    "grid_chains": 32640,
+    "instruction_distance": {
+      "10": 2,
+      "12": 1,
+      "3": 1,
+      "4": 504,
+      "5": 2,
+      "6": 1,
+      "9": 1
+    },
+    "matrix": 512,
+    "missing": 0,
+    "output_scalars": 16,
+    "pairs": 4,
+    "repeats": 128,
+    "reuse": [
+      0,
+      255,
+      0,
+      0,
+      510
+    ],
+    "stores_exact": true
+  },
+  "c8x32": {
+    "carry": 4,
+    "changed": 0,
+    "extra": 0,
+    "grid_chains": 32640,
+    "instruction_distance": {
+      "10": 2,
+      "12": 1,
+      "3": 1,
+      "4": 120,
+      "5": 2,
+      "6": 1,
+      "9": 1
+    },
+    "matrix": 128,
+    "missing": 0,
+    "output_scalars": 16,
+    "pairs": 4,
+    "repeats": 32,
+    "reuse": [
+      0,
+      63,
+      0,
+      0,
+      126
+    ],
+    "stores_exact": true
+  },
+  "c8x64": {
+    "carry": 4,
+    "changed": 0,
+    "extra": 0,
+    "grid_chains": 32640,
+    "instruction_distance": {
+      "10": 2,
+      "12": 1,
+      "3": 1,
+      "4": 248,
+      "5": 2,
+      "6": 1,
+      "9": 1
+    },
+    "matrix": 256,
+    "missing": 0,
+    "output_scalars": 16,
+    "pairs": 4,
+    "repeats": 64,
+    "reuse": [
+      0,
+      127,
+      0,
+      0,
+      254
+    ],
+    "stores_exact": true
+  },
+  "q0": {
+    "carry": 16,
+    "changed": 8,
+    "extra": 0,
+    "grid_chains": 32640,
+    "instruction_distance": {
+      "10": 1,
+      "12": 1,
+      "15": 8,
+      "16": 230,
+      "24": 6,
+      "25": 8,
+      "28": 1,
+      "30": 1
+    },
+    "matrix": 256,
+    "missing": 0,
+    "output_scalars": 64,
+    "pairs": 16,
+    "repeats": 16,
+    "reuse": [
+      0,
+      16,
+      0,
+      0,
+      254
+    ],
+    "stores_exact": true
+  }
+}
