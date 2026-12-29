@@ -303,4 +303,4 @@ function inspect(folder,inputs){
     device_pass:d.mode!=='duration'?null:counted>=3352000n*elapsed&&bound<=1e9&&d.checkpoints[19+hits][1]-d.checkpoints[18][1]>1};
 }
 if(require.main===module)console.log(inspect(process.argv[2],process.argv.slice(3)));
-module.exports={counterEvidence,clientEvidence,inspect,schedule,gapBound,guard,fifo,controls};
+module.exports={context,frame,counterEvidence,clientEvidence,inspect,schedule,gapBound,guard,fifo,controls};

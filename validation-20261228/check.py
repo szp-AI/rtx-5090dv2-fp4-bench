@@ -90,6 +90,15 @@ def evidence():
     if (base/'gpu_run.json').exists():
         import duration_profile,work_envelope,energy_sweep,watt_cross
         run=load('gpu_run');r=contiguous.check(run)
+        if (base/'gap_comparison.json').exists():
+            import gap_windows
+            auxiliary=gap_windows.display(load('gap_comparison'))
+            out['deferred_TOPS']=auxiliary['late']['whole_tops']
+            out['deferred_windows']=auxiliary['result']['primary']
+            if (base/'sustained_bands.json').exists():
+                import sustained_bands
+                levels=sustained_bands.verify(load('sustained_bands'))
+                out['at_least_one_minute_gain_pct']=next(x['min_gain_pct'] for x in levels if x['seconds']==60)
         need(r['mode']=='duration' and run['tag']==trials['tag'] and r['words']==r['shots']*WORDS,'stream choice')
         if (base/'panel_sample.json').exists():
             import panel_replay
@@ -117,6 +126,10 @@ def evidence():
     if (base/'warp_cycles.json').exists():
         import warp_cycles
         out['marker_sets']=len(warp_cycles.verify(load('warp_cycles')))
+        if (base/'block_edges.json').exists():
+            import block_edges
+            intervals=block_edges.verify(load('block_edges'))
+            out['blocks']=sum(v['blocks'] for v in intervals.values())
     if (base/'transfer_summary.json').exists():
         import transfer_plan
         tx=transfer_plan.summarize(load('transfer_summary'))
@@ -127,6 +140,18 @@ def evidence():
         m=extra_plan.verify(load('extra_summary'))
         need(m['pool_th'] is None,'matrix')
         out['extra_layout_tests']=m['launches']
+    if (base/'job_coverage.json').exists():
+        import job_coverage
+        out['job_duration_needed_ms']=job_coverage.verify(load('job_coverage'))['minimum_ms']
+        if (base/'submission_windows.json').exists():
+            import submission_windows as sw
+            z=sw.verify(load('submission_windows'))
+            out['submission_assumption_ms']=z['fixed']['1']['required_ms']
+    if (base/'board_windows.json').exists():
+        import board_windows
+        records=board_windows.describe(load('board_windows'))
+        out['board_trials']=len(records)
+        out['over_by_energy_lower']=[q['test'] for q in records if q['settled']['over']]
     return out
 def manifest():
     f=base/'SHA256SUMS'

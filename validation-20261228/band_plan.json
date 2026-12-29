@@ -1,0 +1,17 @@
+{
+  "schema": "sustained-extrema-1",
+  "bands": [
+    1,
+    10,
+    60,
+    300,
+    900,
+    1800
+  ],
+  "primary": 60,
+  "unit": "integer nanoseconds",
+  "count": "ordered receipt t in (a,b], 0<=a<b<=wall, duration b-a >= band",
+  "comparison": "slowest deferred vs fastest immediate per band, independently varying integer durations and endpoints",
+  "designation": "descriptive comparison, after pilot and in-progress estimates; does not replace 3352 TOPS requirement",
+  "settlement": null
+}

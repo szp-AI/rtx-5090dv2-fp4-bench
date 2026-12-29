@@ -1,0 +1,41 @@
+{
+  "schema": "serial-gap-1",
+  "immediate_times": "5b030cdfc982a43330213a4dbfa7a431d2466065a3790ac53cc501f12786731f",
+  "deferred_series": "5b6ee5856cbdedd70470e443a743558fff1f50948f5eee22a2e850c0554c021e",
+  "image": "65bf366cb274aedc80b4b7b8f6f62bcff6f2bbea27cff1831dff7c6a8e651f30",
+  "duration_s": 1800,
+  "kernel_ops": 70093866270720,
+  "scope": "first completed eligible late duration with passing original review and no missing device checks",
+  "host_slack_ns_per_stamp": 1000000,
+  "event_add_ns": 2000,
+  "event_permille": [
+    1,
+    5,
+    10
+  ],
+  "widths": [
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192
+  ],
+  "threshold_us": [
+    250,
+    400,
+    500,
+    600,
+    700
+  ],
+  "primary": {
+    "event_permille": 5,
+    "threshold_us": 500,
+    "min_transitions": 1024
+  },
+  "question": "For every contiguous span with at least this many transitions, is the lower bound strictly above threshold for immediate return and the upper bound strictly below it for deferred return?",
+  "bound": "unscaled host windows widened at each end, sum of stage-specific minimums, disjoint kernel intervals, no assumed idle cost or incidence",
+  "claim": null
+}

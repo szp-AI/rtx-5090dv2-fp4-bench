@@ -80,5 +80,20 @@ class Transfer(unittest.TestCase):
         for name,stats in result['stats'].items():
             self.assertEqual(stats['combined']['launches'],3072)
             self.assertEqual(stats['untrimmed']['launches'],4096)
-if __name__=='__main__':unittest.main()
+def fixtures():
+    """Deterministic clock cases with known choices, for a second implementation."""
+    import json
+    out=[]
+    for it,speed in enumerate([{}, {'host':30_500_000},{'device':30_100_000,'host':30_200_000},
+        {'device':30_100_000,'replica':29_900_000},
+        {'device':29_500_000,(0,'device'):31_500_000,(1,'device'):31_500_000},
+        {'device':30_100_000,'host':30_100_000},{'device':29_200_000}]):
+        a=history(speed)
+        if it==6:a.update(max_gap_ns=1_000_000_001,uninterrupted_telemetry=False)
+        out.append((a,p.summarize(a)))
+    assert [s['retest'] for d,s in out]==[None,'host','device',None,None,'device',None]
+    print(json.dumps(out,separators=(',',':')))
+if __name__=='__main__':
+    if sys.argv[1:]==['--fixtures']:fixtures()
+    else:unittest.main()
 
