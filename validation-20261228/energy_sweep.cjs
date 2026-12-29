@@ -5,6 +5,7 @@
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib');
 const assert=require('node:assert/strict');
 const checkMeter=require('./policy_meter.cjs').check;
+const {tighten}=require('./clock_consistency.cjs');
 const ok=x=>Number.isSafeInteger(x)&&x>=0;
 function sweep(data,first,last,width){
   assert(ok(first)&&ok(last)&&ok(width)&&width>0&&last-first>=width);
@@ -58,7 +59,7 @@ function capture(bytes){
   }
   const windows=[1,10,60,300,1800].filter(k=>k*1e9<=stop-start).map(k=>sweep(v,start,stop,k*1e9));
   return {schema:'sliding-energy/1',source:require('node:crypto').createHash('sha256').update(bytes).digest('hex'),
-     elapsed_ns:stop-start,policy:checkMeter(d),endpoints:sweep(v,start,stop,stop-start),
+     elapsed_ns:stop-start,policy:tighten(d,checkMeter(d)),endpoints:sweep(v,start,stop,stop-start),
      inside,sampled_sw_limit:flags,flagged_below_400:below,watt_mW:[lo,hi],windows}
 }
 if(require.main===module){

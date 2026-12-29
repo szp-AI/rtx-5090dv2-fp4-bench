@@ -10,7 +10,7 @@ import sys,argparse,json,math
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 from stream_protocol import read,save,need,number,sha,encode,NS
-import policy_meter,contiguous
+import policy_meter,contiguous,clock_consistency
 WIDTHS=(1,10,60,300,1800)
 TAG='sliding-energy/1'
 def sweep(data,start,stop,w):
@@ -54,7 +54,7 @@ def capture(d):
     raw=[round(v['W']*1000) for v in sample]
     need(all(abs(v['W']*1000-z)<1e-4 for v,z in zip(sample,raw)),'integer watts')
     return dict(schema=TAG,source=sha(encode(d)),elapsed_ns=stop-start,
-        endpoints=sweep(vals,start,stop,stop-start),policy=policy_meter.audit(d),inside=len(sample),sampled_sw_limit=len(at),
+        endpoints=sweep(vals,start,stop,stop-start),policy=clock_consistency.tighten(d,policy_meter.audit(d)),inside=len(sample),sampled_sw_limit=len(at),
         flagged_below_400=sum(v['W']<400 for v in at),watt_mW=[min(raw),max(raw)],
         windows=[sweep(vals,start,stop,k*NS) for k in WIDTHS if k*NS<=stop-start])
 def verify(result,record):
@@ -68,6 +68,7 @@ def verify(result,record):
          flags<=record['power']['power_flag']<=flags+1 and 0<=low<=high<2000000 and
          (high>=400000 or below==flags) and (low<400000 or below==0),'counts')
     policy=result['policy']
+    clock_consistency.check(policy)
     need(all(number(policy[k]) and policy[k]<NS for k in ('extra_ns','omitted_ns')) and
          set(policy['fields'])=={'sw_power','sw_thermal'},'clock query timing')
     for name,r in policy['fields'].items():

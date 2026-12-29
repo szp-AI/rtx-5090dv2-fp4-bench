@@ -42,6 +42,8 @@ def evidence():
     ops=prl_headroom.verify(load('prl_headroom'),days)
     import window_counts
     rolling=window_counts.verify(load('window_counts'),days)
+    import prl_span
+    spans=prl_span.check(load('prl_span'),days,load('window_counts'))
     q=ops['fixed']
     need(q['confirmed']==fixed['confirmed'] and
          q['target_shares']-q['confirmed']==main['shortfall'] and
@@ -54,6 +56,7 @@ def evidence():
              t['all']['base']['batches']==t['all']['candidate']['batches']==64 for k,t in short.items()),'short strata')
     out=dict(confirmed=q['confirmed'],local_th=q['confirmed_th'],
          local_400=fixed['passed_day'],settlement=None,power_complete=False,
+         longest_fixed_400_s=spans['fixed']['confirmed']['seconds'],longest_history_400_s=spans['history']['confirmed']['seconds'],
          confirmed_windows=rolling['confirmed']['windows'],best_confirmed_th=rolling['confirmed']['maximum_th'],
          best_all_replies_th=rolling['all_replies']['maximum_th'],
          days_with_credits_at_400=sum(v['reaches_plus_job'] for v in ops['days']),
@@ -62,10 +65,33 @@ def evidence():
         all_stages=stage_balance.check(load('stage_all'))
         need(all(short[k]==all_stages[k] for k in short) and len(all_stages)==6,'cross-trial')
         out['mirrored_comparisons']=3
+    if (base/'pilot_comparison.json').exists():
+        import pilot_compare
+        v=pilot_compare.verify(load('pilot_comparison'))
+        need(v['qualification'] is None and v['distinct_inputs']==256,'pilot scope')
+        out['same_input_pilots']=len(v['cases'])
+    for kind,file in [('matrix','matrix_pair'),('order','order_pair'),('twelve','twelve_pair')]:
+        path=base/(file+'.json.gz')
+        if path.is_file():
+            import paired_release as pr
+            article=read(path)
+            need(article['kind']==kind,'trial label')
+            t=pr.recompute(article)
+            need(t['production_th'] is None and t['device_pass'] is None,'short results')
+            out[kind+'_launches']=t['launches']
+    if (base/'cycle_budget.json').exists():
+        import cycle_budget
+        c=cycle_budget.verify(load('cycle_budget'))
+        out['counter_launches']=c['event']['n']
+        out['model_only_mixed_maxima']=c['event']['marginal_full']
     if (base/'gpu_run.json').exists():
         import duration_profile,work_envelope,energy_sweep,watt_cross
         run=load('gpu_run');r=contiguous.check(run)
         need(r['mode']=='duration' and run['tag']==trials['tag'] and r['words']==r['shots']*WORDS,'stream choice')
+        if (base/'panel_sample.json').exists():
+            import panel_replay
+            sample=panel_replay.verify(load('panel_sample'),run)
+            out['sample_available_for_replay']=sample['audited_if_replayed']
         periods=load('duration_profile');summary=duration_profile.summary(periods,run)
         env=work_envelope.verify(load('work_envelope'),run)
         scope=load('energy_sweep');e=energy_sweep.verify(scope,run)
@@ -81,7 +107,7 @@ def evidence():
             counter_mismatch=e['flag_without_counter_progress'])
     else:
         need(not any((base/(k+'.json')).exists() for k in
-                ('work_envelope','energy_sweep','duration_profile','watt_cross')),'unbound stream data')
+                ('work_envelope','energy_sweep','duration_profile','watt_cross','panel_sample')),'unbound stream data')
     if (base/'warp_cycles.json').exists():
         import warp_cycles
         out['marker_sets']=len(warp_cycles.verify(load('warp_cycles')))
