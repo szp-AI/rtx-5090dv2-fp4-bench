@@ -218,3 +218,7 @@
 ## R95 与 c8x64 guard 复核
 
 [独立摘要](verification/r95-guard-20261230.md)确认了静态分工下界、316 个离线构建和 c8x64 主机保护追踪。均没有设备计时。
+
+## R99 与 PRL notices 复核
+
+[独立摘要](verification/r99-prl-notices-20261230.md)确认了 R99 的离线累加检查和未决 PRL 提交的计数边界。
