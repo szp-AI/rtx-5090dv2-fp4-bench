@@ -68,6 +68,8 @@
 
 ## 公开对照
 
+2026-12-30 [复查全版本与低功率外推](scaling.md)。D v2 的 443 条配置中，53 条限额 400 W，最高 288.6 TH/s。2.24.0 有 4 条，均无与 2.23.x 同设置的记录。对同版本同频率设置的 26 组低功率数据，按限额比例放大，26 组都高估。以下保留早期快照以便复算。
+
 2026-12-29 复查 Kryptex 的 PearlHash 型号页。在同为 525 W 的参考功耗下，[标准 5090](https://pool.kryptex.com/device/gpu/nvidia/nvidia-geforce-rtx-5090)列出 400 TH/s，[D v2](https://pool.kryptex.com/device/gpu/nvidia/nvidia-geforce-rtx-5090d-v2)列出 283 TH/s。两者均没有本卡限额 400 W 下的 24 小时结算。
 
 2026-12-28 06:11 至 06:13 UTC，从 PeakMiner 公开页面读取 Pearl 配置。按页面所示设备 ID 过滤，按配置行统计，保留所有正的数值读数。D v2 取[所有功率的列表](https://oc.peakminer.org/browse?gpuModel=RTX+5090+D+V2)共 9 页 428 条，标准卡取[限额 400 W 的列表](https://oc.peakminer.org/browse?gpuModel=RTX+5090&wattMin=400&wattMax=400)共 4 页 185 条。下表两组都只保留上限 400 W 的记录。用上限筛选，实测功率可以有差异。
