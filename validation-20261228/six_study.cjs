@@ -21,7 +21,8 @@ function plans(){
    map[[m,o,u].join('_')]={m,o,u,w:0,guard:'bits',mode:'reread',cap:false};
  return map
 }
-function section(b){
+function section(b,entry='orbit'){
+ assert(['orbit','trace_orbit'].includes(entry));
  assert.equal(b.subarray(0,8).toString('hex'),'7f454c4602010141');assert.equal(b.readUInt16LE(18),190);
  assert.equal(b.readUInt32LE(48),0x06007802);
  const read=p=>Number(b.readBigUInt64LE(p)),base=read(40),count=b.readUInt16LE(60);
@@ -30,16 +31,17 @@ function section(b){
  for(let i=0;i<count;i++){
    const offset=base+i*64,start=names+b.readUInt32LE(offset);
    if(!(read(offset+8)&4))continue;
-   assert.equal(b.toString('ascii',start,b.indexOf(0,start)),'.text.orbit');
+   assert.equal(b.toString('ascii',start,b.indexOf(0,start)),'.text.'+entry);
    const from=read(offset+24),size=read(offset+32);
    assert(0<size&&from+size<=b.length&&size%16===0);sections.push(b.subarray(from,from+size))
  }
  assert.equal(sections.length,1);return sections[0]
 }
-function unpack(s,code){
+function unpack(s,code,entry='orbit'){
+ assert(['orbit','trace_orbit'].includes(entry));
  const lines=s.split('\n').map(x=>x.trim()),result=[];
  assert.equal(lines.filter(x=>x.includes('Function :')).length,1);
- assert(lines.some(x=>/^Function : orbit$/.test(x))&&lines.some(x=>/^\.target\s+sm_120a$/.test(x)));
+ assert(lines.some(x=>x==='Function : '+entry)&&lines.some(x=>/^\.target\s+sm_120a$/.test(x)));
  for(let i=0;i<lines.length;i++){
    const a=lines[i].match(/^\/\*([0-9a-f]+)\*\/\s+(.+?)\s*;\s+\/\* (0x[0-9a-f]+) \*\/$/);
    if(!a)continue;

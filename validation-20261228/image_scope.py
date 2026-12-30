@@ -15,7 +15,8 @@ def digest(x):return sha256(x).hexdigest()
 def encode(v):return json.dumps(v,sort_keys=True,separators=(',',':')).encode('ascii')
 def need(q,s):
     if not q:raise ValueError(s)
-def elf(blob):
+def elf(blob,entry='orbit'):
+    need(entry in ('orbit','trace_orbit'),'allowed function')
     need(blob[:8]==b'\x7fELF\x02\x01\x01A' and struct.unpack_from('<HH',blob,16)==(2,190) and
          int.from_bytes(blob[48:52],'little')==0x06007802,'expected sm_120a image')
     begin,=struct.unpack_from('<Q',blob,40)
@@ -31,7 +32,7 @@ def elf(blob):
         need(first+n<=len(blob) and name not in out,'section extent')
         out[name]=(first,n)
         if flags&4:executable.append(name)
-    need(executable==['.text.orbit'] and '.nv.capmerc.text.orbit' in out,'function')
+    need(executable==['.text.'+entry] and '.nv.capmerc.text.'+entry in out,'function')
     return out
 def decode(blob,listing,q):
     need(digest(blob)==q['cubin_sha256'] and len(blob)==q['cubin_bytes'],'R82 file identity')

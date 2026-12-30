@@ -26,10 +26,10 @@ def verify_addresses(m):
                     hit.add(address);tot+=1
     need(hit==set(range(24576)) and tot*170==WORDS,'every word')
     return [len(hit),len(hit)*170]
-def listing(blob,txt,record):
+def listing(blob,txt,record,entry='orbit'):
     need(sha(blob)==record['image'],'image identity')
-    pos,n=elf(blob)['.text.orbit'];code=blob[pos:pos+n]
-    need(sha(code)==record['text'] and re.findall(r'Function\s*:\s*(\w+)',txt)==['orbit'] and
+    pos,n=elf(blob,entry)['.text.'+entry];code=blob[pos:pos+n]
+    need(sha(code)==record['text'] and re.findall(r'Function\s*:\s*(\w+)',txt)==[entry] and
          re.findall(r'\.target\s+(\w+)',txt)==['sm_120a'],'function')
     rx=r'/\*([0-9a-f]+)\*/\s*([^;/]+?)\s*;\s*/\* 0x([0-9a-f]{16}) \*/\s*/\* 0x([0-9a-f]{16}) \*/'
     inst=[]
