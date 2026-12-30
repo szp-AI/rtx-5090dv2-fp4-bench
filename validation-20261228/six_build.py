@@ -134,7 +134,7 @@ def bind(release):
     import screen60
     need(Path(screen60.__file__).resolve()==release/'r60'/'screen60.py','reader')
     return screen60,(release/'r61/q0.cu').read_bytes().decode('ascii')
-def compile_cases(release,nv,cases,remember=False,opt='-O3'):
+def compile_cases(release,nv,cases,remember=False,opt='-O3',rewrite_source=None):
     need(opt in ('-O3','-O1'),'compiler optimization level')
     need(os.name=='nt' and sys.flags.isolated and sys.dont_write_bytecode,'isolated Windows host compiler')
     nv=nv.resolve(strict=True)
@@ -149,6 +149,7 @@ def compile_cases(release,nv,cases,remember=False,opt='-O3'):
             for key,plan in cases.items():
                 w=plan['w'];u=plan['u']
                 src=source(q,**plan);rec={}
+                if rewrite_source is not None:src=rewrite_source(src,key)
                 b,log=only(lib,src,opt,record=rec)
                 need(sha(b)==rec['cubin_sha256'] and sha(src.encode('ascii'))==rec['unit_sha256'],'compiler identity')
                 f=Path(temp)/'t.cubin';f.write_bytes(b)

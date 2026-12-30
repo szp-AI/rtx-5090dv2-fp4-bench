@@ -87,6 +87,8 @@ function audit(key,d,caseDef){
  assert.equal(count(ops,s=>s.startsWith('STG.E ')),24);
  assert(!ops.some(s=>/\b(LDL|STL)\b/.test(s)));
  const size=caseDef.u,kind=caseDef.m;
+ const loads=ops.filter(s=>s.startsWith('LDG.'));
+ assert.equal(loads.length,kind==='h'?12:13);assert.equal(count(loads,z=>z.includes('.128.')),7);
  assert.equal(ops[hi],'BRA.U UP0, 0x'+(lo*16).toString(16));
  assert(loop.includes('UIADD3 UR4, UPT, UPT, UR4, 0x'+size.toString(16)+', URZ'));
  assert(loop.includes('UISETP.NE.U32.AND UP0, UPT, UR4, 0x10000, UPT')&&ops.slice(0,lo).includes('UMOV UR4, URZ'));

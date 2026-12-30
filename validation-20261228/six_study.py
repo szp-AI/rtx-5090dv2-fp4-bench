@@ -75,6 +75,8 @@ def properties(m,u,instructions,lo,hi):
     need(instructions[:lo].count('UMOV UR4, URZ')==1 and
          'UIADD3 UR4, UPT, UPT, UR4, '+hex(u)+', URZ' in main and
          'UISETP.NE.U32.AND UP0, UPT, UR4, 0x10000, UPT' in main,'iteration count')
+    loads=[s for s in instructions if s.startswith('LDG.')]
+    need(len(loads)==(12 if m=='h' else 13) and sum(s.startswith('LDG.E.128.') for s in loads)==7,'panel loads')
     moves=sum(s.startswith('MOV ') for s in other)
     need(len(other)==3+other.count(PAD)+moves,'non-matrix count')
     dis=Counter()
@@ -85,9 +87,10 @@ def properties(m,u,instructions,lo,hi):
     marks=[sum(op.split(', ')[k].endswith('.reuse') for op in main if op.startswith(MMA+' ')) for k in range(1,6)]
     adjacency=[sum(v[j]==ops[i-1][j] for i,v in enumerate(ops)) for j in (1,2)]
     return [moves,[[k,dis[k]] for k in sorted(dis)],marks,adjacency]
-def analyze(k,plan,data,q):
+def analyze(k,plan,data,q,unit=None):
     row,raw,tx=data
-    need(row['plan']==plan and row['source']==sha(sb.source(q,**plan).encode('ascii')),'source '+k)
+    if unit is None:unit=sb.source(q,**plan)
+    need(row['plan']==plan and row['source']==sha(unit.encode('ascii')),'source '+k)
     binary=base64.b64decode(raw,validate=True)
     code,ins=listing(binary,tx,row)
     loop=row['loop'];lo,hi=loop['start']//16,loop['end']//16
