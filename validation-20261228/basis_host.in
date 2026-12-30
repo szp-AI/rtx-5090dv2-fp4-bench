@@ -1,0 +1,150 @@
+// Standalone scalar check of the specified test cases. No device calls.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+using u=unsigned;
+static_assert(sizeof(u)==4 && sizeof(float)==4,"word size");
+static constexpr u M=510,W=M*8192;
+struct Q {u v[4];};
+struct Dim {u x,y,z;};
+static Dim blockIdx,blockDim,gridDim,threadIdx;
+static Q input[M*1536];
+static u labels[M*9];
+static float refout[W],actual[W];
+static unsigned char seen[W];
+static u lane,phase,rounds,copies,fault,calls,frags;
+static void check(bool test){if(!test){fputs("invalid host check\n",stderr);exit(1);}}
+struct Out {
+    u start;
+    void operator+=(u pos){start+=pos;check(start<W);}
+    float& operator[](u j){
+        check(j<W && start<W-j);
+        if(phase==1)check(!seen[start+j]++);
+        return actual[start+j];
+    }
+};
+static u perm(u x,u c){
+    u a=0;
+    for(u g=0;g<4;g++){
+        u j=(c>>(4*g))&15u;
+        u b=(x>>(8*(j&3)))&255;
+        if(j&8)b=(b&128)?255:0;
+        a|=b<<(g*8);
+    }
+    return a;
+}
+static u copy_scale(u x,u selector){
+    ++copies;check(perm(x,selector)==x);
+    return perm(x,fault==1?0:selector);
+}
+struct Tile {
+    Q a[32],b[32];u m,sa,sb;
+    int answer[16][8];
+};
+static Tile tile_data[16];
+static int half_units(u word,u elem){
+    const u t=(word>>(elem*4))&15;
+    check(t==1||t==9);return t==1?1:-1;
+}
+static void product(Tile& t){
+    int left[16][64],right[8][128];
+    for(u l=0;l<32;l++)for(u reg=0;reg<4;reg++)for(u k=0;k<8;k++){
+        u base=(l%4)*8+k;
+        left[l/4+8*(reg%2)][base+32*(reg/2)]=half_units(t.a[l].v[reg],k);
+        right[l/4][base+32*reg]=half_units(t.b[l].v[reg],k);
+    }
+    const u m=t.m&15;check(t.m==m*0x11111111u&&(m&3)<(m>>2));
+    int weight[4];
+    for(u g=0;g<4;g++){
+        u a=(t.sa>>(g*8))&255,b=(t.sb>>(g*8))&255;
+        check(a>=124&&a<=127&&b>=124&&b<=127);
+        weight[g]=1<<(a+b-248);
+    }
+    int pick[8][64];
+    for(u c=0;c<8;c++)for(u k=0;k<64;k++){
+        const u pos=(k/4)*8+2*((m>>(2*((k/2)%2)))&3)+(k%2);
+        check(pos/32==k/16);
+        pick[c][k]=right[c][pos]*weight[k/16];
+    }
+    for(u r=0;r<16;r++)for(u c=0;c<8;c++){
+        int sum=0;
+        for(u k=0;k<64;k++)sum+=left[r][k]*pick[c][k];
+        t.answer[r][c]=sum;
+    }
+}
+static void op(float* d,Q a,Q b,u m,u sa,u sb){
+    check(calls<2*frags);
+    if(fault==2){sa=perm(sa,0x3200);sb=perm(sb,0x3220);}
+    const u j=calls++;
+    Tile& t=tile_data[j%frags];
+    if(!phase && j<frags){
+        t.a[lane]=a;t.b[lane]=b;
+        if(lane==0){t.m=m;t.sa=sa;t.sb=sb;}
+    }
+    check(t.m==m&&t.sa==sa&&t.sb==sb&&
+        !memcmp(&a,&t.a[lane],sizeof(Q))&&!memcmp(&b,&t.b[lane],sizeof(Q)));
+    if(phase)for(u k=0;k<4;k++){
+        const u r=(lane/4)+8*(k/2),c=(lane%4)*2+k%2;
+        d[k]+=float(t.answer[r][c])*(float(rounds)/256.0f);
+    }
+}
+/* INSERT */
+static void trial(u tag,u size,u threads,u expected){
+    blockDim={threads,1,1};gridDim={size,1,1};
+    memset(seen,0,W);
+    frags=tag==0?16:tag==1?4:6;
+    copies=0;
+    for(u b=0;b<size;b++)for(u w=0;w<threads/32;w++){
+        blockIdx={b,0,0};
+        for(phase=0;phase<2;phase++){
+            for(lane=0;lane<32;lane++){
+                threadIdx={w*32+lane,0,0};calls=0;
+                if(tag==0)run0(input,labels,{0},rounds);
+                if(tag==1)run1(input,labels,{0},rounds);
+                if(tag==2)run2(input,labels,{0},rounds);
+                if(tag==3)run3(input,labels,{0},rounds);
+                check(calls==frags*2);
+            }
+            if(!phase)for(u j=0;j<frags;j++)product(tile_data[j]);
+        }
+    }
+    check(copies==size*threads*2*(tag==0?3u:tag==3?2u:1u));
+    u errors=0;
+    for(u j=0;j<W;j++){
+        check(seen[j]==1);
+        if(memcmp(&actual[j],&refout[j],4))++errors;
+    }
+    printf("%u %u %u %u %u %u\n",tag,threads,rounds,fault,errors,expected);
+    check(expected==errors);
+}
+static void get(FILE* file,void* dst,size_t size){
+    check(file&&fread(dst,1,size,file)==size);
+}
+static void close_checked(FILE* file){
+    check(fgetc(file)==EOF&&feof(file)&&!ferror(file));check(fclose(file)==0);
+}
+int main(){
+    char file[80];
+    for(u dataset=0;dataset<2;dataset++){
+        snprintf(file,sizeof(file),"set%u.bin",dataset);
+        FILE* f=fopen(file,"rb");get(f,input,sizeof(input));get(f,labels,sizeof(labels));close_checked(f);
+        for(u len=0;len<3;len++){
+            rounds=len==0?1:len==1?16384:32768;
+            snprintf(file,sizeof(file),"set%u-%u.f32",dataset,2*rounds);
+            f=fopen(file,"rb");get(f,refout,sizeof(refout));close_checked(f);
+            for(u tag=0;tag<4;tag++){
+                if(tag!=0&&len==1)continue;
+                for(fault=0;fault<=(len==2?2u:0u);fault++){
+                    const u bad=tag==0?W*3/4:tag==2?W/3:W/2;
+                    const u expected=fault==1?bad:fault==2?dataset*W:0;
+                    if(tag==0)trial(tag,510,128,expected);
+                    else if(tag==1)trial(tag,1020,256,expected);
+                    else if(!fault)for(u t=64;t<=512;t*=2)trial(tag,174080/t,t,expected);
+                    else trial(tag,680,256,expected);
+                }
+            }
+        }
+    }
+    puts("HOST ONLY PASS");
+    return 0;
+}
