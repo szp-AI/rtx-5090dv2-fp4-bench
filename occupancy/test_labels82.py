@@ -19,6 +19,11 @@ def rejected(check,what):
 def main(root):
     bits,q,_=lab.attach(root)
     import numpy as np
+    # The first example has four nonzeros and passes 2:4 on
+    # consecutive quartets but splits all four physical pairs.
+    rejected(lambda:lab.paired_counts(np.array([1,0,1,0,1,0,1,0])),'K128 split pair')
+    rejected(lambda:lab.paired_counts(np.array([1,1,0,0,0,0,0,0])),'K128 pair count')
+    lab.need(lab.paired_counts(np.array([1,1,1,1,0,0,0,0])).tolist()==[1,0,0,0,1],'legal 4:8')
     x,y,_=lab.fixture(q,False)
     _,z,_=lab.fixture(q,True)
     p,d=x
@@ -49,7 +54,7 @@ def main(root):
     wire=bytes(3*y.nbytes)+y.tobytes()+z.tobytes()
     run=subprocess.run(['node',Path(lab.__file__).with_suffix('.cjs')],input=wire,capture_output=True,timeout=90)
     lab.need(run.returncode!=0 and b'Error: address' in run.stderr,'joint swap')
-    print('Seven CPU corruption controls rejected')
+    print('Seven packet/output controls and two support errors rejected')
 
 
 if __name__=='__main__':

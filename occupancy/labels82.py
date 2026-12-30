@@ -97,6 +97,34 @@ def fixture(q,second):
     return (p,d),y,slots
 
 
+def paired_counts(left):
+    """Fixture-specific support: each selected pair has two nonzero values."""
+    import numpy as np
+    nz=left.reshape(-1,4,2)!=0
+    need(np.array_equal(nz[:,:,0],nz[:,:,1]),'K128 split pair')
+    need((nz[:,:,0].sum(axis=1)==2).all(),'K128 pair count')
+    return np.bincount(nz.reshape(-1,4).sum(axis=1),minlength=5)
+
+
+def support(q,x):
+    """Cross-check actual K128 and both K64 panels; no digest substitutions."""
+    import numpy as np
+    p,d=x
+    hist=np.zeros(5,'i8')
+    for start in range(0,510,30):
+        sl=slice(start,start+30)
+        full,_=q.ref.decode(p[sl,0],d[sl,:8],4)
+        hist+=paired_counts(full)
+        for h in (0,1):
+            left,_=q.decode64(p[sl,1+h],d[sl,:8])
+            need(np.array_equal(left,full[:,:,q.REORDER[64*h:64*h+64]]),'K reorder')
+            need((np.count_nonzero(left.reshape(-1,4),axis=1)==2).all(),'K64 group')
+    replay=subprocess.check_output(['node',Path(__file__).with_suffix('.cjs'),'--support'],
+                                   input=p.tobytes()+d.tobytes(),timeout=60)
+    need(json.loads(replay)==hist.tolist(),'support disagreement')
+    return hist.tolist()
+
+
 def collisions(ys,w):
     # Each prefix counts equal bits for the same pair on every input in it.
     import numpy as np
@@ -118,12 +146,14 @@ def collisions(ys,w):
 def main(root):
     bits,q,host=attach(root)
     import numpy as np
+    hist=[]
     baselines=[]
     for i,seed in enumerate(host['seeds'][:3]):
         n=1 if not i else 32768
         x,y=q.probe(int(seed)) if not i else q.ref.witness(int(seed),n)
         q.case(x,y,n)
         need(bits.check((x,y,n))==host['samples'][i],'reference')
+        hist.append(support(q,x))
         baselines.append(y)
     labels=[]
     manifests=[]
@@ -133,6 +163,9 @@ def main(root):
         rec=bits.check((x,y,1))
         need(rec['input_sha256']==info['inputs'] and rec['output_sha256']==info['outputs'][0][1],'digest')
         need(not (y==0).any() and not (y.view('<u4')==0x96969696).any(),'sentinels')
+        counts=support(q,x)
+        need(counts==[348160,0,1392640,0,348160],'address fixture mask mix')
+        hist.append(counts)
         manifests.append(rec)
         labels.append(y)
     need((labels[0]!=labels[1]).all(),'previous input')
@@ -146,7 +179,7 @@ def main(root):
     buf=b''.join(y.tobytes() for y in baselines+labels)
     replay=json.loads(subprocess.check_output(command,input=buf,timeout=90))
     need(replay==report,'independent inversion or counts')
-    print(json.dumps(dict(device_run=False,active_slots=slots,labels=manifests,prefix_counts=report),indent=2))
+    print(json.dumps(dict(device_run=False,k128_quartets=hist,active_slots=slots,labels=manifests,prefix_counts=report),indent=2))
 
 
 if __name__=='__main__':
