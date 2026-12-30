@@ -55,6 +55,8 @@
 
 ## 研究方向的调整
 
+[切换 2.24.0 的同卡复核](switch224.md)显示，升级前后的显存频率读数也变了。两版各取显存读数为 13,801 MHz、表显连续覆盖的 12 小时，有效回执速率为 278.35 和 280.43 TH/s，表显差约 0.017 TH/s。采用不同旧版时段会改变差值方向，尚无法把增益归因于版本。
+
 1. [RTX 5090 D v2](https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5090-d-v2/) 标称 2375 AI TOPS，[标准版 5090](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/) 标称 3352。目标高于本型号标称值 41.14%。两款产品的数字都不能当作本机 30 分钟持续性能，也不能用于证明所有程序的物理上限。
 2. [之前的 46.98% 增益](../K780-ISSUE.md)是分块实验中 344.91 到 506.96 TOPS 的变化。同期独立 K780 矩阵阶段为 558.00 TOPS。把分块增幅直接乘到完整矿工上会夸大预期。[R39 留出实测](../r39/)还显示了短批次排名对停止计时位置的敏感性。
 3. [Pearl 1.6.2](https://github.com/pearl-research-labs/pearl/releases/tag/v1.6.2) 说明 FP8 用于测试网，主网启用时间未定。[1.6.3](https://github.com/pearl-research-labs/pearl/releases/tag/v1.6.3) 未宣布切换。继续把 PRL 生产记录与稀疏 FP4 分开。PeakMiner [2.23.1](https://github.com/peakminer/peakminer/releases/tag/v2.23.1) 的提速说明针对 QUANTUS，未据此替换正在使用的 PRL 软件。
