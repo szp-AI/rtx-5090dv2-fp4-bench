@@ -32,6 +32,9 @@ def change(s,name):
     return x
 
 def build(release,nv):
+    return compile_units(release,nv,NAMES,change)
+
+def compile_units(release,nv,names,transform):
     need(os.name=='nt' and sys.flags.isolated and sys.dont_write_bytecode,'isolated Windows compiler')
     release=release.resolve(strict=True);nv=nv.resolve(strict=True)
     scr,_=six_build.bind(release)
@@ -42,8 +45,8 @@ def build(release,nv):
         os.environ['PATH']=str(nv)+os.pathsep+old
         with os.add_dll_directory(str(nv)),tempfile.TemporaryDirectory() as work:
             lib=c.CDLL(str(nv/'nvrtc64_130_0.dll'),winmode=0x100|0x800)
-            for name in NAMES:
-                unit=change(src,name);rec={}
+            for name in names:
+                unit=transform(src,name);rec={}
                 obj,log=only(lib,unit,'-O3',record=rec)
                 entry='orbit' if name=='original' else 'trace_orbit'
                 need(sha(obj)==rec['cubin_sha256'] and sha(unit.encode('ascii'))==rec['unit_sha256'],'compiler')

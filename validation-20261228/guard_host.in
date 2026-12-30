@@ -1,0 +1,123 @@
+// Host test only. Synthetic clock crosses a 32-bit boundary.
+// Use one array for each pass so that every store can be checked.
+using tick=unsigned long long;
+struct uint4 {u x,y,z,w;};
+static_assert(sizeof(uint4)==16 && sizeof(tick)==8,"types");
+static constexpr u S=16320,B=8160;
+alignas(16) static uint4 slots_raw[2][S+8];
+static u recorded[2][S],expected_control,ncalls;
+static u place(u block){return 7+(block%170)*2;}
+static tick clock_at(u warp,u end){return 0xffffb000ull+2*warp+end*0x20000ull;}
+static void capture(uint4 *slots,u j,const uint4& mark){
+    check(j<S && phase<2 && lane==0 && slots==slots_raw[phase]+4);
+    const u side=j/B;
+    check((expected_control&(1u<<side)) && calls==8*side && j%B==blockIdx.x*8+threadIdx.x/32);
+    check(recorded[phase][j]++==0);
+    slots[j]=mark;
+    ++ncalls;
+}
+/* PROGRAM */
+static void fill(){
+    ncalls=0;
+    memset(recorded,0,sizeof(recorded));
+    for(u k=0;k<2;k++){
+        memset(slots_raw[k],0xa5,64);
+        memset(slots_raw[k]+4,0xff,16*S);
+        memset(slots_raw[k]+S+4,0x5a,64);
+    }
+}
+static void validate(u control){
+    const u edges=(control&1u)+((control>>1)&1u);
+    check(ncalls==2*B*edges);
+    for(u k=0;k<2;k++){
+        uint4 *m=slots_raw[k]+4;
+        for(u j=0;j<64;j++){
+            check(((unsigned char*)slots_raw[k])[j]==0xa5);
+            check(((unsigned char*)(m+S))[j]==0x5a);
+        }
+        for(u j=0;j<S;j++){
+            const u side=j>=B,active=(control>>side)&1u;
+            const u w=j-side*B;
+            check(recorded[k][j]==active);
+            const uint4 v=m[j];
+            if(active){
+                check(v.x==7+2*((w/8)%170) && v.y==control*65536u+j);
+                check((tick(v.w)<<32)+v.z==0xffffb000ull+2*w+side*0x20000ull);
+                if(side&&edges==2)check(v.x==m[w].x && v.w>m[w].w);
+            }else{
+                check((v.x&v.y&v.z&v.w)==0xffffffffu);
+            }
+        }
+    }
+    check(!memcmp(slots_raw[0],slots_raw[1],sizeof(slots_raw[0])));
+}
+static void negative(){
+    fill();
+    blockIdx={0,0,0};threadIdx={0,0,0};frags=4;lane=phase=calls=0;
+    for(u t=0;t<17;t++){
+        blockDim={256,1,1};gridDim={1020,1,1};
+        u count=S,code=7,len=1;
+        uint4 *m=slots_raw[0]+4;
+        switch(t){
+            case 0:count=S-1;break;
+            case 1:count=S+1;break;
+            case 2:m=nullptr;break;
+            case 3:m=(uint4*)(((unsigned char*)m)+4);break;
+            case 4:code=0;break;
+            case 5:code=3;break;
+            case 6:code=65536;break;
+            case 7:code=0xffffffffu;break;
+            case 8:blockDim.x-=32;break;
+            case 9:blockDim.y=2;break;
+            case 10:blockDim.z=2;break;
+            case 11:gridDim.x++;break;
+            case 12:gridDim.y=2;break;
+            case 13:gridDim.z=2;break;
+            case 14:len=0;break;
+            case 15:len=16384;break;
+            case 16:len=32769;break;
+        }
+        expected_control=code;
+        run_trace(input,labels,{0},len,m,code,count);
+        check(ncalls==0&&calls==0);
+        validate(0);
+    }
+    puts("17 rejected");
+}
+static void trial(u dataset,u control){
+    blockDim={256,1,1};gridDim={1020,1,1};
+    frags=4;expected_control=control;
+    memset(seen,0,W);fill();
+    for(u b=0;b<1020;b++)for(u w=0;w<8;w++){
+        blockIdx={b,0,0};
+        for(phase=0;phase<2;phase++){
+            for(lane=0;lane<32;lane++){
+                threadIdx={w*32+lane,0,0};calls=0;
+                run_trace(input,labels,{0},rounds,slots_raw[phase]+4,control,S);
+                check(calls==8);
+            }
+            if(!phase)for(u j=0;j<frags;j++)product(tile_data[j]);
+        }
+    }
+    validate(control);
+    for(u j=0;j<W;j++)check(seen[j]==1);
+    check(!memcmp(actual,refout,sizeof(actual)));
+    printf("%u %u %u %u %u\n",dataset,rounds,control,W,ncalls/2);
+}
+/* READ */
+int main(){
+    negative();char file[80];
+    const u starts[]={4,32768,65532};
+    for(u dataset=0;dataset<2;dataset++){
+        snprintf(file,sizeof(file),"set%u.bin",dataset);
+        FILE* f=fopen(file,"rb");get(f,input,sizeof(input));get(f,labels,sizeof(labels));close_checked(f);
+        for(u n=0;n<2;n++){
+            rounds=n?32768:1;
+            snprintf(file,sizeof(file),"set%u-%u.f32",dataset,rounds*2);
+            f=fopen(file,"rb");get(f,refout,sizeof(refout));close_checked(f);
+            for(u j=0;j<3;j++)for(u k=0;k<4;k++)trial(dataset,starts[j]+k);
+        }
+    }
+    puts("HOST ONLY PASS");
+    return 0;
+}
