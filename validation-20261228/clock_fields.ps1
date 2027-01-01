@@ -7,10 +7,14 @@ $ErrorActionPreference='Stop'
 if($FirstSecond -le 0 -or $FinalSecond -le $FirstSecond -or ($FinalSecond-$FirstSecond) -ge 14*86400){throw 'numeric study interval'}
 $startTime=[DateTimeOffset]::FromUnixTimeSeconds($FirstSecond).UtcDateTime
 $stopTime=[DateTimeOffset]::FromUnixTimeSeconds($FinalSecond).UtcDateTime
-$params=@{LogName='System';ProviderName='Microsoft-Windows-Kernel-General';Id=1;StartTime=$startTime;EndTime=$stopTime}
+# Preserve UTC explicitly. The hashtable path can round-trip DateTime through an unzoned string.
+$culture=[Globalization.CultureInfo]::InvariantCulture
+$from=$startTime.ToString("yyyy-MM-dd'T'HH:mm:ss.000'Z'",$culture)
+$to=$stopTime.ToString("yyyy-MM-dd'T'HH:mm:ss.000'Z'",$culture)
+$xpath="*[System[Provider[@Name='Microsoft-Windows-Kernel-General'] and EventID=1 and TimeCreated[@SystemTime>='$from' and @SystemTime<='$to']]]"
 $times=[System.Diagnostics.Eventing.Reader.EventLogPropertySelector]::new([string[]]@('Event/EventData/Data[@Name="OldTime"]','Event/EventData/Data[@Name="NewTime"]'))
 try {
- $jumps=@(Get-WinEvent -FilterHashtable $params -Oldest -ErrorAction Stop | ForEach-Object {
+ $jumps=@(Get-WinEvent -LogName 'System' -FilterXPath $xpath -Oldest -ErrorAction Stop | ForEach-Object {
    try{
     $tp=$_.GetPropertyValues($times)
     if($tp.Count -ne 2 -or $tp[0] -isnot [DateTime] -or $tp[1] -isnot [DateTime]){throw 'clock types'}
@@ -20,6 +24,9 @@ try {
     [pscustomobject]@{old=($before-$base);new=($after-$base)}
    } finally {$_.Dispose()}
  })
+} catch {
+ if($_.FullyQualifiedErrorId -ne 'NoMatchingEventsFound,Microsoft.PowerShell.Commands.GetWinEventCommand'){throw}
+ $jumps=@()
 } finally {$times.Dispose()}
 
 $data=[ordered]@{unit=10000000;duration=($FinalSecond-$FirstSecond);events=$jumps}

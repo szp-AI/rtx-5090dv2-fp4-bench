@@ -26,6 +26,10 @@
 
 Windows 文档区分 [QueryPerformanceCounter 与 UTC](https://learn.microsoft.com/en-us/windows/win32/sysinfo/acquiring-high-resolution-time-stamps)。字段读取使用 [EventLogPropertySelector](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.eventing.reader.eventlogpropertyselector) 与 [EvtCreateRenderContext](https://learn.microsoft.com/en-us/windows/win32/api/winevt/nf-winevt-evtcreaterendercontext)。
 
+## UTC 筛选修正
+
+在另一段[独立划定的 72 小时记录](receipt_resolution.md)复查时，PowerShell 原筛选仅取得 11 对，类型化接口取得 13 对。[PowerShell 7.7 的实现](https://github.com/PowerShell/PowerShell/blob/v7.7.0/src/Microsoft.PowerShell.Commands.Diagnostics/GetEventCommand.cs#L1286-L1320)在处理哈希表的时间边界时会先转换成字符串，丢失时区信息的值有可能再次按本地时间解释。现已改为 [FilterXPath](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent) 指定带 Z 的 UTC 时间。原先 49 对的记录已重新采集，修正后文件与原档逐字节一致，本文数字均未变化。另核对了无事件区间，得到空表。遇到权限、读取或类型错误仍中止。
+
 ## 任意起点和收齐目标份数所需时间
 
 将两次校时之间的 UTC 值减去此前累计的校时变化，得到估计的经过时间。日志只记整秒，保守地把每个时间戳视为从该秒开始至下一秒开始的闭区间。回拨时，一个整秒可能对应两段经过时间。逐一保留所有匹配段，再取能覆盖它们的最小区间。共有 5 份回执横跨多个校时片段，未强行把它们分配到某一侧。
