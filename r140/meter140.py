@@ -49,8 +49,9 @@ def summarize(data,setup=None):
     record=dict(samples=ss,rechecks=retry,checkpoints=cp,end_ns=data['end'],seen=True,final_check=True,after_release=True)
     need((k==137)==(setup is not None),'setup type')
     if k==137:
-        need(num(setup['start']) and num(setup['end']) and
-             ss[11]['sample_ns']<setup['start']<setup['end']<ss[12]['start_ns'],'setup outside idle and active samples')
+        need(all(num(setup[t]) for t in ('start','upload','sync','end')) and
+             ss[11]['sample_ns']<setup['start']<setup['upload']<setup['sync']<=setup['end']<ss[12]['start_ns'],
+             'graph creation and upload clocks')
     required=tuple(dict.fromkeys(r['phase'] for r in rows[FIRST[k]:]))
     meta=review.meter(record,rows,first=FIRST[k],required=required)
     active=ss[12:-1]

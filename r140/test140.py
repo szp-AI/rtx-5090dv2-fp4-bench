@@ -35,6 +35,43 @@ def older():
     for q in combined['meters']:
         need(q['summary']['electrical']['consistent'] is False and not q['summary']['usable'],'ineligible')
     return combined
+def threshold(shift):
+    # The post-run energy read is 1,000 ns wide. Its sample ends
+    # 2,000 ns after e1. Move both complete tail observations together.
+    from fixture137 import fixture
+    d=fixture(1)
+    table=d['samples']
+    step=999999000+shift-(table[-2]['e1_ns']-table[-3]['e0_ns'])
+    for i in (-2,-1):
+        for k in ('start_ns','sample_ns','e0_ns','e1_ns'):table[i][k]+=step
+        table[i]['delta_mJ']=(table[i]['start_ns']-1000000000)//10000
+        d['checkpoints'][i][0]+=step
+        for j in range(2,6):d['paired_queries'][i][j]+=step
+    d['end_ns']+=step
+    result=u.review137.audit(d)
+    bundle=v.graph_data(d,u.graph.project(d,result,'synthetic',None),'synthetic')
+    summary=bundle['meters'][0]['summary']
+    record=summary['electrical']
+    need(summary['gap_ns']==999999000+shift and record['power_gap_ns']==10**9+shift,'threshold')
+    need(record['consistent'] is (True if shift<=0 else None) and
+         summary['usable']==(shift<=0) and result['results']['qualified']==(['g31'] if shift<=0 else []),'eligibility')
+    return bundle
+def collapsed():
+    from fixture137 import fixture
+    import plan137
+    doc=fixture(1)
+    plan=plan137.verify()
+    setup=doc['setup']
+    for r in setup['build']:r[3:]=[setup['upload']]*4
+    setup['start']=setup['upload']-1
+    tiny=u.review137.setup(doc,plan)
+    need(tiny['creation_ns']==1,'minimum positive interval')
+    setup['start']+=1
+    try:u.review137.setup(doc,plan)
+    except ValueError as e:
+        need(str(e)=='setup bracket','original setup rule')
+        return
+    raise ValueError('zero creation time')
 def rejects(z):
     x=z['meters'][0]['observation'];b=z['legacy']['setup']
     trials=0
@@ -50,6 +87,10 @@ def rejects(z):
     change(b,'start',11800000000)
     change(b,'start',x['polls'][11][3])
     change(b,'end',x['polls'][12][0])
+    change(b,'upload',b['start'])
+    change(b,'sync',b['upload'])
+    change(b,'sync',b['end']+1)
+    change(b,'start',b['upload'])
     for r in [0,1,11,12,26,78,-2,-1]:
         p=x['polls'][r]
         for j,n in [(0,0),(1,p[2]+1),(2,p[3]+1),(3,p[0]-1),(4,-1),(5,0),(6,401),(7,399),(8,63),
@@ -69,10 +110,14 @@ if __name__=='__main__':
     need(mode in ([],['--pipe']),'test action')
     graph=v.synthetic()
     n=rejects(graph)
-    need(n==187,'mutation count')
+    need(n==191,'mutation count')
+    collapsed()
     if mode:print(enc(graph).decode(),flush=True)
     for fn in [older,tile_fixture]:
         d=fn()
         if mode:print(enc(d).decode(),flush=True)
+    for i in (-1,0,1):
+        bundle=threshold(i)
+        if mode:print(enc(bundle).decode(),flush=True)
     if mode:print(enc(['synthetic clocks',n]).decode())
     else:print('Synthetic clocks, rejected',n,'No measurement')

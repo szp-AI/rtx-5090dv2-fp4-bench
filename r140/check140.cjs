@@ -100,7 +100,9 @@ function meter(d,setup){
  ok.equal(setup!=null,k===137)
  if(k===137){
    nat(setup.start,z[11].sample_ns+1)
-   nat(setup.end,setup.start+1,z[12].start_ns-1)
+   nat(setup.upload,setup.start+1)
+   nat(setup.sync,setup.upload+1)
+   nat(setup.end,setup.sync,z[12].start_ns-1)
  }
  arr(d.checkpoints,15+2*length)
  let last=0,stamp=0,cursor=0
@@ -136,11 +138,13 @@ function check(bundle,kind){
  ok.equal(bundle.duration,null)
  ok.equal(bundle.origin,kind)
  const files=['base140.py','meter140.py','view140.py','check140.cjs']
- ok.deepEqual(bundle.source,Object.fromEntries(files.map(f=>[f,sha(fs.readFileSync(path.join(__dirname,f)))])))
+ // Permit exactly the unmodified predecessor or this release. Never mix the two.
+ const priorSource={"base140.py":"05f7b1df6d24c7c9c7f4af12d67693faa897c0f33913e4086ae0c744dd70d471","check140.cjs":"3855a663ca84c5571daad7c73d25ceb531d49b39ceb7a47c811f8ed0e64b5e79","meter140.py":"aff16dee5e0dca8ddbb7232e4d5f16210594d76ecafad11f8895a4a7190b6146","view140.py":"3b9afe1c6b85c06b2f8d02b058b9bd6a6955078f761d4e4a7d288e9ef0c70de2"}
+ const here=Object.fromEntries(files.map(f=>[f,sha(fs.readFileSync(path.join(__dirname,f)))]))
+ ok.deepEqual(bundle.source,bundle.source['meter140.py']===priorSource['meter140.py']?priorSource:here)
  const d=bundle.legacy,group=bundle.family,tests=bundle.meters
  let old
  if(group===137){
-   g.check(d,kind)
    arr(tests,1)
  }else if(group===134){
    prior.check(d);screens(d)
@@ -159,6 +163,15 @@ function check(bundle,kind){
        ok.equal(x.stage,137)
        ok.deepEqual(x.rows,d.vectors.map(v=>[v[4],v[5],v[8],v[9],v[10]]))
        ok.deepEqual(d.observed,{gap_ns:s.gap_ns,consistent:s.electrical.consistent,enough_coverage:s.electrical.enough_coverage})
+       // The older graph replay expects a Boolean. Only bridge a genuine
+       // three-state observation after checking the original against all polls.
+       const empty=s.electrical.consistent===null
+       if(empty){
+         ok.equal(s.electrical.enough_coverage,false)
+         ok.equal(s.usable,false)
+         ok.deepEqual(d.computed.results.qualified,[])
+       }
+       g.check(empty?{...d,observed:{...d.observed,consistent:false}}:d,kind)
        ok.equal(s.usable,d.computed.timing_usable)
     }else if(group===134){
        const r=old[j]
