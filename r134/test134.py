@@ -12,6 +12,21 @@ def reject(fn,*args,why=None):
         if why is not None:need(str(ex)==why,'wrong reason')
         return 1
     raise AssertionError('failed to reject')
+def retime(v,d):
+    # Synthetic fixtures only. Never adjust measurements. Rebuild the two
+    # score digests with the former panel order and the realistic event grid.
+    k=v['stage']
+    if k not in p.ACTIVE:return v
+    for r in d['rows']:r['event_ns']=ev.event_value(r['event_ns'])
+    rows=[r for r in d['rows'] if r['phase'] in ('plain','draw')]
+    if k=='trial':computed=t.effects101.analyze(rows,v['usable'])
+    else:
+        n=p.ACTIVE[k][0]
+        model=t.effects106 if k==106 else t.assess113
+        computed=model.analyze(rows[:n],rows[n:],v['usable'])
+    out=dict(v,vectors=[p.elapsed(r)for r in rows],scoring=sha(enc(computed)))
+    p.recover(k,out)
+    return out
 def build():
     x=t.test118.example()
     x.update(t.test130.sample())
@@ -19,8 +34,8 @@ def build():
     picked={};off={}
     for k,v in small.items():
         d=(large.r if type(k) is int else split.r).unpack(x[k][0])
-        picked[k]=ev.expand(v,d)
-        if k in negative:off[k]=ev.expand(negative[k],d)
+        picked[k]=ev.expand(retime(v,d),d)
+        if k in negative:off[k]=ev.expand(retime(negative[k],d),d)
     return picked,off
 def example(on,off,chosen):
     result=[]
@@ -46,8 +61,10 @@ def paired(on,off):
         shown=legacy[-1]['vectors']
         for i,j in cells:
             for vect,off0 in ((tim,30),(shown,0)):
-                vect[i+off0][4]+=100000
-                vect[j+off0][4]-=100000
+                delta=100006 if len(cells)==1 else 100008
+                vect[i+off0][4]+=delta
+                vect[j+off0][4]-=delta
+                need(all(ev.representable(vect[z+off0][4])for z in (i,j)),'representable paired edits')
         need(sum(ev.violation(z[2],z[4]) for z in tim)==len(cells),'independent excess')
         before=prior.pack(legacy)
         need(enc(prior.read(before))==enc(prior.read(old)) and old['timing_digest']!=before['timing_digest'],'R132 counterexample')
@@ -67,11 +84,14 @@ def single(v):
         i=label.index(phase);r=z['vectors'][i]
         last=(1000*r[2]+2000000)//999
         need(1<last<1199999999,'edge')
-        for ds in (-1,0):
-            z['vectors'][i]=r[:4]+[last+ds]+r[5:]
+        below=[u for u in range(last,last-160,-1) if ev.representable(u)][:2]
+        need(len(below)==2,'lower events')
+        for u in below:
+            z['vectors'][i]=r[:4]+[u]+r[5:]
             need(ev.reduce_full(z)[1]['total']==0,'lower and equality')
         z['vectors'][i]=r
-        bad=r[:4]+[last+1]+r[5:]
+        high=next(u for u in range(last+1,last+160) if ev.representable(u))
+        bad=r[:4]+[high]+r[5:]
         failures+=alter('vectors',i,bad)
         z['vectors'][i]=bad
         failures+=reject(ev.reduce_full,dict(z,event_excess=1,usable=True))
@@ -96,12 +116,38 @@ def single(v):
         r=z['vectors'][0].copy();r[idx]=value
         failures+=alter('vectors',0,r)
     return failures
+def grid():
+    # Walk the 1 ns interval of interest plus both sides of all relevant
+    # exponent boundaries. Negative tests cover invalid types separately.
+    ranges=[(30500000,30540740)]
+    ranges.extend((n-2048,n+2048) for n in (1000000<<i for i in range(11)))
+    ranges.extend([(1,4097),(1199995903,1199999999)])
+    out=[]
+    for a,b in ranges:
+        raw=bytes(int(ev.representable(t)) for t in range(a,b+1))
+        out.append([a,b,len(raw)-sum(raw),sha(raw)])
+    need(out[0][2]==19381,'time band')
+    need(not any(ev.representable(t)for t in (True,0,-1,1.0,'5',None,1200000000)),'types or range')
+    need(ev.event_value(30500001)==30500002,'example')
+    return out
+def check_grid(rows,selected):
+    records=deepcopy(rows['records'])
+    key=records[-1]
+    phases=ev.phases(selected)
+    for phase in ev.PHASES:
+        r=key['vectors'][phases.index(phase)]
+        real=r[4]
+        r[4]=next(v for v in range(real+1,real+8)if not ev.representable(v))
+        need(not ev.violation(r[2],r[4]),'other timing requirement')
+        reject(ev.read,ev.pack(records),why='event cannot come from FP32 milliseconds')
+        r[4]=real
 def run():
     on,off=build()
     entries=[]
     for selected in (106,'trial',113,None):
         d=example(on,off,selected)
         report,reduced=ev.read(d)
+        if selected is not None:check_grid(d,selected)
         need(report['selected_stage']==selected and report['continuous_result'] is None,'exit')
         old=ev.legacy(reduced)
         need(not old['complete'] and all(r['visible_excess']==0 for r in old['checks']),'visible')
@@ -111,7 +157,7 @@ def run():
     need(not ev.violation(29968000,30000000) and ev.violation(29968000,30000001),'exact boundary')
     checks=entries[-1][1]
     need(sum(r['checked'] for r in checks)==5166 and sum(r['draws'] for r in checks)==3168,'scope')
-    return dict(kind='CPU regression',exits=entries,offset_pairs=bad,rejected=count)
+    return dict(kind='CPU regression',exits=entries,offset_pairs=bad,rejected=count,grid=grid())
 if __name__=='__main__':
     d=run()
     if sys.argv[1:]==['--pipe']:print(enc(d).decode())

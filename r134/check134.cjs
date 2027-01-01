@@ -12,6 +12,18 @@ const active=new Set([106,'trial',113])
 const required='inputs_returned observed_end_ns pair polls rows stage'.split(' ')
 const extended='bits draw_intervals event_excess gap_ns nomination ranges scoring submit_durations usable vectors'.split(' ')
 const hex=h=>typeof h==='string'&&/^[0-9a-f]{64}$/.test(h)
+// For e=floor(log2(ms)), one binary32 step is 1e6/2^(23-e) ns.
+// Below 16 ms every positive integer in the domain is reachable.
+// Above it the integer products here are less than 2^45, including ties.
+function representable(t){
+  if(!Number.isSafeInteger(t)||t<=0||t>=1200000000)return false
+  if(t<16000000)return true
+  let scale=524288
+  for(let edge=32000000;t>=edge;edge*=2)scale/=2
+  const r=(t*scale)%1000000
+  const dist=2*Math.min(r,1000000-r)
+  return dist<scale||dist===scale&&t%2===0
+}
 function nat(v,lo,hi) {assert.ok(Number.isSafeInteger(v)&&v>=lo&&v<=hi)}
 function span(t,lo,hi) {
   assert.ok(Array.isArray(t)&&t.length===2)
@@ -42,6 +54,7 @@ function stage(v,i) {
     const [start,pre,wall,inside,event,post]=a
     nat(start,end+1,110999999999);nat(pre,1,120000000000);nat(wall,1,1399999999)
     nat(inside,1,wall);nat(event,1,1199999999);nat(post,1,120000000000)
+    assert.ok(representable(event),'event cannot come from FP32 milliseconds')
     if(!multi)nat(v.submit_durations[j],1,inside)
     const getPhase=()=> {
       if(j<n)return 'layout'
@@ -93,4 +106,4 @@ if(require.main===module){
   assert.equal(canonical(d)+'\n',raw)
   console.log(canonical({clock_checks:check(d),scoring_checked:false}))
 }
-module.exports={id,check,stage,canonical}
+module.exports={id,check,stage,canonical,representable}

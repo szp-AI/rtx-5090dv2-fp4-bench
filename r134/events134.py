@@ -1,10 +1,17 @@
 """Recount every wall/event discrepancy, before any panel reduction or score comparison."""
 from pathlib import Path
-import sys
+import sys,struct
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from base134 import need,enc,p,prior,sha,sources,a,b
 PHASES=('layout','warm','plain','draw','profiled')
 EXTRA=('draw_intervals','submit_durations','nomination')
+def event_value(n):
+    """Round positive FP32 milliseconds to nearest integer ns, ties to even."""
+    need(type(n)is int and 0<n<1200000000,'event range')
+    ms=struct.unpack('<f',struct.pack('<f',n/1000000))[0]
+    return round(ms*1000000)
+def representable(n):
+    return p.integer(n,1,1199999999) and event_value(n)==n
 def violation(wall,event):
     return 999*event-2000000>1000*wall
 def phases(k):
@@ -29,6 +36,7 @@ def valid(vectors,k,labels,stop,sub=None):
     edges=[]
     for i,(vec,phase) in enumerate(zip(vectors,labels,strict=True)):
         r=p.back(vec)
+        need(representable(r['event_ns']),'event cannot come from FP32 milliseconds')
         start,end=r['include_start'],r['checked_ns']
         need(previous<start<111000000000 and end<stop and (k=='trial' or end<116000000000),'original endpoints')
         if sub is not None:need(p.integer(sub[i],1,r['inside_ns']),'launch interval')
