@@ -1,0 +1,40 @@
+{
+  "paired": {
+    "common_row_continuity": 119,
+    "counts": {
+      "busy": 119,
+      "busy_without_label": 119,
+      "foreign": 120,
+      "foreign_label": 120,
+      "mining_3d": 119,
+      "neither_label": 120,
+      "target": 120
+    },
+    "pairs": 120,
+    "row_set_changed": false
+  },
+  "separate": {
+    "samples": 12,
+    "counts": {
+      "target": 12,
+      "foreign": 12,
+      "neither_label": 12,
+      "foreign_label": 12,
+      "busy": 11,
+      "busy_without_label": 11,
+      "mining_3d": 11
+    },
+    "model_ambiguous": true
+  },
+  "association": {
+    "linked": true,
+    "model_ambiguous": true,
+    "vendor_product_ambiguous": true
+  },
+  "design": {
+    "allowed": 148,
+    "denied": 77,
+    "hardware": false,
+    "rejections": 135
+  }
+}
