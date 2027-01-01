@@ -31,12 +31,54 @@ def flatten(k,d,review,pair):
 def setrow(row,desc):
     phase,index,slot,tag=desc
     row.update(phase=phase,index=index,slot=slot,tag=tag)
+def visible_limits(k,v,rows):
+    """Necessary timing constraints in R101, R106, R113, R61 and R78.
+    Retain legitimate unscored records. Counts cover the entire original run,
+    including the layout, warm-up and profiled rows omitted from the export.
+    """
+    n,d,post=ACTIVE[k]
+    pre=STAGES[k][0]-n-d-post
+    need(pre=={106:30,113:24,'trial':24}[k] and len(rows)==n+d,'profile counts')
+    excess=sum(999*r['event_ns']-2000000>1000*r['wall_ns'] for r in rows)
+    declared=v['event_excess']
+    need(excess<=declared<=excess+pre+post and (not v['usable'] or not declared),
+         'inconsistent event excess')
+    finish=v['observed_end_ns']
+    first=rows[0]['include_start']
+    last=rows[-1]['checked_ns']
+    # R61 has a twelfth idle reading, one pre-work sample, and two closing
+    # samples. Each unexported row needs at least four integer clock ticks.
+    idle=11900000000
+    need(first>=idle+2+4*pre and last+4*post+3<=finish<120*10**9,'monitor bracket')
+    need(last+4*(post-1)+1<111*10**9,'trailing launch deadline')
+    gap=v['gap_ns']
+    previous=None
+    for i,r in enumerate(rows):
+        start=r['include_start']
+        if previous is not None:
+            draw=(i%352>=64) if k=='trial' else (i>=n)
+            decision=(k!='trial' and i==n)
+            need(start-previous>=1+int(draw)+int(decision),'missing assignment time')
+            need(start-previous<=gap,'gap between rows')
+        need(r['wall_ns']<=gap,'gap across computation')
+        previous=r['checked_ns']
+    # Non-forced polls occur at most once per 205 ms, and at most twice
+    # per original row. At most one paired retry per sample, none at zero.
+    max_samples=15+min(2*STAGES[k][0],(finish-idle-1)//205000000)
+    polls=v['polls']
+    need(18<=polls<=2*max_samples-1,'impossible poll count')
+    # Consecutive energy-read endpoints from sample 12 through the first
+    # closing sample bracket every active row. q polls imply <= q-14 gaps.
+    need(0<gap<finish-idle and (polls-14)*gap>=last-first+4*(pre+post)+2,
+         'insufficient sampling span')
+    return excess
 def recover(k,v):
     n,d,g=ACTIVE[k]
     bits=v['bits']
     need(type(bits) is list and len(bits)==d and all(integer(u,0,1) for u in bits),'assignment')
     need(type(v['vectors']) is list and len(v['vectors'])==n+d,'vector count')
     rows=list(map(back,v['vectors']))
+    visible_limits(k,v,rows)
     last=0
     for r in rows:
         need(last<r['include_start'] and r['checked_ns']<v['observed_end_ns'],'timing order')
