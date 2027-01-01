@@ -148,6 +148,8 @@
 
 ## 公开对照
 
+2027-01-01 [复查 664 条公开配置](profile_shift.md)。D v2 限额 400 W 现有 57 条，其中 2.24.0 新出现的三条为 284.9、288.1、288.1 TH/s。该档全版本最高仍为 288.6 TH/s。标准版同档的 193 条中有 19 条达到 400，均无站点 Verified 标记。保留早前数据供比对。
+
 2026-12-30 [复查全版本与低功率外推](scaling.md)。D v2 的 443 条配置中，53 条限额 400 W，最高 288.6 TH/s。2.24.0 有 4 条，均无与 2.23.x 同设置的记录。对同版本同频率设置的 26 组低功率数据，按限额比例放大，26 组都高估。以下保留早期快照以便复算。
 
 2026-12-29 复查 Kryptex 的 PearlHash 型号页。在同为 525 W 的参考功耗下，[标准 5090](https://pool.kryptex.com/device/gpu/nvidia/nvidia-geforce-rtx-5090)列出 400 TH/s，[D v2](https://pool.kryptex.com/device/gpu/nvidia/nvidia-geforce-rtx-5090d-v2)列出 283 TH/s。两者均没有本卡限额 400 W 下的 24 小时结算。
