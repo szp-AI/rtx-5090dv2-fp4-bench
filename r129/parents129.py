@@ -9,7 +9,7 @@ PINS={101:'cb8fbf1e0ee78cc6a218abcfdaa533d4f1072dcae44145c6829d819aab5db28e',
       106:'eec1f5f398c7a77feb3ed2518ddc8408e5ee0a6d4892a8d066a10533bcbdb4a8',
       113:'9e03c4baf2e0bbf501d1b747ba3abe1b1ffa247523b1028bdc424659a63d225a',
       118:'2e7bcedf8515e1a8df5697f40c7c74e2a35520b9047dbbaf2b4e85130838cccc',
-      126:'220441062d8f74f6437280d3d00bd8e8db81510c599095ceadcee840b127a05b'}
+      126:'8032183ba152acd7fcbf8b137a7db55eb1676ff3b683b185a43651c4000fb786'}
 NAMES={101:'parts101',106:'chain106',113:'return113',118:'session118',126:'sum126'}
 def need(ok,why):
     if not ok:raise ValueError(why)

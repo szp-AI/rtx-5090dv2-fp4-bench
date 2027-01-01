@@ -70,5 +70,7 @@ def fixtures():
     return len(reports)
 if __name__=='__main__':
     before=check()
+    import test_profile126
+    test_profile126.test()
     print('Mapping mutations',aligned(),'paths and rejected policy mutations',order(),'CPU fixtures',fixtures())
     need(check()==before,'source changes')

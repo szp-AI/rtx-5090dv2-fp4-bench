@@ -81,7 +81,7 @@ def profile(stack,watch,epoch,doc,data,k):
     image=m.buf(size)
     api('ProfilerGetCounterAvailability',m.param(m.Availability,ctx,size,m.ptr(image)))
     doc['availability_bytes']=size
-    doc['device_sizes']=plans(m,api,m.ptr(image))
+    doc['device_sizes']=runner.plans(m,api,m.ptr(image))
     runner.timing(w,doc)
     for g in spec['order']:
         order=[(tag,g['index'],j) for j,tag in enumerate(g['tags'])]
